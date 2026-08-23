@@ -366,14 +366,15 @@ async function startServer() {
         startDate, trainerId, emergencyContact, notes } = req.body;
       if (!name) return res.status(400).json({ error: 'name is required' });
 
-      // Duplicate phone check
+      // Duplicate phone check — soft warning, does not block registration
+      let phoneWarning: string | undefined;
       if (phone) {
-        const existing = await getMemberByPhone(phone);
-        if (existing) {
-          return res.status(409).json({
-            error: `Phone number is already registered to member ${existing.name} (${existing.id})`,
-          });
-        }
+        try {
+          const existing = await getMemberByPhone(phone);
+          if (existing) {
+            phoneWarning = `Note: Phone ${phone} is also on record for ${existing.name} (${existing.id}).`;
+          }
+        } catch { /* advisory only */ }
       }
 
       const id = await nextMemberId();
@@ -403,7 +404,7 @@ async function startServer() {
           notes: `Initial registration payment for ${planType} plan`,
         });
       }
-      return res.status(201).json(newMember);
+      return res.status(201).json({ ...newMember, phoneWarning });
     } catch (err) { console.error('[members POST]', err); return res.status(500).json({ error: 'Internal server error' }); }
   });
 
@@ -720,6 +721,27 @@ async function startServer() {
         dispatchList,
       });
     } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+  });
+
+  // ─── Admin: clear seed demo data ──────────────────────────────────────────
+  // Removes demo trainers, members, payments, attendance, and expenses that
+  // ─── Admin: clear seed demo data ──────────────────────────────────────────
+  // Removes demo trainers/members inserted by seedDbIfNeeded() on first deploy.
+  app.delete('/api/seed-data', requireAuth, async (_req, res) => {
+    try {
+      const { getPool } = await import('./src/db');
+      const pool = getPool();
+      await pool.query(`DELETE FROM payments      WHERE member_id LIKE 'GM-00%'`);
+      await pool.query(`DELETE FROM attendance    WHERE member_id LIKE 'GM-00%'`);
+      await pool.query(`DELETE FROM members       WHERE id        LIKE 'GM-00%'`);
+      await pool.query(`DELETE FROM trainers      WHERE id        LIKE 'TR-0%'`);
+      await pool.query(`DELETE FROM expenses      WHERE id        LIKE 'EXP-200%'`);
+      await pool.query(`DELETE FROM reminder_logs WHERE id        LIKE 'LOG-300%'`);
+      return res.json({ success: true, message: 'Demo seed data cleared. Your admin panel is ready.' });
+    } catch (err: any) {
+      console.error('[seed-data DELETE]', err);
+      return res.status(500).json({ error: 'Failed to clear seed data' });
+    }
   });
 
   // ─── Cron ──────────────────────────────────────────────────────────────────

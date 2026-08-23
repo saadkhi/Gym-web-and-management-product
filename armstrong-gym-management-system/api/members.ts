@@ -90,14 +90,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
         if (!name) return res.status(400).json({ error: 'name is required' });
 
-        // ── Duplicate phone check ──────────────────────────────────────────────
+        // ── Duplicate phone check (soft warning — doesn't block registration) ──
+        // Returns a warning flag so the frontend can inform the admin,
+        // but still allows registration (phone numbers can be shared in families).
+        let phoneWarning: string | undefined;
         if (phone) {
-          const existing = await getMemberByPhone(phone);
-          if (existing) {
-            return res.status(409).json({
-              error: `Phone number is already registered to member ${existing.name} (${existing.id})`,
-            });
-          }
+          try {
+            const existing = await getMemberByPhone(phone);
+            if (existing) {
+              phoneWarning = `Note: Phone ${phone} is also on record for ${existing.name} (${existing.id}).`;
+            }
+          } catch { /* ignore — phone check is advisory only */ }
         }
 
         const newId = await nextMemberId();
@@ -151,7 +154,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           await insertPayment(payment);
         }
 
-        return res.status(201).json(newMember);
+        return res.status(201).json({ ...newMember, phoneWarning });
       } catch (err: any) {
         console.error('[members POST]', err);
         return res.status(500).json({ error: 'Internal server error' });

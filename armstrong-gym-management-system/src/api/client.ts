@@ -433,3 +433,13 @@ export async function updateSettings(settings: any): Promise<any> {
   if (!res.ok) throw new Error('Failed to save settings');
   return res.json();
 }
+
+/** Remove all demo/seed data inserted on first deploy so admin starts clean. */
+export async function clearSeedData(): Promise<{ success: boolean; message: string }> {
+  const res = await apiFetch(`${API_BASE}/settings/clear-seed`, { method: 'DELETE' });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error((err as any).error || 'Failed to clear seed data');
+  }
+  return res.json();
+}

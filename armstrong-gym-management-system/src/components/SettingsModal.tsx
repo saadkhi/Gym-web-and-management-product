@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import {
   Settings as SettingsIcon, Save, RefreshCw, Shield,
   Smartphone, Globe, MapPin, Phone, Clock, BarChart3,
-  PlusCircle, Trash2, ChevronDown, ChevronUp, Instagram, Facebook,
+  PlusCircle, Trash2, ChevronDown, ChevronUp, Instagram, Facebook, AlertTriangle,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import type { PlanItem } from './Portfolio';
+import { clearSeedData } from '../api/client';
 
 interface SettingsModalProps {
   settings: any;
@@ -444,29 +445,65 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       {/* ── CRON SECTION ────────────────────────────────────────────────────── */}
       {activeSection === 'cron' && (
-        <div className="bg-white/3 border border-white/8 rounded-2xl p-5 space-y-4">
-          <h2 className="text-sm font-extrabold text-white border-b border-white/8 pb-3 flex items-center gap-2">
-            <RefreshCw className="w-4 h-4 text-cyan-400" aria-hidden="true" />Cron Automation Tester
-          </h2>
-          <p className="text-xs text-white/40 leading-relaxed">Vercel runs this cron automatically at 09:00 UTC daily:</p>
-          <div className="bg-[#0A0A0A] p-3 rounded-xl border border-white/8 font-mono text-[11px] text-cyan-400 overflow-x-auto">
-            POST /api/cron/fee-reminders
+        <div className="space-y-6">
+          <div className="bg-white/3 border border-white/8 rounded-2xl p-5 space-y-4">
+            <h2 className="text-sm font-extrabold text-white border-b border-white/8 pb-3 flex items-center gap-2">
+              <RefreshCw className="w-4 h-4 text-cyan-400" aria-hidden="true" />Cron Automation Tester
+            </h2>
+            <p className="text-xs text-white/40 leading-relaxed">Vercel runs this cron automatically at 09:00 UTC daily:</p>
+            <div className="bg-[#0A0A0A] p-3 rounded-xl border border-white/8 font-mono text-[11px] text-cyan-400 overflow-x-auto">
+              POST /api/cron/fee-reminders
+            </div>
+            <ul className="text-xs text-white/60 space-y-1.5 list-disc pl-4">
+              <li>Scans all members for upcoming expiry dates</li>
+              <li>Updates statuses: Active / Expiring / Expired</li>
+              <li>Generates WhatsApp fee reminders for pending balances</li>
+              <li>Appends entries to Reminder Logs</li>
+            </ul>
+            <button
+              onClick={async () => {
+                try { await onTriggerCron(); toast.success('Cron executed!'); }
+                catch (err: any) { toast.error(err.message); }
+              }}
+              className="w-full py-3 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-black text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center justify-center gap-2"
+            >
+              <RefreshCw className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />Test Manual Cron Execution Now
+            </button>
           </div>
-          <ul className="text-xs text-white/60 space-y-1.5 list-disc pl-4">
-            <li>Scans all members for upcoming expiry dates</li>
-            <li>Updates statuses: Active / Expiring / Expired</li>
-            <li>Generates WhatsApp fee reminders for pending balances</li>
-            <li>Appends entries to Reminder Logs</li>
-          </ul>
-          <button
-            onClick={async () => {
-              try { await onTriggerCron(); toast.success('Cron executed!'); }
-              catch (err: any) { toast.error(err.message); }
-            }}
-            className="w-full py-3 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-black text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center justify-center gap-2"
-          >
-            <RefreshCw className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />Test Manual Cron Execution Now
-          </button>
+
+          {/* ── DANGER ZONE ── */}
+          <div className="bg-rose-500/5 border border-rose-500/30 rounded-2xl p-5 space-y-4">
+            <h2 className="text-sm font-extrabold text-rose-400 border-b border-rose-500/20 pb-3 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4" aria-hidden="true" />Danger Zone
+            </h2>
+            <div className="space-y-2">
+              <p className="text-xs font-bold text-white">Clear Demo / Seed Data</p>
+              <p className="text-xs text-white/50 leading-relaxed">
+                On first deploy, the app seeds demo members, trainers, payments and expenses so the
+                dashboard isn't empty. Once you're ready to go live, click below to permanently
+                delete all demo records. Your admin account and settings are <strong className="text-white">not</strong> affected.
+              </p>
+              <ul className="text-xs text-white/40 list-disc pl-4 space-y-0.5">
+                <li>Removes demo members (IDs: GM-001 … GM-009)</li>
+                <li>Removes demo trainers (IDs: TR-01 … TR-04)</li>
+                <li>Removes their associated payments, attendance &amp; logs</li>
+              </ul>
+            </div>
+            <button
+              onClick={async () => {
+                if (!window.confirm('This will permanently delete all demo data. Are you sure?')) return;
+                try {
+                  const result = await clearSeedData();
+                  toast.success(result.message || 'Demo data cleared!');
+                } catch (err: any) {
+                  toast.error(err.message || 'Failed to clear seed data');
+                }
+              }}
+              className="px-5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/40 text-xs font-extrabold transition-all flex items-center gap-2"
+            >
+              <Trash2 className="w-4 h-4" aria-hidden="true" />Clear All Demo &amp; Seed Data
+            </button>
+          </div>
         </div>
       )}
     </div>

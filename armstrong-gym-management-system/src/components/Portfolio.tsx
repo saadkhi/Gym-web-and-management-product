@@ -93,7 +93,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   // ── Dynamic site settings fetched from the admin portal ──────────────────
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({
     gymName:            'Armstrong Gym & Fitness Club',
-    gymPhone:           '{siteSettings.gymPhone}',
+    gymPhone:           '0332 2464479',
     gymAddress:         'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
     gymMapsUrl:         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
     gymInstagramUrl:    'https://www.instagram.com/p/CWTOqdbIXqD/',
@@ -687,6 +687,17 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {trainers.length === 0 && (
+              <div className="col-span-full glass-card border border-white/10 rounded-3xl p-10 text-center space-y-3">
+                <div className="w-14 h-14 rounded-2xl bg-[#E51924]/10 text-[#E51924] flex items-center justify-center mx-auto">
+                  <Dumbbell className="w-7 h-7" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm font-black text-white uppercase tracking-wider">No Trainers Added Yet</h3>
+                <p className="text-xs text-white/50 max-w-sm mx-auto">
+                  The gym admin will add certified coaches soon. Check back shortly!
+                </p>
+              </div>
+            )}
             {trainers.map((t) => (
               <div
                 key={t.id}

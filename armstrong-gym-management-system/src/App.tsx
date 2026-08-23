@@ -215,35 +215,44 @@ export default function App() {
     };
   }, [authToken]);
 
-  // Load all system data
+  // Load all system data — each fetch is independent so a single failure
+  // doesn't wipe out the whole dashboard.
   const refreshData = async (showLoader = false) => {
     if (showLoader) setIsLoading(true);
     try {
-      const [sData, mData, pData, aData, tData, eData, lData, setRes, histData] =
-        await Promise.all([
-          fetchStats(),
-          fetchMembers(),
-          fetchPayments(),
-          fetchAttendance(),
-          fetchTrainers(),
-          fetchExpenses(),
-          fetchReminderLogs(),
-          fetchSettings(),
-          fetchStatsHistory(6),
-        ]);
+      const results = await Promise.allSettled([
+        fetchStats(),
+        fetchMembers(),
+        fetchPayments(),
+        fetchAttendance(),
+        fetchTrainers(),
+        fetchExpenses(),
+        fetchReminderLogs(),
+        fetchSettings(),
+        fetchStatsHistory(6),
+      ]);
 
-      setStats(sData);
-      setMembers(mData);
-      setPayments(pData);
-      setAttendance(aData);
-      setTrainers(tData);
-      setExpenses(eData);
-      setReminderLogs(lData);
-      setSettings(setRes);
-      setChartHistory(histData);
+      const [sRes, mRes, pRes, aRes, tRes, eRes, lRes, setR, histRes] = results;
+
+      if (sRes.status === 'fulfilled')    setStats(sRes.value);
+      if (mRes.status === 'fulfilled')    setMembers(mRes.value);
+      if (pRes.status === 'fulfilled')    setPayments(pRes.value);
+      if (aRes.status === 'fulfilled')    setAttendance(aRes.value);
+      if (tRes.status === 'fulfilled')    setTrainers(tRes.value);
+      if (eRes.status === 'fulfilled')    setExpenses(eRes.value);
+      if (lRes.status === 'fulfilled')    setReminderLogs(lRes.value);
+      if (setR.status === 'fulfilled')    setSettings(setR.value);
+      if (histRes.status === 'fulfilled') setChartHistory(histRes.value);
+
+      // Log any individual failures for debugging — but don't surface as toast
+      results.forEach((r, i) => {
+        if (r.status === 'rejected') {
+          const names = ['stats','members','payments','attendance','trainers','expenses','logs','settings','history'];
+          console.warn(`[refreshData] ${names[i]} failed:`, r.reason);
+        }
+      });
     } catch (err) {
       console.error('Error refreshing backend data:', err);
-      toast.error('Failed to load dashboard data. Please refresh.');
     } finally {
       if (showLoader) setIsLoading(false);
     }
