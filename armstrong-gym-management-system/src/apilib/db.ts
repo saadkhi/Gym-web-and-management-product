@@ -69,4 +69,11 @@ export {
   // audit log
   writeAuditLog,
   getAuditLog,
+  // transformations
+  getTransformations,
+  getTransformationById,
+  insertTransformation,
+  updateTransformationRecord,
+  deleteTransformationRecord,
+  nextTransformationId,
 } from '../db';

@@ -723,28 +723,50 @@ export async function nextMemberId(): Promise<string> {
 }
 
 export async function nextPaymentId(): Promise<string> {
-  const rows = await query<{ count: string }>('SELECT COUNT(*) FROM payments');
-  return `PAY-${1000 + Number(rows[0].count) + 1}`;
+  // Use MAX on the numeric suffix to avoid collisions after deletes.
+  // Seed data starts at PAY-1001, so we floor at 1000.
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)) AS max_id
+     FROM payments WHERE id ~ '^PAY-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 1000;
+  return `PAY-${max + 1}`;
 }
 
 export async function nextAttendanceId(): Promise<string> {
-  const rows = await query<{ count: string }>('SELECT COUNT(*) FROM attendance');
-  return `ATT-${5000 + Number(rows[0].count) + 1}`;
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)) AS max_id
+     FROM attendance WHERE id ~ '^ATT-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 5000;
+  return `ATT-${max + 1}`;
 }
 
 export async function nextTrainerId(): Promise<string> {
-  const rows = await query<{ count: string }>('SELECT COUNT(*) FROM trainers');
-  return `TR-${String(Number(rows[0].count) + 1).padStart(2, '0')}`;
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 4) AS INTEGER)) AS max_id
+     FROM trainers WHERE id ~ '^TR-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 0;
+  return `TR-${String(max + 1).padStart(2, '0')}`;
 }
 
 export async function nextExpenseId(): Promise<string> {
-  const rows = await query<{ count: string }>('SELECT COUNT(*) FROM expenses');
-  return `EXP-${2000 + Number(rows[0].count) + 1}`;
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)) AS max_id
+     FROM expenses WHERE id ~ '^EXP-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 2000;
+  return `EXP-${max + 1}`;
 }
 
 export async function nextLogId(): Promise<string> {
-  const rows = await query<{ count: string }>('SELECT COUNT(*) FROM reminder_logs');
-  return `LOG-${3000 + Number(rows[0].count) + 1}`;
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)) AS max_id
+     FROM reminder_logs WHERE id ~ '^LOG-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 3000;
+  return `LOG-${max + 1}`;
 }
 
 // ─── SQL-aggregate stats ───────────────────────────────────────────────────────
@@ -767,8 +789,7 @@ export async function getStatsFromDb(): Promise<{
   outstandingDues: number;
   netProfit: number;
 }> {
-  const today = new Date().toISOString().split('T')[0];          // YYYY-MM-DD
-  const monthPrefix = today.substring(0, 7);                     // YYYY-MM
+  const today = new Date().toISOString().split('T')[0];  // YYYY-MM-DD
 
   // Member status counts + outstanding dues in one query
   const memberStats = await query<{
@@ -794,22 +815,28 @@ export async function getStatsFromDb(): Promise<{
     FROM members
   `, [today]);
 
-  // Payment income aggregates
+  // Payment income aggregates — use date_trunc since 'date' is now TIMESTAMPTZ
   const paymentStats = await query<{
     today_income: string;
     month_income: string;
   }>(`
     SELECT
-      COALESCE(SUM(amount) FILTER (WHERE date::text LIKE $1), 0)::TEXT  AS today_income,
-      COALESCE(SUM(amount) FILTER (WHERE date::text LIKE $2), 0)::TEXT  AS month_income
+      COALESCE(SUM(amount) FILTER (
+        WHERE date::date = $1::date
+      ), 0)::TEXT AS today_income,
+      COALESCE(SUM(amount) FILTER (
+        WHERE date_trunc('month', date::timestamptz) = date_trunc('month', $1::date::timestamptz)
+      ), 0)::TEXT AS month_income
     FROM payments
-  `, [`${today}%`, `${monthPrefix}%`]);
+  `, [today]);
 
-  // Expense aggregate for current month
+  // Expense aggregate for current month — 'date' column is DATE type
   const expenseStats = await query<{ month_expenses: string }>(`
-    SELECT COALESCE(SUM(amount) FILTER (WHERE date LIKE $1), 0)::TEXT AS month_expenses
+    SELECT COALESCE(SUM(amount) FILTER (
+      WHERE date_trunc('month', date::timestamp) = date_trunc('month', $1::date::timestamp)
+    ), 0)::TEXT AS month_expenses
     FROM expenses
-  `, [`${monthPrefix}%`]);
+  `, [today]);
 
   const ms = memberStats[0];
   const ps = paymentStats[0];
@@ -1226,13 +1253,13 @@ export async function getMonthlyHistory(months = 6): Promise<MonthlyHistoryPoint
       FROM generate_series(${months - 1}, 0, -1) AS n
     ),
     income_by_month AS (
-      SELECT SUBSTRING(date, 1, 7) AS month,
+      SELECT to_char(date_trunc('month', date::timestamp), 'YYYY-MM') AS month,
              COALESCE(SUM(amount), 0) AS income
       FROM payments
       GROUP BY 1
     ),
     expenses_by_month AS (
-      SELECT SUBSTRING(date, 1, 7) AS month,
+      SELECT to_char(date_trunc('month', date::timestamp), 'YYYY-MM') AS month,
              COALESCE(SUM(amount), 0) AS expenses
       FROM expenses
       GROUP BY 1
@@ -1277,8 +1304,9 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration002 }     = await import('./migrations/002_date_columns_to_date_type');
   const { migration003 }     = await import('./migrations/003_audit_log_table');
   const { migration004 }     = await import('./migrations/004_settings_website_content');
+  const { migration005 }     = await import('./migrations/005_transformations_table');
 
-  await runMigrations([migration001, migration002, migration003, migration004]);
+  await runMigrations([migration001, migration002, migration003, migration004, migration005]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────
@@ -1357,4 +1385,90 @@ export async function getAuditLog(
     after:      r.after_json   ?? null,
     metadata:   r.metadata     ?? null,
   }));
+}
+
+// ─── Transformation queries ────────────────────────────────────────────────────
+import type { Transformation } from './types';
+
+const TRANSFORMATION_SELECT = `
+  SELECT
+    id,
+    client_name    AS "clientName",
+    age,
+    category,
+    duration,
+    stat_primary   AS "statPrimary",
+    stat_secondary AS "statSecondary",
+    before_img     AS "beforeImg",
+    after_img      AS "afterImg",
+    trainer_name   AS "trainerName",
+    quote,
+    display_order  AS "displayOrder",
+    is_published   AS "isPublished",
+    created_at     AS "createdAt"
+  FROM transformations
+`;
+
+export async function getTransformations(publishedOnly = false): Promise<Transformation[]> {
+  const where = publishedOnly ? ' WHERE is_published = TRUE' : '';
+  return query<Transformation>(TRANSFORMATION_SELECT + where + ' ORDER BY display_order ASC, created_at DESC');
+}
+
+export async function getTransformationById(id: string): Promise<Transformation | null> {
+  const rows = await query<Transformation>(TRANSFORMATION_SELECT + ' WHERE id = $1', [id]);
+  return rows[0] ?? null;
+}
+
+export async function insertTransformation(t: Transformation): Promise<void> {
+  await execute(
+    `INSERT INTO transformations
+       (id, client_name, age, category, duration, stat_primary, stat_secondary,
+        before_img, after_img, trainer_name, quote, display_order, is_published, created_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+    [
+      t.id, t.clientName, t.age, t.category, t.duration,
+      t.statPrimary, t.statSecondary, t.beforeImg, t.afterImg,
+      t.trainerName, t.quote, t.displayOrder, t.isPublished, t.createdAt,
+    ]
+  );
+}
+
+export async function updateTransformationRecord(id: string, t: Partial<Transformation>): Promise<Transformation | null> {
+  const map: Record<string, string> = {
+    clientName:    'client_name',
+    age:           'age',
+    category:      'category',
+    duration:      'duration',
+    statPrimary:   'stat_primary',
+    statSecondary: 'stat_secondary',
+    beforeImg:     'before_img',
+    afterImg:      'after_img',
+    trainerName:   'trainer_name',
+    quote:         'quote',
+    displayOrder:  'display_order',
+    isPublished:   'is_published',
+  };
+  const fields: string[] = [];
+  const vals: any[]      = [];
+  let i = 1;
+  for (const [key, col] of Object.entries(map)) {
+    if (key in t) { fields.push(`${col} = $${i++}`); vals.push((t as any)[key]); }
+  }
+  if (fields.length === 0) return getTransformationById(id);
+  vals.push(id);
+  await execute(`UPDATE transformations SET ${fields.join(', ')} WHERE id = $${i}`, vals);
+  return getTransformationById(id);
+}
+
+export async function deleteTransformationRecord(id: string): Promise<void> {
+  await execute('DELETE FROM transformations WHERE id = $1', [id]);
+}
+
+export async function nextTransformationId(): Promise<string> {
+  const rows = await query<{ max_id: string | null }>(
+    `SELECT MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)) AS max_id
+     FROM transformations WHERE id ~ '^TRF-[0-9]+$'`
+  );
+  const max = rows[0]?.max_id ? Number(rows[0].max_id) : 0;
+  return `TRF-${String(max + 1).padStart(3, '0')}`;
 }

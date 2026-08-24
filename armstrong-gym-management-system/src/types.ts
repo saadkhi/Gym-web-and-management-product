@@ -121,3 +121,23 @@ export interface SystemStats {
   outstandingDues: number;
   netProfit: number;
 }
+
+// ─── Client Transformation ────────────────────────────────────────────────────
+export type TransformationCategory = 'fatloss' | 'muscle' | 'recomp' | 'strength';
+
+export interface Transformation {
+  id: string;                        // e.g. "TRF-001"
+  clientName: string;
+  age: number;
+  category: TransformationCategory;
+  duration: string;                  // e.g. "12 Weeks"
+  statPrimary: string;               // e.g. "-18 kg Fat Loss"
+  statSecondary: string;             // e.g. "28% to 14% Body Fat"
+  beforeImg: string;                 // URL or base64
+  afterImg: string;                  // URL or base64
+  trainerName: string;
+  quote: string;
+  displayOrder: number;              // lower = shown first
+  isPublished: boolean;
+  createdAt: string;
+}
