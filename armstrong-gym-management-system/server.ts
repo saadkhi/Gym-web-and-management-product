@@ -67,6 +67,12 @@ import {
   renewMembership,
   // historical chart
   getMonthlyHistory,
+  // transformations
+  getTransformations,
+  insertTransformation,
+  updateTransformationRecord,
+  deleteTransformationRecord,
+  nextTransformationId,
 } from './src/db';
 
 import type { Member, Payment, Attendance, Trainer, Expense, ReminderLog } from './src/types';
@@ -723,8 +729,59 @@ async function startServer() {
     } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
   });
 
-  // ─── Admin: clear seed demo data ──────────────────────────────────────────
-  // Removes demo trainers, members, payments, attendance, and expenses that
+  // ─── Transformations ───────────────────────────────────────────────────────
+  app.get('/api/transformations', async (req, res) => {
+    try {
+      const allParam = req.query.all as string | undefined;
+      // ?all=1 = admin-only, returns unpublished too (requireAuth check inside)
+      const publishedOnly = allParam !== '1';
+      return res.json(await getTransformations(publishedOnly));
+    } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+  });
+
+  app.post('/api/transformations', requireAuth, async (req, res) => {
+    try {
+      const body = req.body;
+      if (!body.clientName) return res.status(400).json({ error: 'clientName is required' });
+      const { uploadToCloudinary } = await import('./src/lib/cloudinary');
+      let beforeImg = body.beforeImg || '';
+      let afterImg  = body.afterImg  || '';
+      if (beforeImg.startsWith('data:')) beforeImg = await uploadToCloudinary(beforeImg, 'members');
+      if (afterImg.startsWith('data:'))  afterImg  = await uploadToCloudinary(afterImg,  'members');
+      const newId = await nextTransformationId();
+      const transformation = {
+        id: newId, clientName: body.clientName, age: Number(body.age) || 0,
+        category: body.category || 'fatloss', duration: body.duration || '',
+        statPrimary: body.statPrimary || '', statSecondary: body.statSecondary || '',
+        beforeImg, afterImg, trainerName: body.trainerName || '', quote: body.quote || '',
+        displayOrder: Number(body.displayOrder) || 0,
+        isPublished: body.isPublished !== false,
+        createdAt: new Date().toISOString().split('T')[0],
+      };
+      await insertTransformation(transformation as any);
+      return res.status(201).json(transformation);
+    } catch (err) { console.error('[transformations POST]', err); return res.status(500).json({ error: 'Internal server error' }); }
+  });
+
+  app.put('/api/transformations/:id', requireAuth, async (req, res) => {
+    try {
+      const { uploadToCloudinary } = await import('./src/lib/cloudinary');
+      const body = { ...req.body };
+      if (body.beforeImg?.startsWith('data:')) body.beforeImg = await uploadToCloudinary(body.beforeImg, 'members');
+      if (body.afterImg?.startsWith('data:'))  body.afterImg  = await uploadToCloudinary(body.afterImg,  'members');
+      const updated = await updateTransformationRecord(req.params.id, body);
+      if (!updated) return res.status(404).json({ error: 'Transformation not found' });
+      return res.json(updated);
+    } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+  });
+
+  app.delete('/api/transformations/:id', requireAuth, async (req, res) => {
+    try {
+      await deleteTransformationRecord(req.params.id);
+      return res.json({ success: true });
+    } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
+  });
+
   // ─── Admin: clear seed demo data ──────────────────────────────────────────
   // Removes demo trainers/members inserted by seedDbIfNeeded() on first deploy.
   app.delete('/api/seed-data', requireAuth, async (_req, res) => {

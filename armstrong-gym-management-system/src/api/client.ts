@@ -7,6 +7,7 @@ import {
   ReminderLog,
   SystemStats,
   AdminUser,
+  Transformation,
 } from '../types';
 
 // Re-export the PageResult shape so consumers can type against it without
@@ -431,6 +432,43 @@ export async function updateSettings(settings: any): Promise<any> {
     body: JSON.stringify(settings),
   });
   if (!res.ok) throw new Error('Failed to save settings');
+  return res.json();
+}
+
+// ─── Transformations ────────────────────────────────────────────────────────
+export async function fetchPublicTransformations(): Promise<Transformation[]> {
+  const res = await fetch(`${API_BASE}/transformations`);
+  if (!res.ok) throw new Error('Failed to fetch transformations');
+  return res.json();
+}
+
+export async function fetchAllTransformations(): Promise<Transformation[]> {
+  const res = await apiFetch(`${API_BASE}/transformations?all=1`);
+  if (!res.ok) throw new Error('Failed to fetch transformations');
+  return res.json();
+}
+
+export async function createTransformation(data: Partial<Transformation>): Promise<Transformation> {
+  const res = await apiFetch(`${API_BASE}/transformations`, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Failed to create transformation'); }
+  return res.json();
+}
+
+export async function updateTransformation(id: string, data: Partial<Transformation>): Promise<Transformation> {
+  const res = await apiFetch(`${API_BASE}/transformations/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Failed to update transformation'); }
+  return res.json();
+}
+
+export async function deleteTransformation(id: string): Promise<{ success: boolean }> {
+  const res = await apiFetch(`${API_BASE}/transformations/${id}`, { method: 'DELETE' });
+  if (!res.ok) throw new Error('Failed to delete transformation');
   return res.json();
 }
 

@@ -14,6 +14,7 @@ import { ExpensesModule } from './components/ExpensesModule';
 import { ReportsModule } from './components/ReportsModule';
 import { WhatsAppModule } from './components/WhatsAppModule';
 import { SettingsModal } from './components/SettingsModal';
+import { TransformationsModule } from './components/TransformationsModule';
 import { LoginModal } from './components/LoginModal';
 
 import {

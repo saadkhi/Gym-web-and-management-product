@@ -1,13 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import {
   LayoutDashboard, Users, CreditCard, QrCode, Dumbbell,
-  Receipt, BarChart3, MessageSquare, Settings, Globe, LogOut, X,
+  Receipt, BarChart3, MessageSquare, Settings, Globe, LogOut, X, Sparkles,
 } from 'lucide-react';
 import { Logo } from './Logo';
 
 export type ActiveTab =
   | 'dashboard' | 'members' | 'payments' | 'attendance'
-  | 'trainers'  | 'expenses' | 'reports'  | 'whatsapp' | 'settings';
+  | 'trainers'  | 'expenses' | 'reports'  | 'whatsapp'
+  | 'transformations' | 'settings';
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -37,6 +38,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'trainers',   label: 'Trainers',           icon: Dumbbell },
     { id: 'expenses',   label: 'Expenses',           icon: Receipt },
     { id: 'reports',    label: 'Reports',            icon: BarChart3 },
+    { id: 'transformations', label: 'Transformations', icon: Sparkles },
     { id: 'whatsapp',   label: 'WhatsApp Reminders', icon: MessageSquare },
     { id: 'settings',   label: 'Settings & Cron',   icon: Settings },
   ];
