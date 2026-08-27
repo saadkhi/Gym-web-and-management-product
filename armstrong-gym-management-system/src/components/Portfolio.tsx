@@ -86,7 +86,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   const [trialPhone, setTrialPhone] = useState('');
   const [trialSlot, setTrialSlot] = useState('Morning (7 AM - 10 AM)');
   const [trialGoal, setTrialGoal] = useState('Weight Loss & Fat Shred');
-  const [activeTransformationTab, setActiveTransformationTab] = useState<'all' | 'fatloss' | 'muscle'>('all');
+  const [activeTransformationTab, setActiveTransformationTab] = useState<'all' | 'fatloss' | 'muscle' | 'recomp' | 'strength'>('all');
   const [activeTrainerModal, setActiveTrainerModal] = useState<any | null>(null);
   const [liveTrainers, setLiveTrainers] = useState<Trainer[]>([]);
   const [liveTransformations, setLiveTransformations] = useState<Transformation[]>([]);
@@ -375,16 +375,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
     }));
 
   // Transformations shown here come from real client data.
-  // Add entries via the admin portal (Trainers → client results).
-  const transformations: Array<{
-    id: number; clientName: string; age: number;
-    category: 'fatloss' | 'muscle'; duration: string;
-    statPrimary: string; statSecondary: string;
-    beforeImg: string; afterImg: string;
-    trainer: string; quote: string;
-  }> = [];
-
-  const filteredTransformations = transformations.filter(
+  // Transformations come live from the DB (admin manages via Transformations tab)
+  const filteredTransformations = liveTransformations.filter(
     (t) => activeTransformationTab === 'all' || t.category === activeTransformationTab
   );
 
@@ -770,37 +762,23 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </p>
 
             {/* Filter Tabs */}
-            <div className="flex items-center justify-center gap-2 pt-4">
-              <button
-                onClick={() => setActiveTransformationTab('all')}
-                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
-                  activeTransformationTab === 'all'
-                    ? 'bg-[#E51924] text-white shadow-lg shadow-red-500/20'
-                    : 'glass-card text-white/60 hover:text-white'
-                }`}
-              >
-                All Transformations
-              </button>
-              <button
-                onClick={() => setActiveTransformationTab('fatloss')}
-                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
-                  activeTransformationTab === 'fatloss'
-                    ? 'bg-[#E51924] text-white shadow-lg shadow-red-500/20'
-                    : 'glass-card text-white/60 hover:text-white'
-                }`}
-              >
-                Fat Loss
-              </button>
-              <button
-                onClick={() => setActiveTransformationTab('muscle')}
-                className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
-                  activeTransformationTab === 'muscle'
-                    ? 'bg-[#E51924] text-white shadow-lg shadow-red-500/20'
-                    : 'glass-card text-white/60 hover:text-white'
-                }`}
-              >
-                Muscle Gain
-              </button>
+            <div className="flex items-center justify-center gap-2 pt-4 flex-wrap">
+              {(['all', 'fatloss', 'muscle', 'recomp', 'strength'] as const).map((tab) => (
+                <button key={tab}
+                  onClick={() => setActiveTransformationTab(tab === 'all' ? 'all' : tab)}
+                  className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
+                    activeTransformationTab === tab
+                      ? 'bg-[#E51924] text-white shadow-lg shadow-red-500/20'
+                      : 'glass-card text-white/60 hover:text-white'
+                  }`}
+                >
+                  {tab === 'all' ? 'All Transformations'
+                    : tab === 'fatloss' ? 'Fat Loss'
+                    : tab === 'muscle' ? 'Muscle Gain'
+                    : tab === 'recomp' ? 'Body Recomp'
+                    : 'Strength'}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -834,7 +812,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                       {t.clientName} <span className="text-xs text-white/40 font-normal">({t.age} yrs)</span>
                     </h3>
                     <p className="text-xs text-white/50 font-mono mt-0.5">
-                      Coach: <strong className="text-white">{t.trainer}</strong>
+                      Coach: <strong className="text-white">{t.trainerName}</strong>
                     </p>
                   </div>
 
