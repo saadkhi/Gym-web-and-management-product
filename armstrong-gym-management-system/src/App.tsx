@@ -25,6 +25,7 @@ import {
   Expense,
   ReminderLog,
   SystemStats,
+  Transformation,
 } from './types';
 
 import {
@@ -52,6 +53,10 @@ import {
   triggerCronAutomation,
   fetchSettings,
   updateSettings,
+  fetchAllTransformations,
+  createTransformation,
+  updateTransformation,
+  deleteTransformation,
 } from './api/client';
 
 // ─── Skeleton shimmer components ────────────────────────────────────────────────
@@ -181,6 +186,7 @@ export default function App() {
   const [reminderLogs, setReminderLogs] = useState<ReminderLog[]>([]);
   const [settings, setSettings] = useState<any>(null);
   const [chartHistory, setChartHistory] = useState<MonthlyHistoryPoint[]>([]);
+  const [transformations, setTransformations] = useState<Transformation[]>([]);
 
   // Modals & Selections
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
@@ -231,9 +237,10 @@ export default function App() {
         fetchReminderLogs(),
         fetchSettings(),
         fetchStatsHistory(6),
+        fetchAllTransformations(),
       ]);
 
-      const [sRes, mRes, pRes, aRes, tRes, eRes, lRes, setR, histRes] = results;
+      const [sRes, mRes, pRes, aRes, tRes, eRes, lRes, setR, histRes, trfRes] = results;
 
       if (sRes.status === 'fulfilled')    setStats(sRes.value);
       if (mRes.status === 'fulfilled')    setMembers(mRes.value);
@@ -244,11 +251,11 @@ export default function App() {
       if (lRes.status === 'fulfilled')    setReminderLogs(lRes.value);
       if (setR.status === 'fulfilled')    setSettings(setR.value);
       if (histRes.status === 'fulfilled') setChartHistory(histRes.value);
+      if (trfRes.status === 'fulfilled')  setTransformations(trfRes.value);
 
-      // Log any individual failures for debugging — but don't surface as toast
       results.forEach((r, i) => {
         if (r.status === 'rejected') {
-          const names = ['stats','members','payments','attendance','trainers','expenses','logs','settings','history'];
+          const names = ['stats','members','payments','attendance','trainers','expenses','logs','settings','history','transformations'];
           console.warn(`[refreshData] ${names[i]} failed:`, r.reason);
         }
       });
@@ -493,6 +500,24 @@ export default function App() {
                     return res;
                   }}
                   onTriggerCron={handleTriggerCron}
+                />
+              )}
+
+              {activeTab === 'transformations' && (
+                <TransformationsModule
+                  transformations={transformations}
+                  onAdd={async (data) => {
+                    await createTransformation(data);
+                    await refreshData();
+                  }}
+                  onUpdate={async (id, data) => {
+                    await updateTransformation(id, data);
+                    await refreshData();
+                  }}
+                  onDelete={async (id) => {
+                    await deleteTransformation(id);
+                    await refreshData();
+                  }}
                 />
               )}
 

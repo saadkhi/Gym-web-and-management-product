@@ -29,8 +29,8 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Logo } from './Logo';
-import { submitMemberBill, fetchPublicTrainers, fetchPublicSettings } from '../api/client';
-import { Trainer } from '../types';
+import { submitMemberBill, fetchPublicTrainers, fetchPublicSettings, fetchPublicTransformations } from '../api/client';
+import { Trainer, Transformation } from '../types';
 import gymBg from '../../assets/gym-bg.jpeg';
 
 // ── Plan type (matches plansJson stored in settings) ─────────────────────────
@@ -89,6 +89,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   const [activeTransformationTab, setActiveTransformationTab] = useState<'all' | 'fatloss' | 'muscle'>('all');
   const [activeTrainerModal, setActiveTrainerModal] = useState<any | null>(null);
   const [liveTrainers, setLiveTrainers] = useState<Trainer[]>([]);
+  const [liveTransformations, setLiveTransformations] = useState<Transformation[]>([]);
 
   // ── Dynamic site settings fetched from the admin portal ──────────────────
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({
@@ -257,6 +258,13 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
     fetchPublicTrainers()
       .then((data) => setLiveTrainers(data))
       .catch(() => { /* silently fall back to static data */ });
+  }, []);
+
+  // Fetch live published transformations
+  useEffect(() => {
+    fetchPublicTransformations()
+      .then((data) => setLiveTransformations(data))
+      .catch(() => { /* keep empty — shows "Coming Soon" state */ });
   }, []);
 
   // Client Payment Bill Submission Modal state
