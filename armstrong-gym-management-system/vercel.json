@@ -11,6 +11,7 @@
     { "source": "/api/settings/clear-seed",            "destination": "/api/settings?_route=clear-seed" },
     { "source": "/api/transformations/:id",             "destination": "/api/transformations?_id=:id" },
     { "source": "/api/stats/history",                 "destination": "/api/stats?_route=history" },
+    { "source": "/api/health",                         "destination": "/api/stats?_route=health" },
     { "source": "/api/members/:id",                   "destination": "/api/members?_id=:id" },
     { "source": "/api/members/:id/renew",             "destination": "/api/members?_id=:id&_route=renew" },
     { "source": "/api/payments/submit-bill",          "destination": "/api/payments?_route=submit-bill" },
