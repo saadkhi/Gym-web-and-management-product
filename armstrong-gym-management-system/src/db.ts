@@ -435,9 +435,19 @@ export async function updateMemberRecord(id: string, m: Partial<Member>): Promis
 }
 
 export async function deleteMemberRecord(id: string): Promise<void> {
-  await execute('DELETE FROM payments WHERE member_id = $1', [id]);
-  await execute('DELETE FROM attendance WHERE member_id = $1', [id]);
-  await execute('DELETE FROM members WHERE id = $1', [id]);
+  // Run all dependent-table deletes + member delete in one transaction.
+  // Using CASCADE FKs on payments/attendance means those would auto-delete,
+  // but doing it explicitly in the same transaction is faster and more reliable
+  // on serverless DB connections (avoids 3 separate round-trips).
+  await withTransaction(async (client) => {
+    // Delete child records first (payments, attendance reference member via FK CASCADE;
+    // reminder_logs use SET NULL — delete them too for a clean wipe)
+    await client.query('DELETE FROM reminder_logs WHERE member_id = $1', [id]);
+    await client.query('DELETE FROM payments    WHERE member_id = $1', [id]);
+    await client.query('DELETE FROM attendance  WHERE member_id = $1', [id]);
+    // Now delete the member itself
+    await client.query('DELETE FROM members WHERE id = $1', [id]);
+  });
 }
 
 // ─── Payment queries ───────────────────────────────────────────────────────────
