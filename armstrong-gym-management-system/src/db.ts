@@ -303,10 +303,16 @@ export async function seedDbIfNeeded(): Promise<void> {
     }
   }
 
-  // Seed payments
+  // Seed payments — only when there are seed members to reference
   const payRows = await query('SELECT id FROM payments LIMIT 1');
   if (payRows.length === 0) {
+    // Only seed if the referenced members actually exist (avoids FK violation
+    // when admin deleted seed members but payments table was also wiped)
+    const memberIds = new Set(
+      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
+    );
     for (const p of initialPayments) {
+      if (!memberIds.has(p.memberId)) continue; // skip if member was deleted
       await execute(
         `INSERT INTO payments (id,member_id,member_name,amount,payment_method,date,transaction_id,
           bill_url,verification_status,verified_by,verified_at,notes)
@@ -317,10 +323,14 @@ export async function seedDbIfNeeded(): Promise<void> {
     }
   }
 
-  // Seed attendance
+  // Seed attendance — only when members exist to reference
   const attRows = await query('SELECT id FROM attendance LIMIT 1');
   if (attRows.length === 0) {
+    const memberIds = new Set(
+      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
+    );
     for (const a of initialAttendance) {
+      if (!memberIds.has(a.memberId)) continue;
       await execute(
         `INSERT INTO attendance (id,member_id,member_name,date,time,check_in_method)
          VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
@@ -353,10 +363,14 @@ export async function seedDbIfNeeded(): Promise<void> {
     }
   }
 
-  // Seed reminder logs
+  // Seed reminder logs — only when members exist to reference
   const logRows = await query('SELECT id FROM reminder_logs LIMIT 1');
   if (logRows.length === 0) {
+    const memberIds = new Set(
+      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
+    );
     for (const l of initialReminderLogs) {
+      if (!memberIds.has(l.memberId)) continue;
       await execute(
         `INSERT INTO reminder_logs (id,member_id,member_name,phone,type,message,sent_at,status)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO NOTHING`,
@@ -1315,8 +1329,9 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration003 }     = await import('./migrations/003_audit_log_table');
   const { migration004 }     = await import('./migrations/004_settings_website_content');
   const { migration005 }     = await import('./migrations/005_transformations_table');
+  const { migration006 }     = await import('./migrations/006_fix_reminder_logs_fk');
 
-  await runMigrations([migration001, migration002, migration003, migration004, migration005]);
+  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────
