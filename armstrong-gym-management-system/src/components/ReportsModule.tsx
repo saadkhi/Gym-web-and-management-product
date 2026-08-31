@@ -107,30 +107,126 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
   const exportPDFReport = () => {
     try {
       const doc = new jsPDF();
+      const pageW = doc.internal.pageSize.getWidth();
+
+      // Header
       doc.setFontSize(18);
+      doc.setFont('helvetica', 'bold');
       doc.text('ARMSTRONG GYM MANAGEMENT SYSTEM', 14, 20);
-      doc.setFontSize(12);
+
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
       doc.text(`Executive Summary Report — ${range}`, 14, 28);
       doc.text(`Generated: ${new Date().toLocaleDateString('en-PK')}`, 14, 34);
+
+      // Separator line
+      doc.setDrawColor(180, 180, 180);
+      doc.setLineWidth(0.5);
+      doc.line(14, 38, pageW - 14, 38);
+
+      // KPI summary
       doc.setFontSize(10);
-      doc.text('─'.repeat(80), 14, 40);
-      doc.text(`Total Income:    Rs.${totalIncome.toLocaleString('en-PK')}`, 14, 48);
-      doc.text(`Total Expenses:  Rs.${totalExpenses.toLocaleString('en-PK')}`, 14, 56);
-      doc.text(`Net Profit:      Rs.${netProfit.toLocaleString('en-PK')}`, 14, 64);
-      doc.text(`Total Members:   ${members.length}`, 14, 72);
-      doc.text('─'.repeat(80), 14, 80);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(22, 163, 74);
+      doc.text(`Total Income:   Rs. ${totalIncome.toLocaleString('en-PK')}`, 14, 46);
+      doc.setTextColor(220, 38, 38);
+      doc.text(`Total Expenses: Rs. ${totalExpenses.toLocaleString('en-PK')}`, 14, 53);
+      doc.setTextColor(netProfit >= 0 ? 22 : 220, netProfit >= 0 ? 163 : 38, netProfit >= 0 ? 74 : 38);
+      doc.text(`Net Profit:     Rs. ${netProfit.toLocaleString('en-PK')}`, 14, 60);
+      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'normal');
+      doc.text(`Total Members:  ${members.length}`, 14, 67);
+
+      // Separator line
+      doc.line(14, 71, pageW - 14, 71);
+
+      // Payments table
       doc.setFontSize(12);
-      doc.text('Recent Payments:', 14, 90);
-      let y = 100;
+      doc.setFont('helvetica', 'bold');
+      doc.text('Payment Transactions', 14, 79);
+
+      // Table header
       doc.setFontSize(9);
-      filteredPayments.slice(0, 15).forEach((p, i) => {
-        doc.text(
-          `${i + 1}. ${p.id} | ${p.memberName} (${p.memberId}) | ${p.paymentMethod} | Rs.${p.amount}`,
-          14, y
-        );
-        y += 7;
+      doc.setFillColor(240, 240, 240);
+      doc.rect(14, 83, pageW - 28, 7, 'F');
+      doc.setTextColor(80, 80, 80);
+      doc.text('#',    16, 88);
+      doc.text('ID',   24, 88);
+      doc.text('Member',    56, 88);
+      doc.text('Method',   110, 88);
+      doc.text('Date',     135, 88);
+      doc.text('Amount',   175, 88);
+
+      let y = 97;
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(0, 0, 0);
+
+      filteredPayments.slice(0, 20).forEach((p, i) => {
         if (y > 270) { doc.addPage(); y = 20; }
+        if (i % 2 === 0) {
+          doc.setFillColor(250, 250, 250);
+          doc.rect(14, y - 4, pageW - 28, 7, 'F');
+        }
+        doc.setFontSize(8);
+        doc.text(String(i + 1),                          16, y);
+        doc.text(p.id,                                   24, y);
+        doc.text(`${p.memberName.substring(0, 18)} (${p.memberId})`, 56, y);
+        doc.text(p.paymentMethod,                       110, y);
+        doc.text(String(p.date).substring(0, 10),       135, y);
+        doc.text(`Rs. ${Number(p.amount).toLocaleString('en-PK')}`, 175, y);
+        y += 7;
       });
+
+      // Expenses table
+      if (filteredExpenses.length > 0) {
+        if (y > 240) { doc.addPage(); y = 20; }
+        y += 6;
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Expense Vouchers', 14, y);
+        y += 8;
+
+        doc.setFontSize(9);
+        doc.setFillColor(240, 240, 240);
+        doc.rect(14, y - 4, pageW - 28, 7, 'F');
+        doc.setTextColor(80, 80, 80);
+        doc.text('#',    16, y);
+        doc.text('ID',   24, y);
+        doc.text('Title',     56, y);
+        doc.text('Category', 115, y);
+        doc.text('Date',     148, y);
+        doc.text('Amount',   175, y);
+        y += 8;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(0, 0, 0);
+        filteredExpenses.slice(0, 20).forEach((e, i) => {
+          if (y > 270) { doc.addPage(); y = 20; }
+          if (i % 2 === 0) {
+            doc.setFillColor(250, 250, 250);
+            doc.rect(14, y - 4, pageW - 28, 7, 'F');
+          }
+          doc.setFontSize(8);
+          doc.text(String(i + 1),                       16, y);
+          doc.text(e.id,                                24, y);
+          doc.text(e.title.substring(0, 25),            56, y);
+          doc.text(e.category,                         115, y);
+          doc.text(String(e.date).substring(0, 10),    148, y);
+          doc.text(`Rs. ${Number(e.amount).toLocaleString('en-PK')}`, 175, y);
+          y += 7;
+        });
+      }
+
+      // Footer
+      const totalPages = (doc as any).internal.getNumberOfPages();
+      for (let pg = 1; pg <= totalPages; pg++) {
+        doc.setPage(pg);
+        doc.setFontSize(8);
+        doc.setTextColor(150, 150, 150);
+        doc.text('Armstrong Gym & Fitness Club — Confidential', 14, 290);
+        doc.text(`Page ${pg} of ${totalPages}`, pageW - 30, 290);
+      }
+
       doc.save(`Armstrong_Gym_Report_${range}.pdf`);
       toast.success('PDF Report downloaded!');
     } catch (err: any) {
@@ -185,17 +281,17 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         <div class="kpis">
           <div class="kpi income">
             <div style="font-size:9pt;color:#666;text-transform:uppercase">Total Income</div>
-            <div class="val">Rs.${totalIncome.toLocaleString('en-PK')}</div>
+            <div class="val">Rs. ${totalIncome.toLocaleString('en-PK')}</div>
             <div style="font-size:9pt;color:#666">${filteredPayments.length} transactions</div>
           </div>
           <div class="kpi expense">
             <div style="font-size:9pt;color:#666;text-transform:uppercase">Total Expenses</div>
-            <div class="val">Rs.${totalExpenses.toLocaleString('en-PK')}</div>
+            <div class="val">Rs. ${totalExpenses.toLocaleString('en-PK')}</div>
             <div style="font-size:9pt;color:#666">${filteredExpenses.length} vouchers</div>
           </div>
           <div class="kpi profit">
             <div style="font-size:9pt;color:#666;text-transform:uppercase">Net Profit</div>
-            <div class="val">Rs.${netProfit.toLocaleString('en-PK')}</div>
+            <div class="val">Rs. ${netProfit.toLocaleString('en-PK')}</div>
             <div style="font-size:9pt;color:#666">Income minus expenses</div>
           </div>
         </div>

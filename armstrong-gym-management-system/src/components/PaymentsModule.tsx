@@ -742,44 +742,99 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
       {/* Receipt modal */}
       {selectedReceipt && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
-          <div ref={receiptModalRef} className="bg-[#0D0D0D] border border-white/15 rounded-3xl w-full max-w-md p-6 space-y-6 shadow-2xl relative">
+          <div ref={receiptModalRef} className="bg-[#0D0D0D] border border-white/15 rounded-3xl w-full max-w-sm p-6 shadow-2xl relative">
             <button onClick={() => setSelectedReceipt(null)} className="absolute top-4 right-4 text-white/50 hover:text-white" aria-label="Close">
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
-            <div className="text-center">
-              <h3 id="receipt-modal-title" className="text-sm font-extrabold text-white">Fee Payment Receipt</h3>
-              <p className="text-[11px] text-white/50">Armstrong Gym Official Voucher</p>
-            </div>
-            <div className="bg-black/60 border border-white/10 rounded-2xl p-5 space-y-4 font-mono text-xs">
-              <div className="flex justify-between items-center border-b border-white/10 pb-3">
-                <img src={logoImg} alt="Logo" className="h-10 w-auto rounded-lg" />
+
+            <h3 id="receipt-modal-title" className="text-sm font-extrabold text-white text-center mb-4">
+              Payment Receipt
+            </h3>
+
+            {/* White receipt card — looks good on screen AND when printed */}
+            <div className="bg-white rounded-2xl p-5 space-y-3 text-xs font-mono shadow-xl">
+              {/* Header */}
+              <div className="flex items-center justify-between pb-3 border-b border-gray-200">
+                <div className="flex items-center gap-2">
+                  <img src={logoImg} alt="Armstrong Gym Logo" className="h-10 w-auto rounded" />
+                  <div>
+                    <p className="text-[11px] font-black text-gray-800 uppercase tracking-wide">Armstrong Gym</p>
+                    <p className="text-[9px] text-gray-500">Official Payment Voucher</p>
+                  </div>
+                </div>
                 <div className="text-right">
-                  <p className="text-emerald-400 font-bold">{selectedReceipt.id}</p>
-                  <p className="text-[10px] text-white/40">{selectedReceipt.date}</p>
+                  <p className="text-xs font-black text-green-600">{selectedReceipt.id}</p>
+                  <p className="text-[9px] text-gray-400">{String(selectedReceipt.date).substring(0, 10)}</p>
                 </div>
               </div>
-              <div className="space-y-1.5 text-white/80">
+
+              {/* Amount — prominently displayed */}
+              <div className="bg-green-50 border border-green-200 rounded-xl p-3 text-center">
+                <p className="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Amount Paid</p>
+                <p className="text-2xl font-black text-green-600 mt-0.5">Rs. {Number(selectedReceipt.amount).toLocaleString('en-PK')}</p>
+              </div>
+
+              {/* Details */}
+              <div className="space-y-2">
                 {[
-                  ['Member', selectedReceipt.memberName],
-                  ['Member ID', selectedReceipt.memberId],
-                  ['Method', selectedReceipt.paymentMethod],
-                  ['UTR / TXN', selectedReceipt.transactionId || 'N/A'],
-                  ['Status', selectedReceipt.verificationStatus || 'Verified'],
+                  ['Member Name',  selectedReceipt.memberName],
+                  ['Member ID',    selectedReceipt.memberId],
+                  ['Payment Method', selectedReceipt.paymentMethod],
+                  ['Transaction ID', selectedReceipt.transactionId || '—'],
+                  ['Status',       selectedReceipt.verificationStatus === 'Pending Verification' ? 'Pending' : 'Verified ✓'],
+                  ['Date',         String(selectedReceipt.date).substring(0, 16).replace('T', ' ')],
                 ].map(([label, val]) => (
-                  <p key={label} className="flex justify-between">
-                    <span className="text-white/40">{label}:</span>
-                    <span className="font-bold text-white">{val}</span>
-                  </p>
+                  <div key={label} className="flex items-start justify-between gap-2">
+                    <span className="text-gray-400 shrink-0 text-[10px]">{label}</span>
+                    <span className={`font-bold text-[11px] text-right ${
+                      label === 'Status' && String(val).includes('✓') ? 'text-green-600' :
+                      label === 'Transaction ID' ? 'text-blue-600 font-mono' :
+                      'text-gray-800'
+                    }`}>{val}</span>
+                  </div>
                 ))}
               </div>
-              <div className="border-t border-white/10 pt-3 flex justify-between items-baseline text-sm">
-                <span className="font-bold text-white/90">Amount Received:</span>
-                <span className="font-black text-emerald-400 text-lg">Rs. {selectedReceipt.amount.toLocaleString('en-PK')}</span>
+
+              {/* Footer */}
+              <div className="border-t border-gray-200 pt-2 text-center">
+                <p className="text-[9px] text-gray-400">Rimjhim Tower, Safoor, Scheme 33, Karachi</p>
+                <p className="text-[9px] text-gray-400">0332 2464479 • armstrong-gym.vercel.app</p>
               </div>
             </div>
-            <button onClick={() => window.print()}
-              className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-2">
-              <Printer className="w-4 h-4" aria-hidden="true" />Print Receipt
+
+            {/* Print button */}
+            <button onClick={() => {
+                const win = window.open('', '_blank', 'width=400,height=600');
+                if (!win) return;
+                win.document.write(`
+                  <html><head><title>Receipt ${selectedReceipt.id}</title>
+                  <style>body{font-family:Arial,sans-serif;margin:20px;font-size:11px;}
+                  h2{margin:0 0 4px;font-size:14px;}
+                  .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #eee;}
+                  .label{color:#888;} .val{font-weight:bold;}
+                  .amount{text-align:center;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;margin:10px 0;}
+                  .amount p{margin:0;font-size:22px;font-weight:900;color:#16a34a;}
+                  .footer{text-align:center;color:#aaa;font-size:9px;margin-top:10px;}</style>
+                  </head><body>
+                  <div style="text-align:center;margin-bottom:12px;">
+                    <h2>Armstrong Gym &amp; Fitness Club</h2>
+                    <div style="color:#666;font-size:9px">Official Payment Voucher</div>
+                    <div style="color:#888;font-size:10px">${selectedReceipt.id} &bull; ${String(selectedReceipt.date).substring(0, 10)}</div>
+                  </div>
+                  <div class="amount"><div style="font-size:10px;color:#666;margin-bottom:4px">AMOUNT PAID</div>
+                  <p>Rs. ${Number(selectedReceipt.amount).toLocaleString('en-PK')}</p></div>
+                  <div class="row"><span class="label">Member</span><span class="val">${selectedReceipt.memberName}</span></div>
+                  <div class="row"><span class="label">Member ID</span><span class="val">${selectedReceipt.memberId}</span></div>
+                  <div class="row"><span class="label">Method</span><span class="val">${selectedReceipt.paymentMethod}</span></div>
+                  <div class="row"><span class="label">Transaction ID</span><span class="val" style="color:#2563eb">${selectedReceipt.transactionId || '—'}</span></div>
+                  <div class="row"><span class="label">Status</span><span class="val" style="color:#16a34a">${selectedReceipt.verificationStatus === 'Pending Verification' ? 'Pending' : 'Verified ✓'}</span></div>
+                  <div class="footer">Rimjhim Tower, Safoor, Scheme 33, Karachi &bull; 0332 2464479</div>
+                  </body></html>`);
+                win.document.close();
+                win.print();
+              }}
+              className="w-full mt-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-500/20">
+              <Printer className="w-4 h-4" aria-hidden="true" />Print / Save Receipt
             </button>
           </div>
         </div>
