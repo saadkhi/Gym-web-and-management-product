@@ -1,11 +1,11 @@
-# Armstrong Gym Webapp
+# Gym web and management product
 
-The application lives in [`armstrong-gym-management-system/`](./armstrong-gym-management-system/).
+The application lives in [`Gym-web-and-management-product/`](./Gym-web-and-management-product/).
 
-See **[armstrong-gym-management-system/README.md](./armstrong-gym-management-system/README.md)** for setup, local development, and Vercel deployment instructions.
+See **[Gym-web-and-management-product/README.md](./Gym-web-and-management-product/README.md)** for setup, local development, and Vercel deployment instructions.
 
 ```bash
-cd armstrong-gym-management-system
+cd Gym-web-and-management-product
 npm install
 cp .env.example .env   # configure NEON_DATABASE_URL + JWT_SECRET
 npm run db:init
