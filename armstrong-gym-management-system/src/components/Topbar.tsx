@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Search, UserPlus, QrCode, RefreshCw, Clock } from 'lucide-react';
+import { Search, UserPlus, QrCode, RefreshCw, Clock, Moon, Sun } from 'lucide-react';
 import { Member } from '../types';
 
 interface TopbarProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onQuickAddMember: () => void;
   onQuickAddPayment: () => void;
   onQuickAttendance: () => void;
@@ -13,7 +15,7 @@ interface TopbarProps {
 }
 
 export const Topbar: React.FC<TopbarProps> = ({
-  onQuickAddMember, onQuickAttendance, onTriggerCron,
+  theme, onToggleTheme, onQuickAddMember, onQuickAttendance, onTriggerCron,
   members, onSelectMember, adminName = 'Fit Tribe Admin',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -33,9 +35,9 @@ export const Topbar: React.FC<TopbarProps> = ({
   });
 
   return (
-    <header className="h-16 bg-[#0D0D0D] border-b border-white/8 px-6 flex items-center justify-between sticky top-0 z-20">
+    <header className="h-16 bg-[#0D0D0D] border-b border-white/8 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-20">
       {/* Search */}
-      <div className="relative w-72 md:w-96">
+      <div className="relative min-w-0 flex-1 max-w-96">
         <div className="relative flex items-center">
           <Search className="w-4 h-4 text-white/30 absolute left-3.5 pointer-events-none" />
           <input
@@ -82,7 +84,12 @@ export const Topbar: React.FC<TopbarProps> = ({
       </div>
 
       {/* Right controls */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          className="p-2 rounded-full bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 transition-colors">
+          {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+        </button>
         <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-extrabold uppercase tracking-widest text-white/50 font-mono">
           <Clock className="w-3.5 h-3.5 text-[#D6AC50]" />
           <span>{formattedDate}</span>
@@ -110,7 +117,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/8 text-white text-xs font-black uppercase tracking-widest border border-white/15 transition-all"
         >
           <UserPlus className="w-3.5 h-3.5 stroke-[2.5]" />
-          <span>+ MEMBER</span>
+          <span className="hidden sm:inline">+ MEMBER</span>
         </button>
 
         <div className="flex items-center gap-2 pl-2 border-l border-white/8">

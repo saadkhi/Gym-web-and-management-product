@@ -1,3 +1,4 @@
+import './admin-theme.css';
 import React, { useState, useEffect } from 'react';
 import { Toaster, toast } from 'react-hot-toast';
 import { Menu } from 'lucide-react';
@@ -143,6 +144,17 @@ const TableSkeleton = ({ rows = 8, cols = 5 }: { rows?: number; cols?: number })
 );
 
 export default function App() {
+  const [adminTheme, setAdminTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('fit_tribe_admin_theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
+  const toggleAdminTheme = () => {
+    setAdminTheme(current => {
+      const next = current === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('fit_tribe_admin_theme', next); } catch { /* Storage unavailable */ }
+      return next;
+    });
+  };
   const [viewMode, setViewMode] = useState<'portfolio' | 'admin' | 'login'>('portfolio');
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [authToken, setAuthToken] = useState<string | null>(
@@ -353,7 +365,7 @@ export default function App() {
 
   // ─── Admin Dashboard ──────────────────────────────────────────────────────────
   return (
-    <div className="flex h-screen bg-transparent text-[#17120A] font-sans overflow-hidden selection:bg-[#D6AC50] selection:text-[#17120A]">
+    <div data-admin-theme={adminTheme} className="admin-shell flex h-screen bg-transparent text-[#17120A] font-sans overflow-hidden selection:bg-[#D6AC50] selection:text-[#17120A]">
       <Toaster position="top-right" />
 
       {/* Left Sidebar — nav landmark added in Sidebar component */}
@@ -385,6 +397,8 @@ export default function App() {
             </button>
           </div>
           <Topbar
+            theme={adminTheme}
+            onToggleTheme={toggleAdminTheme}
             onQuickAddMember={() => setActiveTab('members')}
             onQuickAddPayment={() => setActiveTab('payments')}
             onQuickAttendance={() => setActiveTab('attendance')}
