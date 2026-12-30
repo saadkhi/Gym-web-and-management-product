@@ -30,7 +30,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'dashboard',  label: 'Dashboard',         icon: LayoutDashboard },
     { id: 'members',    label: 'Members',            icon: Users,
       badge: expiringCount > 0 ? `${expiringCount} Expiring` : undefined,
-      badgeColor: 'bg-[#E51924]/20 text-[#E51924] border-[#E51924]/30' },
+      badgeColor: 'bg-[#D6AC50]/20 text-[#D6AC50] border-[#D6AC50]/30' },
     { id: 'payments',   label: 'Payments',           icon: CreditCard,
       badge: outstandingDuesCount > 0 ? `${outstandingDuesCount} Dues` : undefined,
       badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
@@ -96,14 +96,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
               aria-current={isActive ? 'page' : undefined}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all duration-200 group relative ${
                 isActive
-                  ? 'bg-[#E51924]/10 text-white border border-[#E51924]/30'
+                  ? 'bg-[#D6AC50]/10 text-white border border-[#D6AC50]/30'
                   : 'text-white/50 hover:text-white hover:bg-white/5 border border-transparent'
               }`}
             >
               <span className="flex items-center gap-3">
                 <Icon
                   className={`w-4 h-4 transition-transform group-hover:scale-110 ${
-                    isActive ? 'text-[#E51924]' : 'opacity-60 group-hover:opacity-100'
+                    isActive ? 'text-[#D6AC50]' : 'opacity-60 group-hover:opacity-100'
                   }`}
                   aria-hidden="true"
                 />
@@ -117,7 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-2 bottom-2 w-1 bg-[#E51924] rounded-r-full shadow-sm shadow-[#E51924]/50"
+                  className="absolute left-0 top-2 bottom-2 w-1 bg-[#D6AC50] rounded-r-full shadow-sm shadow-[#D6AC50]/50"
                 />
               )}
             </button>
@@ -132,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-white/70 bg-white/5 hover:bg-white/8 border border-white/10 transition-all group"
         >
           <span className="flex items-center gap-2.5">
-            <Globe className="w-4 h-4 text-[#E51924] group-hover:rotate-12 transition-transform" aria-hidden="true" />
+            <Globe className="w-4 h-4 text-[#D6AC50] group-hover:rotate-12 transition-transform" aria-hidden="true" />
             Public Website
           </span>
           <span className="text-[10px] text-white/30 bg-white/8 px-1.5 py-0.5 rounded font-mono" aria-hidden="true">/</span>
@@ -140,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         <button
           onClick={onLogout}
-          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-[#E51924] hover:bg-[#E51924]/10 border border-transparent hover:border-[#E51924]/20 transition-all"
+          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-[#D6AC50] hover:bg-[#D6AC50]/10 border border-transparent hover:border-[#D6AC50]/20 transition-all"
         >
           <LogOut className="w-4 h-4" aria-hidden="true" />
           Sign Out

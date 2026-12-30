@@ -52,7 +52,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
     unpaidMembers.map((m) => m.id)
   );
   const [batchTemplate, setBatchTemplate] = useState(
-    'Dear {Name}, your Armstrong Gym fee balance of Rs. {Balance} for your {Plan} plan is pending. Please complete your payment via UPI/Cash and submit your transaction receipt to gym admin. Thank you!'
+    'Dear {Name}, your Fit Tribe fee balance of Rs. {Balance} for your {Plan} plan is pending. Please complete your payment via UPI/Cash and submit your transaction receipt to gym admin. Thank you!'
   );
   const [batchDispatchResults, setBatchDispatchResults] = useState<
     Array<{
@@ -154,7 +154,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
             if (onRefreshData) await onRefreshData();
             toast.success('Daily Fee & Expiry Cron Automation Executed!');
           }}
-          className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/8 text-[#E51924] border border-[#E51924]/20 font-extrabold text-xs shadow-lg flex items-center gap-2 transition-all"
+          className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/8 text-[#D6AC50] border border-[#D6AC50]/20 font-extrabold text-xs shadow-lg flex items-center gap-2 transition-all"
         >
           <RefreshCw className="w-4 h-4 text-emerald-400" />
           <span>Execute Daily Fee Cron Job</span>
@@ -167,7 +167,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#E51924] text-[10px] font-extrabold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D6AC50]/10 border border-[#D6AC50]/30 text-[#D6AC50] text-[10px] font-extrabold uppercase tracking-widest">
               <Sparkles className="w-3 h-3" />
               <span>AUTOMATED FEE DISPATCH ENGINE</span>
             </div>
@@ -206,7 +206,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
                 <button
                   type="button"
                   onClick={toggleSelectAllUnpaid}
-                  className="text-[#E51924] hover:underline font-bold text-[11px]"
+                  className="text-[#D6AC50] hover:underline font-bold text-[11px]"
                 >
                   {selectedUnpaidIds.length === unpaidMembers.length ? 'Deselect All' : 'Select All'}
                 </button>
@@ -229,7 +229,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
                         <div
                           className={`w-4 h-4 rounded flex items-center justify-center border text-[10px] ${
                             isSelected
-                              ? 'bg-[#E51924] border-red-400 text-white font-black'
+                              ? 'bg-[#D6AC50] border-[#E8C875] text-[#17120A] font-black'
                               : 'border-white/20'
                           }`}
                         >
@@ -262,7 +262,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
                 rows={2}
                 value={batchTemplate}
                 onChange={(e) => setBatchTemplate(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs bg-black/60 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] font-mono"
+                className="w-full px-3.5 py-2 text-xs bg-black/60 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono"
               />
             </div>
 
@@ -272,7 +272,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
                 type="button"
                 disabled={isSendingBatch || selectedUnpaidIds.length === 0}
                 onClick={handleBatchBroadcast}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#E51924] hover:bg-red-600 disabled:opacity-50 text-white font-black text-xs shadow-xl shadow-red-500/20 transition-all flex items-center justify-center gap-2 hover:scale-101"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] disabled:opacity-50 text-[#17120A] font-black text-xs shadow-xl shadow-[#D6AC50]/20 transition-all flex items-center justify-center gap-2 hover:scale-101"
               >
                 <Send className="w-4 h-4 stroke-[2.5]" />
                 <span>
@@ -362,7 +362,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
                 required
                 value={selectedMemberId}
                 onChange={(e) => setSelectedMemberId(e.target.value)}
-                className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+                className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
               >
                 <option value="">-- Choose Member --</option>
                 {members.map((m) => (
@@ -380,7 +380,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
               <select
                 value={messageType}
                 onChange={(e) => setMessageType(e.target.value as any)}
-                className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+                className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
               >
                 <option value="Fee Reminder">Fee Balance Pending Reminder</option>
                 <option value="Expiry Reminder">Membership Expiring Soon Notice</option>
@@ -399,13 +399,13 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
               value={customMsg}
               onChange={(e) => setCustomMsg(e.target.value)}
               placeholder="Leave empty to use automatic smart template based on category..."
-              className="w-full px-3.5 py-2 text-xs bg-black/60 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+              className="w-full px-3.5 py-2 text-xs bg-black/60 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
             />
           </div>
 
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-bold text-xs shadow-lg flex items-center gap-2 transition-all"
+            className="px-6 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-bold text-xs shadow-lg flex items-center gap-2 transition-all"
           >
             <Send className="w-4 h-4 stroke-[2.5]" />
             <span>Send Individual Message</span>
@@ -417,7 +417,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
       <div className="glass-card border border-white/10 rounded-2xl p-4 space-y-4 shadow-2xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-3">
           <h2 className="text-sm font-extrabold text-white flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#E51924]" />
+            <Clock className="w-4 h-4 text-[#D6AC50]" />
             <span>Automated Reminder Audit Logs ({logs.length})</span>
           </h2>
 
@@ -428,7 +428,7 @@ export const WhatsAppModule: React.FC<WhatsAppModuleProps> = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search logs by name or phone..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-black/60 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-black/60 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
             />
           </div>
         </div>

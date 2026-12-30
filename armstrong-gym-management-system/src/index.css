@@ -20,20 +20,20 @@
 }
 .glass-card-hover:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(229, 25, 36, 0.35);
+  border-color: rgba(214, 172, 80, 0.35);
 }
 
 /* ── Glow backgrounds ───────────────────────────────────────────────── */
 .glow-bg {
-  background: radial-gradient(circle at 50% 30%, rgba(229, 25, 36, 0.10) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 30%, rgba(214, 172, 80, 0.10) 0%, transparent 70%);
 }
 .glow-bg-bottom {
-  background: radial-gradient(circle at 80% 80%, rgba(229, 25, 36, 0.07) 0%, transparent 60%);
+  background: radial-gradient(circle at 80% 80%, rgba(214, 172, 80, 0.07) 0%, transparent 60%);
 }
 
 /* ── Accent colours — single source of truth ────────────────────────── */
-.accent-text  { color: #E51924; }
-.accent-bg    { background-color: #E51924; }
+.accent-text  { color: #D6AC50; }
+.accent-bg    { background-color: #D6AC50; }
 
 /* ── Stat numbers ───────────────────────────────────────────────────── */
 .stat-val {
@@ -46,7 +46,7 @@
 .admin-surface       { background-color: #111111; }
 .admin-surface-alt   { background-color: #0D0D0D; }
 .admin-border        { border-color: rgba(255,255,255,0.08); }
-.admin-border-accent { border-color: rgba(229, 25, 36, 0.35); }
+.admin-border-accent { border-color: rgba(214, 172, 80, 0.35); }
 
 /* ── Mobile-responsive table → card stack ───────────────────────────── */
 /* Usage: wrap <table> in <div class="table-responsive"> */
@@ -108,7 +108,7 @@
 
 /* ── Focus-visible ring (task 13) ───────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #E51924;
+  outline: 2px solid #D6AC50;
   outline-offset: 2px;
   border-radius: 4px;
 }

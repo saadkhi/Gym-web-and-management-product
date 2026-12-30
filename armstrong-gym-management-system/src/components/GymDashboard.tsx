@@ -86,7 +86,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
           </button>
           <button
             onClick={() => onNavigateTab('attendance')}
-            className="bg-[#ff3e3e] hover:bg-red-600 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-red-500/20"
+            className="bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-[#D6AC50]/20"
           >
             Scan QR Code
           </button>
@@ -95,9 +95,9 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
 
       {/* Expiring Alert Banner */}
       {stats.expiringMembers > 0 && (
-        <div className="glass-card border-l-4 border-[#ff3e3e] rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+        <div className="glass-card border-l-4 border-[#D6AC50] rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-500/20 text-[#ff3e3e] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#D6AC50]/20 text-[#D6AC50] flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5 animate-pulse" />
             </div>
             <div>
@@ -111,7 +111,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
           </div>
           <button
             onClick={() => onNavigateTab('whatsapp')}
-            className="px-5 py-2 rounded-full bg-[#ff3e3e] text-white font-black text-xs uppercase tracking-wider hover:bg-red-600 transition-all shrink-0 shadow-lg shadow-red-500/20"
+            className="px-5 py-2 rounded-full bg-[#D6AC50] text-[#17120A] font-black text-xs uppercase tracking-wider hover:bg-[#E8C875] transition-all shrink-0 shadow-lg shadow-[#D6AC50]/20"
           >
             Send Reminders
           </button>
@@ -158,7 +158,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
           <p className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">
             Expiring Soon
           </p>
-          <h3 className="stat-val text-2xl sm:text-4xl text-[#ff3e3e]">{stats.expiringMembers}</h3>
+          <h3 className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{stats.expiringMembers}</h3>
           <p className="text-[10px] opacity-40 mt-2 uppercase font-bold tracking-wider">
             Next 7 Days
           </p>
@@ -172,7 +172,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
           <p className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-1">
             Net Monthly Profit
           </p>
-          <h3 className={`stat-val text-2xl sm:text-4xl ${stats.netProfit >= 0 ? 'text-white' : 'text-[#ff3e3e]'}`}>
+          <h3 className={`stat-val text-2xl sm:text-4xl ${stats.netProfit >= 0 ? 'text-white' : 'text-[#D6AC50]'}`}>
             {stats.netProfit >= 0 ? "" : "-"}Rs. {Math.abs(stats.netProfit).toLocaleString('en-PK')}
           </h3>
           <p className="text-[10px] opacity-40 mt-2 uppercase font-bold tracking-wider">
@@ -196,8 +196,8 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
               <span className="hidden xs:flex items-center gap-1.5 text-emerald-400">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> Income
               </span>
-              <span className="flex items-center gap-1.5 text-[#ff3e3e]">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff3e3e]" /> Expenses
+              <span className="flex items-center gap-1.5 text-[#D6AC50]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#D6AC50]" /> Expenses
               </span>
             </div>
           </div>
@@ -211,8 +211,8 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
                     <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorExpenses" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#ff3e3e" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#ff3e3e" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#D6AC50" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#D6AC50" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#ffffff" opacity={0.08} />
@@ -239,7 +239,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
                 <Area
                   type="monotone"
                   dataKey="expenses"
-                  stroke="#ff3e3e"
+                  stroke="#D6AC50"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorExpenses)"
@@ -254,7 +254,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h4 className="text-xs font-extrabold uppercase tracking-widest text-white flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#ff3e3e]" />
+                <AlertTriangle className="w-4 h-4 text-[#D6AC50]" />
                 <span>Expiring Memberships</span>
               </h4>
               <button
@@ -280,7 +280,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
                         className="w-8 h-8 rounded-full object-cover ring-1 ring-white/20"
                       />
                       <div>
-                        <p className="text-xs font-bold text-white group-hover:text-[#ff3e3e] transition-colors">
+                        <p className="text-xs font-bold text-white group-hover:text-[#D6AC50] transition-colors">
                           {m.name}
                         </p>
                         <p className="text-[10px] font-mono text-white/40">
@@ -288,7 +288,7 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-white/40 group-hover:text-[#ff3e3e] transition-colors" />
+                    <ChevronRight className="w-4 h-4 text-white/40 group-hover:text-[#D6AC50] transition-colors" />
                   </div>
                 ))
               ) : (

@@ -207,7 +207,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
           <p className="text-xs text-white/50">Verify receipts, record payments & view full client payment history</p>
         </div>
         <button onClick={() => setShowAddModal(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 flex items-center gap-2 transition-all">
+          className="px-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 flex items-center gap-2 transition-all">
           <PlusCircle className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
           + Record Payment
         </button>
@@ -220,7 +220,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
           <button onClick={() => setActiveSubTab('records')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
               activeSubTab === 'records'
-                ? 'bg-[#E51924] text-white shadow-md shadow-red-500/20'
+                ? 'bg-[#D6AC50] text-[#17120A] shadow-md shadow-[#D6AC50]/20'
                 : 'bg-white/5 text-white/60 hover:text-white border border-white/10'
             }`}>
             <FileText className="w-4 h-4" aria-hidden="true" />
@@ -261,7 +261,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
             <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Search Receipt, Member ID, UTR…"
-              className="w-full pl-10 pr-4 py-1.5 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+              className="w-full pl-10 pr-4 py-1.5 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
           </div>
         )}
       </div>
@@ -353,7 +353,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                       aria-expanded={isExpanded}
                     >
                       <div className="flex items-center gap-3">
-                        <img src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=1a1a1a&color=E51924&size=100`}
+                        <img src={member.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=1a1a1a&color=D6AC50&size=100`}
                           alt={member.name} className="w-10 h-10 rounded-full object-cover ring-1 ring-white/20 shrink-0" />
                         <div className="text-left">
                           <p className="text-sm font-black text-white">{member.name}</p>
@@ -651,7 +651,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
               <div>
                 <label htmlFor="pay-member-id" className="block text-xs font-semibold text-white/80 mb-1">Select Member *</label>
                 <select id="pay-member-id" required value={formMemberId} onChange={(e) => handleMemberSelectChange(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                  className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                   <option value="">-- Choose Member --</option>
                   {members.map((m) => (
                     <option key={m.id} value={m.id}>{m.name} ({m.id}) — Due: Rs. {m.remainingBalance.toLocaleString('en-PK')}</option>
@@ -662,13 +662,13 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                 <label htmlFor="pay-amount" className="block text-xs font-semibold text-white/80 mb-1">Amount (Rs.) *</label>
                 <input id="pay-amount" type="number" required min={1} value={formAmount || ''} onChange={(e) => setFormAmount(Number(e.target.value))}
                   placeholder="Enter amount"
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-emerald-400 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] font-mono font-bold" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-emerald-400 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono font-bold" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="pay-method" className="block text-xs font-semibold text-white/80 mb-1">Method</label>
                   <select id="pay-method" value={formMethod} onChange={(e) => setFormMethod(e.target.value as PaymentMethod)}
-                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     <option value="UPI">UPI / Wallet</option>
                     <option value="Cash">Cash</option>
                     <option value="Card">Card</option>
@@ -678,7 +678,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                 <div>
                   <label htmlFor="pay-txn-id" className="block text-xs font-semibold text-white/80 mb-1">UTR / TXN ID</label>
                   <input id="pay-txn-id" type="text" placeholder="e.g. TXN-9812304" value={formTransactionId} onChange={(e) => setFormTransactionId(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] font-mono" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono" />
                 </div>
               </div>
               <div>
@@ -686,9 +686,9 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                 <input type="file" id="admin-bill-file-upload" accept="image/*" onChange={handleAdminImageFileUpload} className="hidden" />
                 {!formBillUrl ? (
                   <label htmlFor="admin-bill-file-upload"
-                    className="flex items-center justify-center gap-2 p-3 bg-white/5 hover:bg-white/10 border border-dashed border-white/20 hover:border-[#E51924] rounded-xl cursor-pointer transition-all group text-center">
-                    <Upload className="w-4 h-4 text-[#E51924]" aria-hidden="true" />
-                    <span className="text-xs font-bold text-white group-hover:text-[#E51924]">Upload Bill Image</span>
+                    className="flex items-center justify-center gap-2 p-3 bg-white/5 hover:bg-white/10 border border-dashed border-white/20 hover:border-[#D6AC50] rounded-xl cursor-pointer transition-all group text-center">
+                    <Upload className="w-4 h-4 text-[#D6AC50]" aria-hidden="true" />
+                    <span className="text-xs font-bold text-white group-hover:text-[#D6AC50]">Upload Bill Image</span>
                   </label>
                 ) : (
                   <div className="rounded-xl overflow-hidden border border-emerald-500/40 bg-black/80 p-2.5 space-y-2">
@@ -712,11 +712,11 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
               <div>
                 <label htmlFor="pay-notes" className="block text-xs font-semibold text-white/80 mb-1">Notes</label>
                 <input id="pay-notes" type="text" placeholder="e.g. Monthly fee installment" value={formNotes} onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button type="button" onClick={closeModal} className="px-4 py-2 rounded-xl bg-white/10 text-white/70 text-xs font-bold hover:bg-white/20">Cancel</button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#E51924] text-white text-xs font-extrabold hover:bg-red-600 transition-all shadow-lg shadow-red-500/20">
+                <button type="submit" className="px-5 py-2 rounded-xl bg-[#D6AC50] text-[#17120A] text-xs font-extrabold hover:bg-[#E8C875] transition-all shadow-lg shadow-[#D6AC50]/20">
                   Record & Update Portal
                 </button>
               </div>
@@ -756,9 +756,9 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
               {/* Header */}
               <div className="flex items-center justify-between pb-3 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <img src={logoImg} alt="Armstrong Gym Logo" className="h-10 w-auto rounded" />
+                  <img src={logoImg} alt="Fit Tribe Logo" className="h-10 w-auto rounded" />
                   <div>
-                    <p className="text-[11px] font-black text-gray-800 uppercase tracking-wide">Armstrong Gym</p>
+                    <p className="text-[11px] font-black text-gray-800 uppercase tracking-wide">Fit Tribe</p>
                     <p className="text-[9px] text-gray-500">Official Payment Voucher</p>
                   </div>
                 </div>
@@ -817,7 +817,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                   .footer{text-align:center;color:#aaa;font-size:9px;margin-top:10px;}</style>
                   </head><body>
                   <div style="text-align:center;margin-bottom:12px;">
-                    <h2>Armstrong Gym &amp; Fitness Club</h2>
+                    <h2>Fit Tribe Health &amp; Fitness</h2>
                     <div style="color:#666;font-size:9px">Official Payment Voucher</div>
                     <div style="color:#888;font-size:10px">${selectedReceipt.id} &bull; ${String(selectedReceipt.date).substring(0, 10)}</div>
                   </div>
@@ -833,7 +833,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                 win.document.close();
                 win.print();
               }}
-              className="w-full mt-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-red-500/20">
+              className="w-full mt-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#D6AC50]/20">
               <Printer className="w-4 h-4" aria-hidden="true" />Print / Save Receipt
             </button>
           </div>

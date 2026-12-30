@@ -157,7 +157,7 @@ export async function createMember(
       date:               nowTimestamp(),
       transactionId:      `TXN-${Date.now().toString().slice(-6)}`,
       verificationStatus: 'Verified',
-      verifiedBy:         'Armstrong Admin',
+      verifiedBy:         'Fit Tribe Admin',
       verifiedAt:         nowTimestamp(),
       notes:              `Initial registration payment for ${planType} plan`,
     };

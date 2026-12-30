@@ -19,7 +19,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
   const statusCls =
     member.status === 'Active'   ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
     member.status === 'Expiring' ? 'bg-amber-500/20  text-amber-400  border-amber-500/30'  :
-                                   'bg-[#E51924]/20  text-[#E51924]  border-[#E51924]/30';
+                                   'bg-[#D6AC50]/20  text-[#D6AC50]  border-[#D6AC50]/30';
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0A0A0A]/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -31,16 +31,16 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/3 border border-white/8">
           <div className="flex items-center gap-4">
-            <img src={member.photoUrl} alt={member.name} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#E51924]/40 shadow-lg" />
+            <img src={member.photoUrl} alt={member.name} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#D6AC50]/40 shadow-lg" />
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-black text-white">{member.name}</h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E51924]/10 text-[#E51924] font-bold border border-[#E51924]/20">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D6AC50]/10 text-[#D6AC50] font-bold border border-[#D6AC50]/20">
                   {member.id}
                 </span>
               </div>
               <p className="text-xs text-white/50 flex items-center gap-3">
-                <span className="flex items-center gap-1"><Phone className="w-3 h-3 text-[#E51924]" />{member.phone}</span>
+                <span className="flex items-center gap-1"><Phone className="w-3 h-3 text-[#D6AC50]" />{member.phone}</span>
                 {member.email && <span className="flex items-center gap-1"><Mail className="w-3 h-3 text-cyan-400" />{member.email}</span>}
               </p>
               <p className="text-[11px] text-white/40">
@@ -56,7 +56,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
             {member.remainingBalance > 0 ? (
               <button
                 onClick={() => { onClose(); onRecordPaymentClick(member.id); }}
-                className="px-3 py-1.5 rounded-xl bg-[#E51924] text-white font-black text-xs hover:bg-red-600 transition-all shadow-md shadow-[#E51924]/25"
+                className="px-3 py-1.5 rounded-xl bg-[#D6AC50] text-[#17120A] font-black text-xs hover:bg-[#E8C875] transition-all shadow-md shadow-[#D6AC50]/25"
               >
                 Clear Due: Rs. {member.remainingBalance.toLocaleString('en-PK')}
               </button>
@@ -73,17 +73,17 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
           {/* QR pass */}
           <div className="bg-white/3 border border-white/8 rounded-2xl p-4 space-y-3 flex flex-col items-center text-center">
             <h3 className="text-xs font-bold text-white/60 uppercase tracking-wider">Member QR Pass</h3>
-            <div className="bg-white p-3 rounded-xl border-2 border-[#E51924]/40 shadow-xl">
+            <div className="bg-white p-3 rounded-xl border-2 border-[#D6AC50]/40 shadow-xl">
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(member.id)}`}
                 alt="QR" className="w-32 h-32"
               />
             </div>
-            <p className="text-[10px] font-mono text-[#E51924] font-bold">QR ID: {member.id}</p>
+            <p className="text-[10px] font-mono text-[#D6AC50] font-bold">QR ID: {member.id}</p>
             <div className="w-full pt-2 border-t border-white/8 text-[11px] text-white/50 space-y-1 text-left">
               <p>Total Paid: <strong className="text-white">Rs. {member.amountPaid}</strong></p>
               <p>Plan Cost:  <strong className="text-white">Rs. {member.planCost}</strong></p>
-              <p>Remaining:  <strong className="text-[#E51924]">Rs. {member.remainingBalance}</strong></p>
+              <p>Remaining:  <strong className="text-[#D6AC50]">Rs. {member.remainingBalance}</strong></p>
             </div>
           </div>
 

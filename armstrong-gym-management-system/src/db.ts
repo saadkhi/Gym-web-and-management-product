@@ -108,7 +108,7 @@ export async function createTables(): Promise<void> {
   await execute(`
     CREATE TABLE IF NOT EXISTS settings (
       id INTEGER PRIMARY KEY DEFAULT 1,
-      gym_name TEXT NOT NULL DEFAULT 'Armstrong Gym & Fitness Club',
+      gym_name TEXT NOT NULL DEFAULT 'Fit Tribe Health & Fitness',
       twilio_account_sid TEXT NOT NULL DEFAULT '',
       twilio_auth_token TEXT NOT NULL DEFAULT '',
       twilio_whatsapp_from TEXT NOT NULL DEFAULT 'whatsapp:+14155238886',
@@ -277,7 +277,7 @@ export async function seedDbIfNeeded(): Promise<void> {
       `INSERT INTO settings (id, gym_name, twilio_account_sid, twilio_auth_token, twilio_whatsapp_from, cron_secret)
        VALUES (1, $1, $2, $3, $4, $5) ON CONFLICT (id) DO NOTHING`,
       [
-        process.env.GYM_NAME || 'Armstrong Gym & Fitness Club',
+        process.env.GYM_NAME || 'Fit Tribe Health & Fitness',
         process.env.TWILIO_ACCOUNT_SID || '',
         process.env.TWILIO_AUTH_TOKEN || '',
         process.env.TWILIO_WHATSAPP_FROM || 'whatsapp:+14155238886',
@@ -665,7 +665,7 @@ export async function getSettings(): Promise<DbSettings> {
      FROM settings WHERE id = 1`
   );
   return rows[0] ?? {
-    gymName: process.env.GYM_NAME || 'Armstrong Gym & Fitness Club',
+    gymName: process.env.GYM_NAME || 'Fit Tribe Health & Fitness',
     twilioAccountSid: '', twilioAuthToken: '',
     twilioWhatsappFrom: 'whatsapp:+14155238886',
     cronSecret: process.env.CRON_SECRET || '',
@@ -1219,7 +1219,7 @@ export async function renewMembership(
       date:               opts.nowTs,
       transactionId:      opts.transactionId || `RNW-${Date.now().toString().slice(-6)}`,
       verificationStatus: 'Verified',
-      verifiedBy:         'Armstrong Admin',
+      verifiedBy:         'Fit Tribe Admin',
       verifiedAt:         opts.nowTs,
       notes:              opts.notes || `Renewal — ${opts.planType} plan`,
     };

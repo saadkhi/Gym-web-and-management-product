@@ -284,7 +284,7 @@ export default function App() {
     setAuthToken(null);
     setViewMode('portfolio');
     window.location.hash = '';
-    toast.success('Signed out of Armstrong Gym Admin');
+    toast.success('Signed out of Fit Tribe Admin');
   };
 
   const navigateToAdmin = () => {
@@ -337,7 +337,7 @@ export default function App() {
 
   // ─── Admin Dashboard ──────────────────────────────────────────────────────────
   return (
-    <div className="flex h-screen bg-transparent text-white font-sans overflow-hidden selection:bg-[#E51924] selection:text-white">
+    <div className="flex h-screen bg-transparent text-[#17120A] font-sans overflow-hidden selection:bg-[#D6AC50] selection:text-[#17120A]">
       <Toaster position="top-right" />
 
       {/* Left Sidebar — nav landmark added in Sidebar component */}

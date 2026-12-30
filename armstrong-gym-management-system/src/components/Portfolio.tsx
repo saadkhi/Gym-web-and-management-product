@@ -32,6 +32,7 @@ import { Logo } from './Logo';
 import { submitMemberBill, fetchPublicTrainers, fetchPublicSettings, fetchPublicTransformations } from '../api/client';
 import { Trainer, Transformation } from '../types';
 import gymBg from '../../assets/gym-bg.jpeg';
+import fitnessFlyer from '../assets/images/fit-tribe-mens-fitness.jpeg';
 
 // ── Plan type (matches plansJson stored in settings) ─────────────────────────
 export interface PlanItem {
@@ -56,7 +57,7 @@ const DEFAULT_PLANS: PlanItem[] = [
   },
   {
     name: 'Quarterly',     price: 'Rs. 6,000',  period: '/ 3 months',
-    badge: 'MOST POPULAR', badgeColor: 'bg-[#E51924] text-white border-red-500/50 shadow-lg shadow-red-500/20',
+    badge: 'MOST POPULAR', badgeColor: 'bg-[#D6AC50] text-[#17120A] border-[#D6AC50]/50 shadow-lg shadow-[#D6AC50]/20',
     description: 'Save 20% — ideal 90-day transformation plan.',
     features: ['Everything in Monthly', '1-on-1 Trainer Assessment', 'Body Composition Check', 'Custom Nutrition Outline'],
     popular: true,
@@ -93,7 +94,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
   // ── Dynamic site settings fetched from the admin portal ──────────────────
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({
-    gymName:            'Armstrong Gym & Fitness Club',
+    gymName:            'Fit Tribe Health & Fitness',
     gymPhone:           '0332 2464479',
     gymAddress:         'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
     gymMapsUrl:         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
@@ -132,7 +133,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         '@context': 'https://schema.org',
         '@type': ['LocalBusiness', 'GymOrSportsActivityLocation'],
         '@id': 'https://armstrong-gym.vercel.app/#gym',
-        name: 'Armstrong Gym & Fitness Club',
+        name: 'Fit Tribe Health & Fitness',
         description:
           'Premium strength training facility in Gulzar-e-Hijri, Karachi. Heavy lifting equipment, certified coaches, QR attendance, and personalised nutrition plans.',
         url: 'https://armstrong-gym.vercel.app/',
@@ -193,23 +194,23 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'What are the membership plans at Armstrong Gym?',
+            name: 'What are the membership plans at Fit Tribe?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Armstrong Gym offers Monthly (Rs. 2,500), Quarterly (Rs. 6,000), Half-Yearly (Rs. 10,000), Yearly (Rs. 18,000), Student Pass (Rs. 1,800/month) and VIP Personal Coaching (Rs. 12,000/month) plans. No admission or joining fees.',
+              text: 'Fit Tribe offers Monthly (Rs. 2,500), Quarterly (Rs. 6,000), Half-Yearly (Rs. 10,000), Yearly (Rs. 18,000), Student Pass (Rs. 1,800/month) and VIP Personal Coaching (Rs. 12,000/month) plans. No admission or joining fees.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Where is Armstrong Gym located?',
+            name: 'Where is Fit Tribe located?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Armstrong Gym is located at {siteSettings.gymAddress}. Google Maps: https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
+              text: 'Fit Tribe is located at {siteSettings.gymAddress}. Google Maps: https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
             },
           },
           {
             '@type': 'Question',
-            name: 'What are Armstrong Gym\'s opening hours?',
+            name: 'What are Fit Tribe\'s opening hours?',
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Monday to Saturday: 5:00 AM – 11:00 PM. Sunday: 6:00 AM – 8:00 PM.',
@@ -217,18 +218,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           },
           {
             '@type': 'Question',
-            name: 'Does Armstrong Gym offer personal training?',
+            name: 'Does Fit Tribe offer personal training?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Armstrong Gym has certified master coaches specialising in powerlifting, bodybuilding, HIIT, fat loss, and sports nutrition. Book a 1-on-1 session via WhatsApp.',
+              text: 'Yes. Fit Tribe has certified master coaches specialising in powerlifting, bodybuilding, HIIT, fat loss, and sports nutrition. Book a 1-on-1 session via WhatsApp.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Can I get a free trial at Armstrong Gym?',
+            name: 'Can I get a free trial at Fit Tribe?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Armstrong Gym offers a free 1-day VIP trial pass. Fill in the form on the website and receive your pass via WhatsApp.',
+              text: 'Yes. Fit Tribe offers a free 1-day VIP trial pass. Fill in the form on the website and receive your pass via WhatsApp.',
             },
           },
         ],
@@ -350,7 +351,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
   const openWhatsAppCoach = (coachName: string) => {
     const num  = siteSettings.gymWhatsappBooking || '923322464479';
-    const text = encodeURIComponent(`Hi! I want to book a 1-on-1 personal coaching session with ${coachName} at Armstrong Gym.`);
+    const text = encodeURIComponent(`Hi! I want to book a 1-on-1 personal coaching session with ${coachName} at Fit Tribe.`);
     window.open(`https://wa.me/${num}?text=${text}`, '_blank');
   };
 
@@ -370,7 +371,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       experience:          t.experience || '',
       shift:               t.shiftTiming || (t.shift ? `${t.shift} Shift` : ''),
       transformationsCount: t.clientsCount || '',
-      image: t.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1a1a1a&color=E51924&size=300`,
+      image: t.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1a1a1a&color=D6AC50&size=300`,
       bio:   t.bio || t.specialty || '',
     }));
 
@@ -381,7 +382,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   );
 
   return (
-    <div className="min-h-screen bg-transparent text-white font-sans selection:bg-[#E51924] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-[#17120A] font-sans selection:bg-[#D6AC50] selection:text-[#17120A] relative overflow-x-hidden">
       {/* Landing page background image */}
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-85 filter contrast-110 saturate-110 pointer-events-none -z-20"
@@ -402,23 +403,23 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           </a>
 
           <div className="hidden lg:flex items-center gap-8 text-xs font-extrabold uppercase tracking-widest text-white/70">
-            <a href="#about" className="hover:text-[#E51924] transition-colors">
+            <a href="#about" className="hover:text-[#D6AC50] transition-colors">
               About
             </a>
-            <a href="#packages" className="hover:text-[#E51924] transition-colors">
+            <a href="#packages" className="hover:text-[#D6AC50] transition-colors">
               Packages
             </a>
-            <a href="#trainers" className="hover:text-[#E51924] transition-colors">
+            <a href="#trainers" className="hover:text-[#D6AC50] transition-colors">
               Trainers
             </a>
-            <a href="#transformations" className="hover:text-[#E51924] transition-colors flex items-center gap-1">
+            <a href="#transformations" className="hover:text-[#D6AC50] transition-colors flex items-center gap-1">
               <span>Transformations</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#E51924] text-white text-[8px] font-black">NEW</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-[#D6AC50] text-[#17120A] text-[8px] font-black">NEW</span>
             </a>
-            <a href="#location" className="hover:text-[#E51924] transition-colors">
+            <a href="#location" className="hover:text-[#D6AC50] transition-colors">
               Location / Map
             </a>
-            <a href="#trial" className="hover:text-[#E51924] transition-colors">
+            <a href="#trial" className="hover:text-[#D6AC50] transition-colors">
               Free Pass
             </a>
           </div>
@@ -428,8 +429,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               href={siteSettings.gymInstagramUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Armstrong Gym Instagram"
-              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#E51924] transition-colors"
+              aria-label="Fit Tribe Instagram"
+              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#D6AC50] transition-colors"
             >
               {/* Instagram icon */}
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -440,8 +441,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               href={siteSettings.gymFacebookUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Armstrong Gym Facebook"
-              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#E51924] transition-colors"
+              aria-label="Fit Tribe Facebook"
+              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#D6AC50] transition-colors"
             >
               {/* Facebook icon */}
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -473,25 +474,25 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-white text-xs font-extrabold uppercase tracking-widest">
-              <Flame className="w-4 h-4 text-[#E51924] animate-pulse" />
+              <Flame className="w-4 h-4 text-[#D6AC50] animate-pulse" />
               <span>PREMIUM HEAVY LIFT FACILITY • KARACHI</span>
             </div>
 
             <h1 className="text-3xl xs:text-5xl sm:text-7xl font-black tracking-wide text-white leading-none uppercase">
               BUILD UNSTOPPABLE{' '}
-              <span className="text-[#E51924]">
+              <span className="text-[#D6AC50]">
                 STRENGTH.
               </span>
             </h1>
 
             <p className="text-sm sm:text-base text-white/70 font-medium leading-relaxed max-w-xl">
-              Welcome to Armstrong Gym & Fitness — Karachi’s hardcore fitness sanctuary built for heavy lifters, fat loss seekers, and athletic transformations. Equipped with heavy free weights, competition platforms, and certified master coaches.
+              Welcome to Fit Tribe Health & Fitness. Explore strength training, personal coaching, and fitness programmes designed to support your goals.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#trial"
-                className="px-8 py-4 rounded-full bg-[#E51924] hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-red-500/30 hover:scale-102 transition-all flex items-center gap-2"
+                className="px-8 py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/30 hover:scale-102 transition-all flex items-center gap-2"
               >
                 <span>Claim Free 1-Day Trial Pass</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -503,7 +504,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 rel="noreferrer"
                 className="px-8 py-4 rounded-full glass-card hover:bg-white/10 text-white border border-white/20 text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2"
               >
-                <MapPin className="w-4 h-4 text-[#E51924]" />
+                <MapPin className="w-4 h-4 text-[#D6AC50]" />
                 <span>Navigate on Map</span>
               </a>
             </div>
@@ -515,7 +516,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Active Members</p>
               </div>
               <div>
-                <p className="stat-val text-2xl sm:text-4xl text-[#E51924]">{siteSettings.statCoaches}</p>
+                <p className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{siteSettings.statCoaches}</p>
                 <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Coaches</p>
               </div>
               <div>
@@ -523,40 +524,27 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Sq Ft Space</p>
               </div>
               <div>
-                <p className="stat-val text-2xl sm:text-4xl text-[#E51924]">{siteSettings.statSuccessRate}</p>
+                <p className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{siteSettings.statSuccessRate}</p>
                 <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Success Rate</p>
               </div>
             </div>
           </div>
 
-          {/* Hero Media Card */}
-          <div className="relative">
-            <div className="relative mx-auto rounded-3xl overflow-hidden glass-card p-2.5 border border-white/15 shadow-2xl group">
-              <img
-                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"
-                alt="Armstrong Gym Facility Floor"
-                className="w-full h-[460px] object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-80" />
-              
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-card border border-white/15 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-black uppercase tracking-wider text-white">Armstrong Gym & Fitness — Karachi</p>
-                  <p className="text-xs text-white/60 flex items-center gap-1.5 mt-0.5 font-mono">
-                    <MapPin className="w-3.5 h-3.5 text-[#E51924]" />
-                    {siteSettings.gymAddress}
-                  </p>
-                </div>
-                <a
-                  href="https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-[#E51924] text-white text-[10px] font-extrabold uppercase tracking-widest border border-red-500/40 hover:bg-red-600 transition-colors flex items-center gap-1"
-                >
-                  <span>Open Map</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+          {/* Featured fitness programme */}
+          <div className="rounded-3xl overflow-hidden bg-[#111111] p-2.5 border border-[#D6AC50]/30 shadow-2xl">
+            <img
+              src={fitnessFlyer}
+              alt="Fit Tribe men's fitness program with certified fitness coach Ghulam Qadir Burfat"
+              className="w-full h-auto rounded-2xl"
+            />
+            <div className="px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-black uppercase tracking-wider text-white">Men’s Fitness Program</p>
+                <p className="text-xs text-white/60 mt-1">Strength training · Functional fitness · Body transformation</p>
               </div>
+              <a href="#trial" className="px-4 py-2 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-[10px] font-extrabold uppercase tracking-widest transition-colors">
+                Get Started
+              </a>
             </div>
           </div>
         </div>
@@ -566,7 +554,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       <section id="about" className="py-12 sm:py-20 px-4 sm:px-6 border-y border-white/10 relative">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#E51924] uppercase tracking-[0.3em]">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
               WORLD-CLASS AMENITIES
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">
@@ -576,7 +564,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-8 rounded-3xl glass-card border border-white/10 space-y-4 hover:border-white/20 transition-all group">
-              <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 text-[#E51924] flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#D6AC50]/10 border border-[#D6AC50]/20 text-[#D6AC50] flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
                 <Dumbbell className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-wider text-white">Heavy Free Weights & Rogue Barbells</h3>
@@ -612,7 +600,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       <section id="packages" className="py-12 sm:py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#E51924] uppercase tracking-[0.3em]">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
               TRANSPARENT MEMBERSHIP PACKAGES
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Choose Your Training Pass</h2>
@@ -627,7 +615,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 key={i}
                 className={`rounded-3xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
                   plan.popular
-                    ? 'glass-card border-2 border-[#E51924] shadow-2xl shadow-red-500/10 scale-102'
+                    ? 'glass-card border-2 border-[#D6AC50] shadow-2xl shadow-[#D6AC50]/10 scale-102'
                     : 'glass-card border border-white/10 hover:border-white/20'
                 }`}
               >
@@ -640,7 +628,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
                   <h3 className="text-xl font-black uppercase tracking-wider text-white">{plan.name}</h3>
                   <div className="flex items-baseline gap-1.5 my-3">
-                    <span className="stat-val text-2xl sm:text-4xl text-[#E51924]">{plan.price}</span>
+                    <span className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{plan.price}</span>
                     <span className="text-xs text-white/40 font-mono">{plan.period}</span>
                   </div>
                   <p className="text-xs text-white/60 font-medium leading-relaxed mb-6">{plan.description}</p>
@@ -648,7 +636,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="pt-4 border-t border-white/10 space-y-3">
                     {plan.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-white/80 font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-[#E51924] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -660,7 +648,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                     href="#trial"
                     className={`w-full py-3.5 rounded-full font-black text-xs uppercase tracking-widest text-center block transition-all ${
                       plan.popular
-                        ? 'bg-[#E51924] hover:bg-red-600 text-white shadow-lg shadow-red-500/20'
+                        ? 'bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] shadow-lg shadow-[#D6AC50]/20'
                         : 'bg-white/5 hover:bg-white/10 text-white border border-white/20'
                     }`}
                   >
@@ -677,7 +665,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       <section id="trainers" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#E51924] uppercase tracking-[0.3em]">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
               MEET THE CHAMPIONS
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Elite Gym Trainers</h2>
@@ -689,7 +677,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {trainers.length === 0 && (
               <div className="col-span-full glass-card border border-white/10 rounded-3xl p-10 text-center space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-[#E51924]/10 text-[#E51924] flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-2xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
                   <Dumbbell className="w-7 h-7" aria-hidden="true" />
                 </div>
                 <h3 className="text-sm font-black text-white uppercase tracking-wider">No Trainers Added Yet</h3>
@@ -711,7 +699,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
                 <div className="space-y-3 text-center sm:text-left flex-1">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-red-500/20 text-[#E51924] border border-red-500/30">
+                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30">
                       {t.experience}
                     </span>
                     <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/10">
@@ -721,14 +709,14 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
                   <div>
                     <h3 className="text-xl font-black uppercase tracking-wider text-white">{t.name}</h3>
-                    <p className="text-xs text-[#E51924] font-bold uppercase tracking-wider">{t.role}</p>
+                    <p className="text-xs text-[#D6AC50] font-bold uppercase tracking-wider">{t.role}</p>
                   </div>
 
                   <p className="text-xs text-white/70 font-medium leading-relaxed">{t.specialty}</p>
 
                   <div className="pt-2 text-[11px] text-white/40 space-y-1 font-mono">
                     <p className="flex items-center gap-1.5 justify-center sm:justify-start">
-                      <Clock className="w-3.5 h-3.5 text-[#E51924]" />
+                      <Clock className="w-3.5 h-3.5 text-[#D6AC50]" />
                       <span>{t.shift}</span>
                     </p>
                   </div>
@@ -736,7 +724,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="pt-3 flex items-center gap-3 justify-center sm:justify-start">
                     <button
                       onClick={() => openWhatsAppCoach(t.name)}
-                      className="px-5 py-2 rounded-full bg-[#E51924] hover:bg-red-600 text-white text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-red-500/20"
+                      className="px-5 py-2 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-[#D6AC50]/20"
                     >
                       <span>Book PT with {t.name.split(' ')[0]}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -753,12 +741,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       <section id="transformations" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 relative">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#E51924] uppercase tracking-[0.3em]">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
               REAL RESULTS • NO EXCUSES
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Client Transformations</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Real Armstrong Gym members who crushed their weight loss & muscle gain goals.
+              Real Fit Tribe members who crushed their weight loss & muscle gain goals.
             </p>
 
             {/* Filter Tabs */}
@@ -768,7 +756,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   onClick={() => setActiveTransformationTab(tab === 'all' ? 'all' : tab)}
                   className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
                     activeTransformationTab === tab
-                      ? 'bg-[#E51924] text-white shadow-lg shadow-red-500/20'
+                      ? 'bg-[#D6AC50] text-[#17120A] shadow-lg shadow-[#D6AC50]/20'
                       : 'glass-card text-white/60 hover:text-white'
                   }`}
                 >
@@ -785,7 +773,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredTransformations.length === 0 && (
               <div className="col-span-full glass-card border border-white/10 rounded-3xl p-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#E51924]/10 text-[#E51924] flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-2xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
                   <Sparkles className="w-8 h-8" />
                 </div>
                 <h3 className="text-base font-black text-white uppercase tracking-wider">
@@ -795,7 +783,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   Real client before &amp; after results will be posted here by the gym admin. Check back soon!
                 </p>
                 <a href="#trial"
-                  className="inline-block mt-2 px-6 py-2.5 rounded-full bg-[#E51924] hover:bg-red-600 text-white text-xs font-black uppercase tracking-widest transition-all">
+                  className="inline-block mt-2 px-6 py-2.5 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-widest transition-all">
                   Start Your Transformation
                 </a>
               </div>
@@ -817,7 +805,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   </div>
 
                   <div className="text-right">
-                    <span className="text-xs font-black text-[#E51924] px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 uppercase tracking-widest block">
+                    <span className="text-xs font-black text-[#D6AC50] px-3 py-1 rounded-full bg-[#D6AC50]/20 border border-[#D6AC50]/30 uppercase tracking-widest block">
                       {t.statPrimary}
                     </span>
                     <span className="text-[10px] text-white/50 font-mono block mt-1">
@@ -839,13 +827,13 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                     </div>
                   </div>
 
-                  <div className="relative rounded-2xl overflow-hidden border border-[#E51924]/40 shadow-lg shadow-red-500/10">
+                  <div className="relative rounded-2xl overflow-hidden border border-[#D6AC50]/40 shadow-lg shadow-[#D6AC50]/10">
                     <img
                       src={t.afterImg}
                       alt={`${t.clientName} After`}
                       className="w-full h-56 object-cover"
                     />
-                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#E51924] text-white font-black text-[9px] uppercase tracking-widest shadow-md">
+                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#D6AC50] text-[#17120A] font-black text-[9px] uppercase tracking-widest shadow-md">
                       AFTER
                     </div>
                   </div>
@@ -872,7 +860,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       <section id="location" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#E51924] uppercase tracking-[0.3em]">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
               FIND OUR GYM
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Location & Map Navigation</h2>
@@ -886,18 +874,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             <div className="glass-card border border-white/15 rounded-3xl p-8 space-y-6 flex flex-col justify-between">
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#E51924] text-white flex items-center justify-center shadow-lg shadow-red-500/20">
+                  <div className="w-12 h-12 rounded-2xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center shadow-lg shadow-[#D6AC50]/20">
                     <Navigation className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black uppercase tracking-wider text-white">Armstrong Gym HQ</h3>
+                    <h3 className="text-lg font-black uppercase tracking-wider text-white">Fit Tribe HQ</h3>
                     <p className="text-xs text-white/50 font-mono">Gulzar-e-Hijri Branch</p>
                   </div>
                 </div>
 
                 <div className="space-y-4 text-xs font-medium text-white/80">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#E51924] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white uppercase">Address</p>
                       <p className="text-white/60 leading-relaxed mt-0.5">
@@ -907,7 +895,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-[#E51924] shrink-0 mt-0.5" />
+                    <Phone className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white uppercase">Front Desk Phone</p>
                       <p className="text-white/60 font-mono mt-0.5">{siteSettings.gymPhone}</p>
@@ -915,7 +903,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Clock className="w-4 h-4 text-[#E51924] shrink-0 mt-0.5" />
+                    <Clock className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white uppercase">Facility Timings</p>
                       <p className="text-white/60 font-mono mt-0.5">{siteSettings.gymTimingsWeekday}</p>
@@ -930,7 +918,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   href={siteSettings.gymMapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-4 rounded-full bg-[#E51924] hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest text-center shadow-xl shadow-red-500/20 transition-all flex items-center justify-center gap-2 group"
+                  className="w-full py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest text-center shadow-xl shadow-[#D6AC50]/20 transition-all flex items-center justify-center gap-2 group"
                 >
                   <MapPin className="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <span>Open Route in Google Maps</span>
@@ -946,7 +934,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             {/* Google Map Interactive Iframe Container */}
             <div className="lg:col-span-2 glass-card border border-white/15 rounded-3xl p-2.5 overflow-hidden min-h-[400px] flex flex-col relative group">
               <iframe
-                title="Armstrong Gym Location Map"
+                title="Fit Tribe Location Map"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.876!2d67.1147!3d24.9508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sArmstrong%20Gym%20Karachi!5e0!3m2!1sen!2spk!4v1700000000000!5m2!1sen!2spk"
                 className="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl border-0 filter contrast-125 brightness-90"
                 allowFullScreen={true}
@@ -956,16 +944,16 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
               {/* Floating Overlay Badge */}
               <div className="absolute top-6 left-6 p-4 rounded-2xl glass-card border border-white/20 shadow-2xl flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E51924] text-white flex items-center justify-center font-bold shadow-md">
+                <div className="w-10 h-10 rounded-xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center font-bold shadow-md">
                   <Dumbbell className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-black uppercase text-white">Armstrong Gym & Fitness</p>
+                  <p className="text-xs font-black uppercase text-white">Fit Tribe Health & Fitness</p>
                   <a
                     href={siteSettings.gymMapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[10px] text-[#E51924] font-bold hover:underline flex items-center gap-1 mt-0.5"
+                    className="text-[10px] text-[#D6AC50] font-bold hover:underline flex items-center gap-1 mt-0.5"
                   >
                     <span>{siteSettings.gymMapsUrl.replace("https://","")}</span>
                     <ExternalLink className="w-2.5 h-2.5" />
@@ -990,7 +978,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/90 to-[#0A0A0A] pointer-events-none -z-10" />
 
           <div className="text-center space-y-3 mb-8">
-            <span className="text-[10px] font-black text-[#E51924] tracking-[0.3em] uppercase">
+            <span className="text-[10px] font-black text-[#D6AC50] tracking-[0.3em] uppercase">
               1-DAY VIP ACCESS
             </span>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Book Your Free Pass</h2>
@@ -1011,7 +999,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   placeholder="E.G. TARIQ MAHMOOD"
                   value={trialName}
                   onChange={(e) => setTrialName(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
                 />
               </div>
 
@@ -1025,7 +1013,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   placeholder="0332 2464479"
                   value={trialPhone}
                   onChange={(e) => setTrialPhone(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
                 />
               </div>
             </div>
@@ -1038,7 +1026,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <select
                   value={trialGoal}
                   onChange={(e) => setTrialGoal(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
                 >
                   <option value="Weight Loss & Fat Shred">Weight Loss & Fat Shred</option>
                   <option value="Muscle Gain & Bodybuilding">Muscle Gain & Bodybuilding</option>
@@ -1054,7 +1042,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <select
                   value={trialSlot}
                   onChange={(e) => setTrialSlot(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
                 >
                   <option value="Morning (7 AM - 10 AM)">Morning (7 AM - 10 AM)</option>
                   <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
@@ -1065,7 +1053,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
             <button
               type="submit"
-              className="w-full py-4 rounded-full bg-[#E51924] hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-red-500/20 hover:scale-101 transition-all"
+              className="w-full py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/20 hover:scale-101 transition-all"
             >
               Get Free Pass via WhatsApp
             </button>
@@ -1079,29 +1067,29 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <Logo size="md" showText={true} />
         </div>
         <p className="max-w-md mx-auto text-white/50 leading-relaxed font-medium">
-          Armstrong Gym &amp; Fitness Club • {siteSettings.gymAddress}.
+          Fit Tribe Health &amp; Fitness • {siteSettings.gymAddress}.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <a href={`tel:${siteSettings.gymPhone}`} className="text-white/60 hover:text-[#E51924] transition-colors font-mono">
+          <a href={`tel:${siteSettings.gymPhone}`} className="text-white/60 hover:text-[#D6AC50] transition-colors font-mono">
             {siteSettings.gymPhone}
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href="https://www.instagram.com/p/CWTOqdbIXqD/" target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#E51924] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Instagram
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href="https://www.facebook.com/p/ArmStrong-gym-100064082887275/" target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#E51924] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Facebook
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href="https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9" target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#E51924] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Google Maps
           </a>
         </div>
-        <p>© {new Date().getFullYear()} Armstrong Gym &amp; Fitness Club. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} Fit Tribe Health &amp; Fitness. All Rights Reserved.</p>
       </footer>
 
       {/* Client Submit Payment Bill Modal */}
@@ -1205,13 +1193,13 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 {!billUrl ? (
                   <label
                     htmlFor="client-bill-file-upload"
-                    className="flex flex-col items-center justify-center p-4 bg-white/5 hover:bg-white/10 border-2 border-dashed border-white/20 hover:border-[#E51924] rounded-2xl cursor-pointer transition-all group text-center space-y-2"
+                    className="flex flex-col items-center justify-center p-4 bg-white/5 hover:bg-white/10 border-2 border-dashed border-white/20 hover:border-[#D6AC50] rounded-2xl cursor-pointer transition-all group text-center space-y-2"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#E51924]/20 text-[#E51924] flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-full bg-[#D6AC50]/20 text-[#D6AC50] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Upload className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-extrabold text-white group-hover:text-[#E51924] transition-colors">
+                      <p className="text-xs font-extrabold text-white group-hover:text-[#D6AC50] transition-colors">
                         Click to Upload Bill Image
                       </p>
                       <p className="text-[10px] text-white/50">
@@ -1254,7 +1242,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                       placeholder="https://... image link"
                       value={billUrl.startsWith('data:') ? '' : billUrl}
                       onChange={(e) => setBillUrl(e.target.value)}
-                      className="w-full mt-1 px-3 py-1.5 text-xs bg-white/5 text-white font-mono rounded-lg border border-white/10 focus:outline-none focus:border-[#E51924]"
+                      className="w-full mt-1 px-3 py-1.5 text-xs bg-white/5 text-white font-mono rounded-lg border border-white/10 focus:outline-none focus:border-[#D6AC50]"
                     />
                   </details>
                 </div>

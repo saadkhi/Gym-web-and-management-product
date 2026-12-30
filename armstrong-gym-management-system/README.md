@@ -1,4 +1,4 @@
-# Armstrong Gym Management System
+# Fit Tribe Health & Fitness Management System
 
 Full-stack gym management web app for members, payments, attendance, trainers, expenses, reports, and WhatsApp reminders. Built with **React + Vite** (frontend) and **Vercel Serverless Functions** (API), backed by **Neon PostgreSQL**.
 
@@ -170,7 +170,7 @@ In Vercel → Project → Settings → Environment Variables, add:
 | `JWT_SECRET`       | Yes      | Random 64-char hex string                            |
 | `ADMIN_EMAIL`      | Yes      | `admin@armstrong.gym`                                |
 | `ADMIN_PASSWORD`   | Yes      | Strong password (used only on first DB seed)         |
-| `GYM_NAME`         | No       | `Armstrong Gym & Fitness Club`                       |
+| `GYM_NAME`         | No       | `Fit Tribe Health & Fitness`                       |
 | `CRON_SECRET`      | Yes*     | Random secret; Vercel Cron sends `Authorization: Bearer <CRON_SECRET>` |
 | `TWILIO_*`         | No       | Optional WhatsApp API integration                    |
 
@@ -250,4 +250,4 @@ See [`.env.example`](.env.example) for all variables.
 
 ## License
 
-Private — Armstrong Gym & Fitness Club.
+Private — Fit Tribe Health & Fitness.

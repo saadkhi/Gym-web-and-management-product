@@ -168,7 +168,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 flex items-center gap-2 transition-all hover:scale-102"
+          className="px-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 flex items-center gap-2 transition-all hover:scale-102"
         >
           <UserPlus className="w-4 h-4 stroke-[2.5]" />
           <span>+ Add Trainer</span>
@@ -180,7 +180,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
         {trainers.map((t) => (
           <div
             key={t.id}
-            className="glass-card border border-white/10 rounded-2xl p-5 space-y-4 hover:border-[#E51924]/40 transition-all shadow-xl relative"
+            className="glass-card border border-white/10 rounded-2xl p-5 space-y-4 hover:border-[#D6AC50]/40 transition-all shadow-xl relative"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
@@ -192,14 +192,14 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-[#E51924]/20 border border-[#E51924]/30 flex items-center justify-center font-black text-[#E51924] text-base">
+                    <div className="w-full h-full bg-[#D6AC50]/20 border border-[#D6AC50]/30 flex items-center justify-center font-black text-[#D6AC50] text-base">
                       {t.name.substring(0, 2).toUpperCase()}
                     </div>
                   )}
                 </div>
                 <div>
                   <h3 className="font-extrabold text-white text-sm">{t.name}</h3>
-                  <p className="text-[10px] font-mono text-[#E51924] font-bold">{t.id}</p>
+                  <p className="text-[10px] font-mono text-[#D6AC50] font-bold">{t.id}</p>
                 </div>
               </div>
 
@@ -211,7 +211,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
             <div className="space-y-1.5 text-xs text-white/70">
               <p className="text-white/50 font-medium">{t.specialty}</p>
               <p className="flex items-center gap-2 text-white/60 text-[11px]">
-                <Phone className="w-3.5 h-3.5 text-[#E51924]" /> {t.phone}
+                <Phone className="w-3.5 h-3.5 text-[#D6AC50]" /> {t.phone}
               </p>
               {t.email && (
                 <p className="flex items-center gap-2 text-white/60 text-[11px]">
@@ -275,26 +275,26 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
               <div>
                 <label htmlFor="trainer-name" className="block text-xs font-semibold text-white/80 mb-1">Coach Full Name *</label>
                 <input id="trainer-name" type="text" required placeholder="e.g. Quadir Khan" value={formName} onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="trainer-phone" className="block text-xs font-semibold text-white/80 mb-1">Phone *</label>
                   <input id="trainer-phone" type="tel" required placeholder="+92 300 1234567" value={formPhone} onChange={(e) => setFormPhone(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
                 <div>
                   <label htmlFor="trainer-email" className="block text-xs font-semibold text-white/80 mb-1">Email Address</label>
                   <input id="trainer-email" type="email" placeholder="coach@armstrong.gym" value={formEmail} onChange={(e) => setFormEmail(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
               </div>
 
               <div>
                 <label htmlFor="trainer-specialty" className="block text-xs font-semibold text-white/80 mb-1">Specialty / Certification</label>
                 <input id="trainer-specialty" type="text" placeholder="e.g. Bodybuilding, Powerlifting, CrossFit" value={formSpecialty} onChange={(e) => setFormSpecialty(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div>
@@ -302,7 +302,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                   Role / Title <span className="text-white/30 font-normal">(shown on website)</span>
                 </label>
                 <input id="trainer-role" type="text" placeholder="e.g. Head Bodybuilding & Strength Coach" value={formRole} onChange={(e) => setFormRole(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -311,14 +311,14 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                     Experience <span className="text-white/30 font-normal">(badge)</span>
                   </label>
                   <input id="trainer-experience" type="text" placeholder="e.g. 10+ Years Experience" value={formExperience} onChange={(e) => setFormExperience(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
                 <div>
                   <label htmlFor="trainer-clients" className="block text-xs font-semibold text-white/80 mb-1">
                     Clients Count <span className="text-white/30 font-normal">(badge)</span>
                   </label>
                   <input id="trainer-clients" type="text" placeholder="e.g. 150+ Clients Transformed" value={formClientsCount} onChange={(e) => setFormClientsCount(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
               </div>
 
@@ -327,7 +327,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                   Shift Timing <span className="text-white/30 font-normal">(website display)</span>
                 </label>
                 <input id="trainer-shift-timing" type="text" placeholder="e.g. Morning Shift: 6 AM - 12 PM" value={formShiftTiming} onChange={(e) => setFormShiftTiming(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div>
@@ -335,19 +335,19 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                   Bio <span className="text-white/30 font-normal">(website profile)</span>
                 </label>
                 <textarea id="trainer-bio" rows={2} placeholder="Short coach bio for the public website..." value={formBio} onChange={(e) => setFormBio(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] resize-none" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] resize-none" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="trainer-salary" className="block text-xs font-semibold text-white/80 mb-1">Monthly Salary (Rs.)</label>
                   <input id="trainer-salary" type="number" value={formSalary} onChange={(e) => setFormSalary(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
                 <div>
                   <label htmlFor="trainer-shift" className="block text-xs font-semibold text-white/80 mb-1">Shift</label>
                   <select id="trainer-shift" value={formShift} onChange={(e) => setFormShift(e.target.value as any)}
-                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     <option value="Morning">Morning Shift</option>
                     <option value="Evening">Evening Shift</option>
                     <option value="Full Day">Full Day</option>
@@ -362,13 +362,13 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                 <input ref={photoCameraRef} id="trainer-photo-camera" type="file" accept="image/*" capture="environment" className="hidden" onChange={handlePhotoFileChange} />
                 <div className="flex items-center gap-4">
                   <div onClick={() => photoGalleryRef.current?.click()}
-                    className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#E51924]/60 cursor-pointer flex-shrink-0 transition-all group bg-white/5"
+                    className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#D6AC50]/60 cursor-pointer flex-shrink-0 transition-all group bg-white/5"
                     title="Click to upload photo" role="button" aria-label="Upload coach photo">
                     {formPhotoUrl ? (
                       <img src={formPhotoUrl} alt="Coach photo preview" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <UserCircle2 className="w-10 h-10 text-white/20 group-hover:text-[#E51924]/50 transition-colors" aria-hidden="true" />
+                        <UserCircle2 className="w-10 h-10 text-white/20 group-hover:text-[#D6AC50]/50 transition-colors" aria-hidden="true" />
                       </div>
                     )}
                     {isUploadingPhoto && (
@@ -387,11 +387,11 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
                   </div>
                   <div className="flex-1 flex flex-col gap-2">
                     <button type="button" onClick={() => photoGalleryRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#E51924]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Upload className="w-3.5 h-3.5" aria-hidden="true" /> Upload from Gallery
                     </button>
                     <button type="button" onClick={() => photoCameraRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#E51924]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Camera className="w-3.5 h-3.5" aria-hidden="true" /> Take a Photo
                     </button>
                     {formPhotoUrl && (
@@ -407,7 +407,7 @@ export const TrainersModule: React.FC<TrainersModuleProps> = ({
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button type="button" onClick={closeModal} className="px-4 py-2 rounded-xl bg-white/10 text-white/70 text-xs font-bold hover:bg-white/20">Cancel</button>
                 <button type="submit" disabled={isUploadingPhoto}
-                  className="px-5 py-2 rounded-xl bg-[#E51924] text-white text-xs font-extrabold hover:bg-red-600 transition-all shadow-lg shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-5 py-2 rounded-xl bg-[#D6AC50] text-[#17120A] text-xs font-extrabold hover:bg-[#E8C875] transition-all shadow-lg shadow-[#D6AC50]/20 disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploadingPhoto ? 'Uploading photo…' : editingTrainer ? 'Save Changes' : 'Register Coach'}
                 </button>
               </div>

@@ -240,7 +240,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 flex items-center gap-2 transition-all hover:scale-102"
+          className="px-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 flex items-center gap-2 transition-all hover:scale-102"
         >
           <UserPlus className="w-4 h-4 stroke-[2.5]" />
           <span>+ Register Member</span>
@@ -256,7 +256,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by ID (GM-001), Name, Phone..."
-            className="w-full pl-10 pr-4 py-2 text-xs bg-[#0A0A0A] text-white placeholder-white/30 rounded-xl border border-white/8 focus:outline-none focus:border-[#E51924]"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-[#0A0A0A] text-white placeholder-white/30 rounded-xl border border-white/8 focus:outline-none focus:border-[#D6AC50]"
           />
         </div>
 
@@ -267,7 +267,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                 statusFilter === st
-                  ? 'bg-[#E51924] text-white font-bold shadow-md shadow-[#E51924]/20'
+                  ? 'bg-[#D6AC50] text-[#17120A] font-bold shadow-md shadow-[#D6AC50]/20'
                   : 'bg-[#0A0A0A] text-white/50 hover:text-white border border-white/8'
               }`}
             >
@@ -305,7 +305,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                         <div>
                           <p
                             onClick={() => onSelectMember(m)}
-                            className="font-bold text-white hover:text-[#ff3e3e] cursor-pointer transition-colors"
+                            className="font-bold text-white hover:text-[#D6AC50] cursor-pointer transition-colors"
                           >
                             {m.name}
                           </p>
@@ -432,19 +432,19 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
               <div>
                 <label htmlFor="member-name" className="block text-xs font-semibold text-white/80 mb-1">Full Name *</label>
                 <input id="member-name" type="text" required placeholder="e.g. Tariq Mahmood" value={formName} onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="member-phone" className="block text-xs font-semibold text-white/80 mb-1">Phone Number *</label>
                   <input id="member-phone" type="tel" required placeholder="+92 300 1234567" value={formPhone} onChange={(e) => setFormPhone(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
                 <div>
                   <label htmlFor="member-gender" className="block text-xs font-semibold text-white/80 mb-1">Gender</label>
                   <select id="member-gender" value={formGender} onChange={(e) => setFormGender(e.target.value as any)}
-                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
                     <option value="Other">Other</option>
@@ -455,7 +455,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
               <div>
                 <label htmlFor="member-plan" className="block text-xs font-semibold text-white/80 mb-1">Membership Plan Type</label>
                 <select id="member-plan" value={formPlanType} onChange={(e) => handlePlanTypeChange(e.target.value as MembershipPlanType)}
-                  className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                  className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                   <option value="Monthly">Monthly Pass (1 Month — Rs. 2,500)</option>
                   <option value="Quarterly">Quarterly Beast (3 Months — Rs. 6,000)</option>
                   <option value="Half-Yearly">Half-Yearly Elite (6 Months — Rs. 10,000)</option>
@@ -467,19 +467,19 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <div>
                   <label htmlFor="member-plan-cost" className="block text-xs font-semibold text-white/80 mb-1">Total Plan Cost (Rs.)</label>
                   <input id="member-plan-cost" type="number" value={formPlanCost} onChange={(e) => setFormPlanCost(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
                 <div>
                   <label htmlFor="member-amount-paid" className="block text-xs font-semibold text-white/80 mb-1">Initial Payment Paid (Rs.)</label>
                   <input id="member-amount-paid" type="number" value={formAmountPaid} onChange={(e) => setFormAmountPaid(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
               </div>
 
               <div>
                 <label htmlFor="member-start-date" className="block text-xs font-semibold text-white/80 mb-1">Start Date</label>
                 <input id="member-start-date" type="date" value={formStartDate} onChange={(e) => setFormStartDate(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div>
@@ -488,11 +488,11 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <input ref={photoCameraRef} id="member-photo-camera" type="file" accept="image/*" capture="environment" className="hidden" onChange={handlePhotoFileChange} />
                 <div className="flex items-center gap-4">
                   <div onClick={() => photoInputRef.current?.click()}
-                    className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#E51924]/60 cursor-pointer flex-shrink-0 transition-all group bg-white/5"
+                    className="relative w-20 h-20 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#D6AC50]/60 cursor-pointer flex-shrink-0 transition-all group bg-white/5"
                     title="Click to upload or take photo" role="button" aria-label="Upload member photo">
                     {formPhotoUrl ? <img src={formPhotoUrl} alt="Member photo preview" className="w-full h-full object-cover" /> : (
                       <div className="w-full h-full flex items-center justify-center">
-                        <UserCircle2 className="w-10 h-10 text-white/20 group-hover:text-[#E51924]/50 transition-colors" aria-hidden="true" />
+                        <UserCircle2 className="w-10 h-10 text-white/20 group-hover:text-[#D6AC50]/50 transition-colors" aria-hidden="true" />
                       </div>
                     )}
                     {isUploadingPhoto && (
@@ -511,11 +511,11 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                   </div>
                   <div className="flex-1 flex flex-col gap-2">
                     <button type="button" onClick={() => photoInputRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#E51924]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Upload className="w-3.5 h-3.5" aria-hidden="true" /> Upload from Gallery
                     </button>
                     <button type="button" onClick={() => photoCameraRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#E51924]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Camera className="w-3.5 h-3.5" aria-hidden="true" /> Take a Photo
                     </button>
                     {formPhotoUrl && (
@@ -531,7 +531,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button type="button" onClick={closeModal} className="px-4 py-2 rounded-xl bg-white/10 text-white/70 text-xs font-bold hover:bg-white/20">Cancel</button>
                 <button type="submit" disabled={isUploadingPhoto}
-                  className="px-5 py-2 rounded-xl bg-[#E51924] text-white text-xs font-extrabold hover:bg-red-600 transition-all shadow-lg shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="px-5 py-2 rounded-xl bg-[#D6AC50] text-[#17120A] text-xs font-extrabold hover:bg-[#E8C875] transition-all shadow-lg shadow-[#D6AC50]/20 disabled:opacity-50 disabled:cursor-not-allowed">
                   {isUploadingPhoto ? 'Uploading photo…' : editingMember ? 'Save Changes' : 'Register Member'}
                 </button>
               </div>
@@ -553,7 +553,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
             <div className="text-center">
               <h3 className="text-sm font-extrabold text-white">Digital Membership Pass</h3>
-              <p className="text-[11px] text-white/50">Armstrong Gym Official Card</p>
+              <p className="text-[11px] text-white/50">Fit Tribe Official Card</p>
             </div>
 
             {/* Printable Pass Card */}
@@ -562,7 +562,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <img src={logoImg} alt="Armstrong Gym Logo" className="h-8 w-auto rounded-lg" />
+                  <img src={logoImg} alt="Fit Tribe Logo" className="h-8 w-auto rounded-lg" />
                 </div>
                 <span className="text-[10px] font-mono text-red-400 font-bold bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">
                   {showCardModal.id}

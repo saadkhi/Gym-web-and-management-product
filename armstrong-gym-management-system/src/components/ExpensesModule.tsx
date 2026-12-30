@@ -101,7 +101,7 @@ export const ExpensesModule: React.FC<ExpensesModuleProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by Expense Title or Category..."
-            className="w-full pl-10 pr-4 py-2 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
           />
         </div>
 
@@ -189,19 +189,19 @@ export const ExpensesModule: React.FC<ExpensesModuleProps> = ({
               <div>
                 <label htmlFor="expense-title" className="block text-xs font-semibold text-white/80 mb-1">Expense Title *</label>
                 <input id="expense-title" type="text" required placeholder="e.g. AC Maintenance & Gas Refill" value={formTitle} onChange={(e) => setFormTitle(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="expense-amount" className="block text-xs font-semibold text-white/80 mb-1">Amount (Rs.) *</label>
                   <input id="expense-amount" type="number" required min={1} value={formAmount || ''} onChange={(e) => setFormAmount(Number(e.target.value))}
-                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924] font-mono font-bold" />
+                    className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono font-bold" />
                 </div>
                 <div>
                   <label htmlFor="expense-category" className="block text-xs font-semibold text-white/80 mb-1">Category</label>
                   <select id="expense-category" value={formCategory} onChange={(e) => setFormCategory(e.target.value as ExpenseCategory)}
-                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     <option value="Rent">Rent</option>
                     <option value="Utilities">Utilities (Power, Water)</option>
                     <option value="Equipment">Equipment Purchase</option>
@@ -216,13 +216,13 @@ export const ExpensesModule: React.FC<ExpensesModuleProps> = ({
               <div>
                 <label htmlFor="expense-date" className="block text-xs font-semibold text-white/80 mb-1">Expense Date</label>
                 <input id="expense-date" type="date" value={formDate} onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div>
                 <label htmlFor="expense-notes" className="block text-xs font-semibold text-white/80 mb-1">Notes / Receipt Reference</label>
                 <input id="expense-notes" type="text" placeholder="Optional details" value={formNotes} onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+                  className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-2">

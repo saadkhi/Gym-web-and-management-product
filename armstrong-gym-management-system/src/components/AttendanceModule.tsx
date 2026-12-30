@@ -173,10 +173,10 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
         <div className="glass-card border border-white/10 rounded-2xl p-5 space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <h2 className="text-sm font-extrabold text-white flex items-center gap-2">
-              <Camera className="w-4 h-4 text-[#E51924]" aria-hidden="true" />
+              <Camera className="w-4 h-4 text-[#D6AC50]" aria-hidden="true" />
               <span>Digital QR Scanner</span>
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E51924]/20 text-[#E51924] font-bold border border-[#E51924]/30">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D6AC50]/20 text-[#D6AC50] font-bold border border-[#D6AC50]/30">
               SCANNER ACTIVE
             </span>
           </div>
@@ -188,11 +188,11 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
               onChange={(e) => setQrInput(e.target.value)}
               placeholder="Scan or paste Member QR Pass (e.g. GM-001)…"
               aria-label="Member ID for QR scan"
-              className="w-full px-4 py-3 text-xs bg-white/5 text-[#E51924] font-mono font-bold placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]"
+              className="w-full px-4 py-3 text-xs bg-white/5 text-[#D6AC50] font-mono font-bold placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
             />
             <div className="flex items-center gap-2">
               <button type="submit"
-                className="flex-1 py-2.5 rounded-xl bg-[#E51924] text-white font-extrabold text-xs shadow-lg shadow-red-500/20 hover:bg-red-600 transition-all">
+                className="flex-1 py-2.5 rounded-xl bg-[#D6AC50] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 hover:bg-[#E8C875] transition-all">
                 Submit QR Check-In
               </button>
               <button type="button"
@@ -226,7 +226,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
           <div className="space-y-3">
             <select value={selectedMemberId} onChange={(e) => setSelectedMemberId(e.target.value)}
               aria-label="Select member for check-in"
-              className="w-full px-4 py-2.5 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+              className="w-full px-4 py-2.5 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
               <option value="">-- Choose Member to Check In --</option>
               {members.map((m) => (
                 <option key={m.id} value={m.id} className={m.status === 'Expired' ? 'text-rose-400' : ''}>
@@ -236,7 +236,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
               ))}
             </select>
             <button onClick={handleManualCheckIn}
-              className="w-full py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-red-500/20 transition-all">
+              className="w-full py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 transition-all">
               Confirm Manual Check-In
             </button>
           </div>
@@ -247,7 +247,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
       <div className="glass-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl space-y-3 p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-3">
           <h2 className="text-sm font-extrabold text-white flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#E51924]" aria-hidden="true" />
+            <Clock className="w-4 h-4 text-[#D6AC50]" aria-hidden="true" />
             <span>Attendance Log History</span>
           </h2>
           <div className="relative w-full sm:w-64">
@@ -255,7 +255,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
             <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by Name, Member ID, or Date…"
               aria-label="Search attendance logs"
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]" />
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-white/5 text-white placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
           </div>
         </div>
 
@@ -280,7 +280,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
                       <p className="text-[10px] font-mono text-white/40">{a.memberId}</p>
                     </td>
                     <td className="py-3 px-3 sm:px-4 font-mono text-white/70" data-label="Date">{a.date}</td>
-                    <td className="py-3 px-3 sm:px-4 font-mono font-bold text-[#E51924]" data-label="Time">{a.time}</td>
+                    <td className="py-3 px-3 sm:px-4 font-mono font-bold text-[#D6AC50]" data-label="Time">{a.time}</td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10 text-[10px] font-mono font-semibold">
                         {a.checkInMethod}

@@ -130,7 +130,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
 
   const sorted = [...transformations].sort((a, b) => a.displayOrder - b.displayOrder);
 
-  const inp  = 'w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]';
+  const inp  = 'w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]';
   const lbl  = 'block text-xs font-semibold text-white/70 mb-1';
 
   return (
@@ -139,7 +139,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#E51924]" aria-hidden="true" />
+            <Sparkles className="w-5 h-5 text-[#D6AC50]" aria-hidden="true" />
             Client Transformations
           </h1>
           <p className="text-xs text-white/50">
@@ -147,7 +147,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
           </p>
         </div>
         <button onClick={openAdd}
-          className="px-4 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 flex items-center gap-2 transition-all">
+          className="px-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 flex items-center gap-2 transition-all">
           <PlusCircle className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
           Add Transformation
         </button>
@@ -170,7 +170,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
       {/* Empty state */}
       {transformations.length === 0 && (
         <div className="glass-card border border-white/10 rounded-3xl p-14 text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#E51924]/10 text-[#E51924] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
             <Sparkles className="w-8 h-8" aria-hidden="true" />
           </div>
           <h3 className="text-base font-black text-white uppercase tracking-wider">No Transformations Yet</h3>
@@ -233,17 +233,17 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
                     : <div className="w-full h-32 flex items-center justify-center text-white/20 text-xs">No photo</div>}
                   <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/80 text-white/70 text-[9px] font-black uppercase">BEFORE</span>
                 </div>
-                <div className="relative rounded-xl overflow-hidden border border-[#E51924]/40 bg-black/40">
+                <div className="relative rounded-xl overflow-hidden border border-[#D6AC50]/40 bg-black/40">
                   {t.afterImg
                     ? <img src={t.afterImg} alt="After" className="w-full h-32 object-cover" />
                     : <div className="w-full h-32 flex items-center justify-center text-white/20 text-xs">No photo</div>}
-                  <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#E51924] text-white text-[9px] font-black uppercase">AFTER</span>
+                  <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#D6AC50] text-[#17120A] text-[9px] font-black uppercase">AFTER</span>
                 </div>
               </div>
 
               {/* Stats */}
               <div className="flex items-center gap-3">
-                <span className="text-xs font-black text-[#E51924] px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 uppercase tracking-widest">
+                <span className="text-xs font-black text-[#D6AC50] px-3 py-1 rounded-full bg-[#D6AC50]/20 border border-[#D6AC50]/30 uppercase tracking-widest">
                   {t.statPrimary}
                 </span>
                 <span className="text-[10px] text-white/50 font-mono">{t.duration}</span>
@@ -302,7 +302,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
                   <label htmlFor="trf-cat" className={lbl}>Category</label>
                   <select id="trf-cat" value={form.category}
                     onChange={e => setForm(p => ({...p, category: e.target.value as TransformationCategory}))}
-                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                    className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     {(Object.entries(CATEGORY_LABELS) as [TransformationCategory, string][]).map(([v, l]) => (
                       <option key={v} value={v}>{l}</option>
                     ))}
@@ -364,11 +364,11 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
                   <input ref={beforeRef} type="file" accept="image/*" className="hidden"
                     onChange={e => handleImageUpload(e, 'beforeImg')} />
                   <div onClick={() => beforeRef.current?.click()}
-                    className="relative h-36 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#E51924]/60 cursor-pointer bg-white/5 flex items-center justify-center transition-all group">
+                    className="relative h-36 rounded-2xl overflow-hidden border-2 border-dashed border-white/20 hover:border-[#D6AC50]/60 cursor-pointer bg-white/5 flex items-center justify-center transition-all group">
                     {form.beforeImg
                       ? <img src={form.beforeImg} alt="Before" className="w-full h-full object-cover filter grayscale" />
                       : <div className="text-center space-y-1">
-                          <Camera className="w-8 h-8 text-white/20 group-hover:text-[#E51924]/50 mx-auto" aria-hidden="true" />
+                          <Camera className="w-8 h-8 text-white/20 group-hover:text-[#D6AC50]/50 mx-auto" aria-hidden="true" />
                           <p className="text-[10px] text-white/40 font-semibold">Click to upload BEFORE</p>
                         </div>}
                     {uploadingBefore && (
@@ -397,11 +397,11 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
                   <input ref={afterRef} type="file" accept="image/*" className="hidden"
                     onChange={e => handleImageUpload(e, 'afterImg')} />
                   <div onClick={() => afterRef.current?.click()}
-                    className="relative h-36 rounded-2xl overflow-hidden border-2 border-dashed border-[#E51924]/40 hover:border-[#E51924]/70 cursor-pointer bg-white/5 flex items-center justify-center transition-all group">
+                    className="relative h-36 rounded-2xl overflow-hidden border-2 border-dashed border-[#D6AC50]/40 hover:border-[#D6AC50]/70 cursor-pointer bg-white/5 flex items-center justify-center transition-all group">
                     {form.afterImg
                       ? <img src={form.afterImg} alt="After" className="w-full h-full object-cover" />
                       : <div className="text-center space-y-1">
-                          <Camera className="w-8 h-8 text-[#E51924]/30 group-hover:text-[#E51924]/60 mx-auto" aria-hidden="true" />
+                          <Camera className="w-8 h-8 text-[#D6AC50]/30 group-hover:text-[#D6AC50]/60 mx-auto" aria-hidden="true" />
                           <p className="text-[10px] text-white/40 font-semibold">Click to upload AFTER</p>
                         </div>}
                     {uploadingAfter && (
@@ -442,7 +442,7 @@ export const TransformationsModule: React.FC<TransformationsModuleProps> = ({
                   Cancel
                 </button>
                 <button type="submit" disabled={saving || uploadingBefore || uploadingAfter}
-                  className="px-5 py-2 rounded-xl bg-[#E51924] text-white text-xs font-extrabold hover:bg-red-600 transition-all shadow-lg shadow-red-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                  className="px-5 py-2 rounded-xl bg-[#D6AC50] text-[#17120A] text-xs font-extrabold hover:bg-[#E8C875] transition-all shadow-lg shadow-[#D6AC50]/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                   {saving
                     ? <><svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3V4a10 10 0 100 20v-2a8 8 0 01-8-8z"/></svg>Saving…</>
                     : <><CheckCircle2 className="w-4 h-4" aria-hidden="true" />{editing ? 'Save Changes' : 'Add Transformation'}</>}

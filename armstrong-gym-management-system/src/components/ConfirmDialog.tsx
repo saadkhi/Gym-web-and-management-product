@@ -37,8 +37,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
         {/* Icon + Title */}
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${danger ? 'bg-[#E51924]/15 border border-[#E51924]/25' : 'bg-white/5 border border-white/10'}`}>
-            <AlertTriangle className={`w-5 h-5 ${danger ? 'text-[#E51924]' : 'text-white/60'}`} />
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${danger ? 'bg-[#D6AC50]/15 border border-[#D6AC50]/25' : 'bg-white/5 border border-white/10'}`}>
+            <AlertTriangle className={`w-5 h-5 ${danger ? 'text-[#D6AC50]' : 'text-white/60'}`} />
           </div>
           <h3 className="text-sm font-black text-white leading-tight">{title}</h3>
         </div>
@@ -58,7 +58,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             onClick={onConfirm}
             className={`px-5 py-2 rounded-xl text-white text-xs font-extrabold transition-all shadow-lg ${
               danger
-                ? 'bg-[#E51924] hover:bg-red-600 shadow-red-500/20'
+                ? 'bg-[#D6AC50] hover:bg-[#E8C875] shadow-[#D6AC50]/20'
                 : 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20'
             }`}
           >

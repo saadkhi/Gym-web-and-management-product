@@ -44,7 +44,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-[#050505]/95 backdrop-blur-2xl flex items-center justify-center p-4">
       <div className="glass-card border border-white/15 rounded-3xl w-full max-w-md p-8 space-y-6 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#ff3e3e]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#D6AC50]/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Brand Header */}
         <div className="text-center flex flex-col items-center justify-center space-y-3">
@@ -65,7 +65,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#ff3e3e] font-mono font-bold"
+              className="w-full px-4 py-3 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono font-bold"
             />
           </div>
 
@@ -78,14 +78,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#ff3e3e] font-mono font-bold"
+              className="w-full px-4 py-3 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-mono font-bold"
             />
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 rounded-full bg-[#ff3e3e] hover:bg-red-600 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-red-500/20 hover:scale-101 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/20 hover:scale-101 transition-all flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <span>Authenticating...</span>

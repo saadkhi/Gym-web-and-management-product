@@ -25,9 +25,8 @@ export const Logo: React.FC<LogoProps> = ({
     <div className={`flex items-center select-none ${currentSize.container} ${className}`}>
       <img
         src={logoImg}
-        alt="Armstrong Gym and Fitness Logo"
-        className={`${currentSize.img} object-contain rounded-xl shadow-lg border border-white/10`}
-        referrerPolicy="no-referrer"
+        alt="Fit Tribe and Fitness Logo"
+        className={`${currentSize.img} object-contain rounded-lg`}
       />
     </div>
   );

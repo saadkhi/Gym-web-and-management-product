@@ -17,11 +17,11 @@ interface SettingsModalProps {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const BADGE_PRESETS = [
   { label: 'Flexible',          value: 'bg-white/10 text-white border-white/20' },
-  { label: 'Most Popular (Red)',value: 'bg-[#E51924] text-white border-red-500/50 shadow-lg shadow-red-500/20' },
+  { label: 'Most Popular (Red)',value: 'bg-[#D6AC50] text-[#17120A] border-[#D6AC50]/50 shadow-lg shadow-[#D6AC50]/20' },
   { label: 'Save % (Green)',    value: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
   { label: 'Best Value (Amber)',value: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
   { label: 'Student (Cyan)',    value: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30' },
-  { label: 'VIP (Red)',         value: 'bg-[#E51924] text-white border-red-500/40' },
+  { label: 'VIP (Red)',         value: 'bg-[#D6AC50] text-[#17120A] border-[#D6AC50]/40' },
 ];
 
 const EMPTY_PLAN: PlanItem = {
@@ -144,11 +144,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     ));
 
   // ── Styles ───────────────────────────────────────────────────────────────
-  const inp  = 'w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]';
+  const inp  = 'w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]';
   const mono = inp + ' font-mono';
   const lbl  = 'block text-xs font-semibold text-white/70 mb-1';
   const section = (id: typeof activeSection) =>
-    `px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSection === id ? 'bg-[#E51924] text-white' : 'text-white/60 hover:text-white glass-card border border-white/10'}`;
+    `px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${activeSection === id ? 'bg-[#D6AC50] text-[#17120A]' : 'text-white/60 hover:text-[#17120A] glass-card border border-white/10'}`;
 
   return (
     <div className="space-y-6 pb-12">
@@ -156,7 +156,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <SettingsIcon className="w-5 h-5 text-[#E51924]" aria-hidden="true" />
+            <SettingsIcon className="w-5 h-5 text-[#D6AC50]" aria-hidden="true" />
             System Settings & Website Content
           </h1>
           <p className="text-xs text-white/40">Manage gym info, membership packages, API keys and automation</p>
@@ -185,7 +185,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {/* Contact */}
             <div className="bg-white/3 border border-white/8 rounded-2xl p-5 space-y-4">
               <h2 className="text-sm font-extrabold text-white border-b border-white/8 pb-3 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#E51924]" aria-hidden="true" />Contact & Location
+                <Phone className="w-4 h-4 text-[#D6AC50]" aria-hidden="true" />Contact & Location
               </h2>
               <div>
                 <label htmlFor="s-phone" className={lbl}>Front Desk Phone</label>
@@ -218,7 +218,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {/* Hero + Stats + Hours */}
             <div className="bg-white/3 border border-white/8 rounded-2xl p-5 space-y-4">
               <h2 className="text-sm font-extrabold text-white border-b border-white/8 pb-3 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#E51924]" aria-hidden="true" />Hero Section & Stats
+                <Globe className="w-4 h-4 text-[#D6AC50]" aria-hidden="true" />Hero Section & Stats
               </h2>
               <div>
                 <label htmlFor="s-tagline" className={lbl}>Hero Tagline / Description</label>
@@ -259,7 +259,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           <button type="submit"
-            className="px-6 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center gap-2">
+            className="px-6 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 transition-all flex items-center gap-2">
             <Save className="w-4 h-4" aria-hidden="true" />Save Website Content
           </button>
         </form>
@@ -339,7 +339,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <label htmlFor={`pbadgecolor-${idx}`} className={lbl}>Badge Style</label>
                       <select id={`pbadgecolor-${idx}`} value={plan.badgeColor}
                         onChange={e => updatePlan(idx, 'badgeColor', e.target.value)}
-                        className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#E51924]">
+                        className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                         {BADGE_PRESETS.map(p => (
                           <option key={p.value} value={p.value}>{p.label}</option>
                         ))}
@@ -393,7 +393,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {plans.length > 0 && (
             <button onClick={savePlans}
-              className="px-6 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center gap-2">
+              className="px-6 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 transition-all flex items-center gap-2">
               <Save className="w-4 h-4" aria-hidden="true" />Save All Plans ({plans.length})
             </button>
           )}
@@ -437,7 +437,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
           <button type="submit"
-            className="px-6 py-2.5 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-extrabold text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center gap-2">
+            className="px-6 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 transition-all flex items-center gap-2">
             <Save className="w-4 h-4" aria-hidden="true" />Save API Configuration
           </button>
         </form>
@@ -465,7 +465,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 try { await onTriggerCron(); toast.success('Cron executed!'); }
                 catch (err: any) { toast.error(err.message); }
               }}
-              className="w-full py-3 rounded-xl bg-[#E51924] hover:bg-red-600 text-white font-black text-xs shadow-lg shadow-[#E51924]/20 transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs shadow-lg shadow-[#D6AC50]/20 transition-all flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />Test Manual Cron Execution Now
             </button>

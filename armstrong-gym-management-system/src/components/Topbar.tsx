@@ -14,7 +14,7 @@ interface TopbarProps {
 
 export const Topbar: React.FC<TopbarProps> = ({
   onQuickAddMember, onQuickAttendance, onTriggerCron,
-  members, onSelectMember, adminName = 'Armstrong Admin',
+  members, onSelectMember, adminName = 'Fit Tribe Admin',
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
@@ -44,7 +44,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             onChange={(e) => { setSearchQuery(e.target.value); setShowResults(true); }}
             onFocus={() => setShowResults(true)}
             placeholder="Search member by ID, name, phone..."
-            className="w-full pl-10 pr-4 py-2 text-xs bg-white/5 text-white placeholder-white/30 rounded-full border border-white/10 focus:outline-none focus:border-[#E51924]/60 focus:ring-1 focus:ring-[#E51924]/30 font-medium uppercase tracking-wider transition-all"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-white/5 text-white placeholder-white/30 rounded-full border border-white/10 focus:outline-none focus:border-[#D6AC50]/60 focus:ring-1 focus:ring-[#D6AC50]/30 font-medium uppercase tracking-wider transition-all"
           />
         </div>
 
@@ -62,14 +62,14 @@ export const Topbar: React.FC<TopbarProps> = ({
                 <div className="flex items-center gap-3">
                   <img src={m.photoUrl} alt={m.name} className="w-8 h-8 rounded-full object-cover ring-1 ring-white/15" />
                   <div>
-                    <p className="text-xs font-bold text-white group-hover:text-[#E51924] transition-colors">{m.name}</p>
+                    <p className="text-xs font-bold text-white group-hover:text-[#D6AC50] transition-colors">{m.name}</p>
                     <p className="text-[10px] text-white/40 font-mono">{m.id} • {m.phone}</p>
                   </div>
                 </div>
                 <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${
                   m.status === 'Active'   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
                   m.status === 'Expiring' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                                            'bg-[#E51924]/20 text-[#E51924] border border-[#E51924]/30'
+                                            'bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30'
                 }`}>{m.status}</span>
               </button>
             )) : (
@@ -84,7 +84,7 @@ export const Topbar: React.FC<TopbarProps> = ({
       {/* Right controls */}
       <div className="flex items-center gap-3">
         <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-extrabold uppercase tracking-widest text-white/50 font-mono">
-          <Clock className="w-3.5 h-3.5 text-[#E51924]" />
+          <Clock className="w-3.5 h-3.5 text-[#D6AC50]" />
           <span>{formattedDate}</span>
         </div>
 
@@ -93,13 +93,13 @@ export const Topbar: React.FC<TopbarProps> = ({
           title="Run Daily Fee & Expiry Reminder Cron Job"
           className="p-2 rounded-full bg-white/5 hover:bg-white/8 text-white/70 hover:text-white border border-white/10 transition-all text-[10px] font-extrabold uppercase tracking-widest flex items-center gap-1.5 group"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-[#E51924] group-hover:rotate-180 transition-transform duration-500" />
+          <RefreshCw className="w-3.5 h-3.5 text-[#D6AC50] group-hover:rotate-180 transition-transform duration-500" />
           <span className="hidden sm:inline">RUN CRON</span>
         </button>
 
         <button
           onClick={onQuickAttendance}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E51924] text-white hover:bg-red-600 text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-[#E51924]/25"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D6AC50] text-[#17120A] hover:bg-[#E8C875] text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-[#D6AC50]/25"
         >
           <QrCode className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">SCAN QR</span>
@@ -114,7 +114,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         </button>
 
         <div className="flex items-center gap-2 pl-2 border-l border-white/8">
-          <div className="w-8 h-8 rounded-full bg-[#E51924] flex items-center justify-center font-black text-xs text-white shadow-md shadow-[#E51924]/30">
+          <div className="w-8 h-8 rounded-full bg-[#D6AC50] flex items-center justify-center font-black text-xs text-[#17120A] shadow-md shadow-[#D6AC50]/30">
             AD
           </div>
         </div>

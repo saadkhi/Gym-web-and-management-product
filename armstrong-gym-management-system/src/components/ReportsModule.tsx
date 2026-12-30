@@ -223,7 +223,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         doc.setPage(pg);
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 150);
-        doc.text('Armstrong Gym & Fitness Club — Confidential', 14, 290);
+        doc.text('Fit Tribe Health & Fitness — Confidential', 14, 290);
         doc.text(`Page ${pg} of ${totalPages}`, pageW - 30, 290);
       }
 
@@ -255,7 +255,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
       <html lang="en">
       <head>
         <meta charset="UTF-8" />
-        <title>Armstrong Gym — ${range} Report</title>
+        <title>Fit Tribe — ${range} Report</title>
         <style>
           body { font-family: Arial, sans-serif; font-size: 12pt; color: #000; margin: 20pt; }
           h1 { font-size: 16pt; margin-bottom: 4pt; }
@@ -274,7 +274,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         </style>
       </head>
       <body>
-        <h1>Armstrong Gym &amp; Fitness Club</h1>
+        <h1>Fit Tribe Health &amp; Fitness</h1>
         <p>Executive Financial Report &mdash; <strong>${range}</strong></p>
         <p>Generated: ${new Date().toLocaleDateString('en-PK', { dateStyle: 'long' })}</p>
 
@@ -365,7 +365,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
               aria-pressed={range === r}
               className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
                 range === r
-                  ? 'bg-[#E51924] text-white font-extrabold shadow-md'
+                  ? 'bg-[#D6AC50] text-[#17120A] font-extrabold shadow-md'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -432,21 +432,21 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
         {/* PDF */}
         <button
           onClick={exportPDFReport}
-          className="p-5 rounded-2xl glass-card hover:bg-white/10 border border-white/10 hover:border-[#E51924]/50 flex items-center justify-between transition-all group"
+          className="p-5 rounded-2xl glass-card hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/50 flex items-center justify-between transition-all group"
           aria-label="Export executive PDF report"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E51924]/20 text-[#E51924] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#D6AC50]/20 text-[#D6AC50] flex items-center justify-center">
               <FileText className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="text-left">
-              <p className="text-sm font-bold text-white group-hover:text-[#E51924] transition-colors">
+              <p className="text-sm font-bold text-white group-hover:text-[#D6AC50] transition-colors">
                 Export PDF
               </p>
               <p className="text-xs text-white/50">Formal printable statement</p>
             </div>
           </div>
-          <Download className="w-4 h-4 text-white/40 group-hover:text-[#E51924]" aria-hidden="true" />
+          <Download className="w-4 h-4 text-white/40 group-hover:text-[#D6AC50]" aria-hidden="true" />
         </button>
 
         {/* Financials CSV */}
