@@ -33,6 +33,7 @@ import { submitMemberBill, fetchPublicTrainers, fetchPublicSettings, fetchPublic
 import { Trainer, Transformation } from '../types';
 import gymBg from '../assets/images/fit-tribe-background.webp';
 import fitnessFlyer from '../assets/images/fit-tribe-mens-fitness.jpeg';
+import ladiesFitnessFlyer from '../assets/images/fit-tribe-ladies-fitness.jpeg';
 
 import { DEFAULT_PLANS, FAMILY_PACKAGES, TRAINING_FEES, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
 import type { PlanItem } from '../data/fitTribePricing';
@@ -356,12 +357,15 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             <Logo size="md" showText={true} />
           </a>
 
-          <div className="hidden lg:flex items-center gap-8 text-xs font-extrabold uppercase tracking-widest text-white/70">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8 text-xs font-extrabold uppercase tracking-widest text-white/70">
             <a href="#about" className="hover:text-[#D6AC50] transition-colors">
               About
             </a>
             <a href="#packages" className="hover:text-[#D6AC50] transition-colors">
               Packages
+            </a>
+            <a href="#ladies-fitness" className="hover:text-[#D6AC50] transition-colors">
+              Ladies Fitness
             </a>
             <a href="#trainers" className="hover:text-[#D6AC50] transition-colors">
               Trainers
@@ -611,6 +615,32 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Ladies Fitness Program */}
+      <section id="ladies-fitness" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 scroll-mt-20">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div className="space-y-5">
+            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
+              Strong · Healthy · Confident
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-wide text-white">
+              Ladies Fitness Program
+            </h2>
+            <p className="text-base text-white/75 leading-relaxed">
+              Your fitness, your strength, your transformation. Train hard, feel better and live healthier with Fit Tribe.
+            </p>
+            <p className="text-sm text-white/60">Strong women build stronger communities.</p>
+            <a href="#trial" onClick={() => setSelectedOffer('Ladies Fitness Program')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-widest transition-colors">
+              Enquire About the Program <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+          <div className="rounded-3xl border border-[#D6AC50]/30 bg-[#111111] p-2 overflow-hidden">
+            <img src={ladiesFitnessFlyer} alt="Fit Tribe Ladies Fitness Program — train hard, feel better, live healthier"
+              loading="lazy" className="w-full max-h-[640px] object-contain rounded-2xl" />
+          </div>
         </div>
       </section>
 
