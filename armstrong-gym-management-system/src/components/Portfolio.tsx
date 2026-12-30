@@ -14,6 +14,7 @@ import {
   Lock,
   Sparkles,
   Flame,
+  Menu,
   Calendar,
   ExternalLink,
   Navigation,
@@ -46,6 +47,7 @@ interface PortfolioProps {
 
 export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   const [selectedOffer, setSelectedOffer] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [trialName, setTrialName] = useState('');
   const [trialPhone, setTrialPhone] = useState('');
   const [trialSlot, setTrialSlot] = useState('Morning (7 AM - 10 AM)');
@@ -319,235 +321,139 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   );
 
   return (
-    <div className="min-h-screen bg-transparent text-[#17120A] font-sans selection:bg-[#D6AC50] selection:text-[#17120A] relative overflow-x-hidden">
-      {/* Fit Tribe gym background */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-cover bg-[position:60%_center] lg:bg-center bg-no-repeat pointer-events-none -z-20"
-        style={{ backgroundImage: `url(${gymBg})` }}
-      />
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.42)_45%,rgba(0,0,0,0.78)_100%)]"
-      />
-
-      {/* Top Floating Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/10 px-3 sm:px-6 py-3">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <a href="#" className="hover:opacity-90 transition-opacity">
+    <div className="fit-tribe-site min-h-screen bg-[#101110] text-[#f0eee8] font-sans selection:bg-[#D6AC50] selection:text-[#17120A]">
+      <nav className="sticky top-0 z-50 bg-[#141513] border-b border-white/10" aria-label="Main navigation">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 min-h-20 flex items-center justify-between gap-6">
+          <a href="#" aria-label="Fit Tribe home" onClick={() => setMenuOpen(false)}>
             <Logo size="md" showText={true} />
           </a>
-
-          <div className="hidden lg:flex items-center gap-4 xl:gap-8 text-xs font-extrabold uppercase tracking-widest text-white/70">
-            <a href="#about" className="hover:text-[#D6AC50] transition-colors">
-              About
-            </a>
-            <a href="#packages" className="hover:text-[#D6AC50] transition-colors">
-              Packages
-            </a>
-            <a href="#ladies-fitness" className="hover:text-[#D6AC50] transition-colors">
-              Ladies Fitness
-            </a>
-            <a href="#trainers" className="hover:text-[#D6AC50] transition-colors">
-              Trainers
-            </a>
-            <a href="#transformations" className="hover:text-[#D6AC50] transition-colors flex items-center gap-1">
-              <span>Transformations</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#D6AC50] text-[#17120A] text-[8px] font-black">NEW</span>
-            </a>
-            <a href="#location" className="hover:text-[#D6AC50] transition-colors">
-              Location / Map
-            </a>
-            <a href="#trial" className="hover:text-[#D6AC50] transition-colors">
-              Contact
-            </a>
+          <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#d0cec6]">
+            {[
+              ['About', '#about'], ['Memberships', '#packages'], ['Ladies fitness', '#ladies-fitness'],
+              ['Trainers', '#trainers'], ['Transformations', '#transformations'], ['Location', '#location'],
+            ].map(([label, href]) => <a key={href} href={href} className="hover:text-[#D6AC50] transition-colors">{label}</a>)}
           </div>
-
           <div className="flex items-center gap-3">
-            <a
-              href={siteSettings.gymInstagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Fit Tribe Instagram"
-              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#D6AC50] transition-colors"
-            >
-              {/* Instagram icon */}
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <a
-              href={siteSettings.gymFacebookUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Fit Tribe Facebook"
-              className="p-2 rounded-full glass-card hover:bg-white/10 border border-white/10 text-white/60 hover:text-[#D6AC50] transition-colors"
-            >
-              {/* Facebook icon */}
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-              </svg>
-            </a>
-            <button
-              onClick={() => setShowBillModal(true)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/40 text-xs font-black uppercase tracking-wider transition-all"
-            >
-              <Receipt className="w-3.5 h-3.5" />
-              <span>Submit Bill</span>
+            <button onClick={() => setShowBillModal(true)} className="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-[#d0cec6] hover:text-white transition-colors">
+              <Receipt size={16} strokeWidth={1.5} /> Submit bill
+            </button>
+            <button onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="lg:hidden p-2 rounded-lg border border-white/15 text-white">
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
+        {menuOpen && <div className="lg:hidden border-t border-white/10 px-4 py-4 grid gap-1 bg-[#141513]">
+          {[
+            ['About', '#about'], ['Memberships', '#packages'], ['Ladies fitness', '#ladies-fitness'],
+            ['Trainers', '#trainers'], ['Transformations', '#transformations'], ['Location', '#location'], ['Contact', '#trial'],
+          ].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="px-3 py-2 rounded-lg text-sm text-[#d0cec6] hover:bg-white/5">{label}</a>)}
+          <button onClick={() => { setMenuOpen(false); setShowBillModal(true); }} className="sm:hidden text-left px-3 py-2 text-sm text-[#d0cec6]">Submit bill</button>
+        </div>}
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative pt-24 sm:pt-36 pb-12 sm:pb-20 px-4 sm:px-6 overflow-hidden">
-        {/* Subtle dark hero background picture overlay */}
-        <div 
-          className="absolute top-0 right-0 w-full lg:w-2/3 h-full bg-cover bg-center bg-no-repeat opacity-20 filter contrast-125 saturate-50 pointer-events-none -z-10 mix-blend-screen"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1600&q=80')`,
-            maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)',
-            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)',
-          }}
-        />
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-white text-xs font-extrabold uppercase tracking-widest">
-              <Flame className="w-4 h-4 text-[#D6AC50] animate-pulse" />
-              <span>STRONGER • HEALTHIER • TOGETHER</span>
-            </div>
-
-            <h1 className="text-3xl xs:text-5xl sm:text-7xl font-black tracking-wide text-white leading-none uppercase">
-              BUILD UNSTOPPABLE{' '}
-              <span className="text-[#D6AC50]">
-                STRENGTH.
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-white/70 font-medium leading-relaxed max-w-xl">
-              Welcome to Fit Tribe Health & Fitness. Explore strength training, personal coaching, and fitness programmes designed to support your goals.
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#101110]">
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[65%] bg-cover bg-[position:60%_center] pointer-events-none"
+          aria-hidden="true" style={{ backgroundImage: `url(${gymBg})` }} />
+        <div className="absolute inset-0 pointer-events-none bg-black/45 lg:bg-transparent" aria-hidden="true" />
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[65%] pointer-events-none hidden lg:block"
+          aria-hidden="true" style={{ background: 'linear-gradient(90deg, #101110 0%, rgba(16,17,16,.88) 12%, rgba(16,17,16,.18) 42%, transparent 70%)' }} />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8 min-h-[520px] lg:min-h-[600px] flex items-center py-16 lg:py-24">
+          <div className="max-w-xl space-y-6">
+            <p className="text-sm font-semibold text-[#D6AC50] flex items-center gap-3">
+              <span className="w-8 h-px bg-[#D6AC50]" /> Fit Tribe · Karachi
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#trial"
-                className="px-8 py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/30 hover:scale-102 transition-all flex items-center gap-2"
-              >
-                <span>Enquire About Membership</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#f7f4ed] leading-[1.08]">
+              Strength training at Fit Tribe
+            </h1>
+            <p className="text-base sm:text-lg leading-relaxed text-[#dedbd3] max-w-lg">
+              Explore gym memberships, personal coaching and fitness programmes in Karachi.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href="#trial" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D6AC50] hover:bg-[#e5bc62] text-[#17120A] text-sm font-semibold transition-colors">
+                Enquire about membership <ArrowRight size={16} strokeWidth={1.8} />
               </a>
-
-              <a
-                href={siteSettings.gymMapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="px-8 py-4 rounded-full glass-card hover:bg-white/10 text-white border border-white/20 text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2"
-              >
-                <MapPin className="w-4 h-4 text-[#D6AC50]" />
-                <span>Navigate on Map</span>
+              <a href="#packages" className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition-colors">
+                View packages
               </a>
             </div>
-
-            {/* Membership and training options */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
-              {[
-                ['4', 'Membership plans'],
-                ['3', 'Family options'],
-                ['3', 'Training options'],
-                ['Rs. 5,000', 'Registration'],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <p className="stat-val text-xl sm:text-3xl text-[#D6AC50]">{value}</p>
-                  <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/50">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Featured fitness programme */}
-          <div className="rounded-3xl overflow-hidden bg-[#111111] p-2.5 border border-[#D6AC50]/30 shadow-2xl">
-            <img
-              src={fitnessFlyer}
-              alt="Fit Tribe men's fitness program with certified fitness coach Ghulam Qadir Burfat"
-              className="w-full h-auto rounded-2xl"
-            />
-            <div className="px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-black uppercase tracking-wider text-white">Men’s Fitness Program</p>
-                <p className="text-xs text-white/60 mt-1">Strength training · Functional fitness · Body transformation</p>
-              </div>
-              <a href="#trial" className="px-4 py-2 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-[10px] font-extrabold uppercase tracking-widest transition-colors">
-                Get Started
-              </a>
-            </div>
+            <a href={siteSettings.gymMapsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-[#dedbd3] hover:text-[#D6AC50] transition-colors">
+              <MapPin size={16} strokeWidth={1.5} /> {siteSettings.gymAddress}
+            </a>
           </div>
         </div>
       </section>
 
       {/* Facilities & Features */}
-      <section id="about" className="py-12 sm:py-20 px-4 sm:px-6 border-y border-white/10 relative">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              WORLD-CLASS AMENITIES
-            </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">
-              Built for Heavy Lifters & Goal Seekers
-            </h2>
+      <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 scroll-mt-20">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="space-y-3">
+            <p className="ft-kicker">About the gym</p>
+            <h2 className="ft-heading">Training at Fit Tribe</h2>
           </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { icon: Dumbbell, title: 'Modern Equipment' },
-              { icon: Award, title: 'Expert Trainers' },
-              { icon: ShieldCheck, title: 'Personalized Guidance' },
-              { icon: Users, title: 'Supportive Community' },
+              { icon: Dumbbell, title: 'Modern equipment' },
+              { icon: Award, title: 'Expert trainers' },
+              { icon: ShieldCheck, title: 'Personalized guidance' },
+              { icon: Users, title: 'Supportive community' },
             ].map(({ icon: Icon, title }) => (
-              <div key={title} className="glass-card rounded-2xl border border-white/10 p-6 space-y-3">
-                <Icon className="w-7 h-7 text-[#D6AC50]" />
-                <h3 className="text-sm font-black uppercase tracking-wider text-white">{title}</h3>
+              <div key={title} className="ft-panel p-6 space-y-4">
+                <Icon size={24} strokeWidth={1.5} className="text-[#D6AC50]" />
+                <h3 className="text-base font-semibold text-[#f0eee8]">{title}</h3>
               </div>
             ))}
+          </div>
+          <div className="ft-panel overflow-hidden grid md:grid-cols-[1fr_1.4fr] items-center">
+            <div className="p-6 sm:p-8 space-y-4">
+              <p className="ft-kicker">Fitness programme</p>
+              <h3 className="text-2xl font-semibold">Men’s fitness programme</h3>
+              <p className="text-[#c1bfb7] leading-relaxed">Strength training, functional fitness and body transformation with Ghulam Qadir Burfat.</p>
+              <a href="#trial" onClick={() => setSelectedOffer('Men’s Fitness Program')} className="inline-flex items-center gap-2 text-sm font-semibold text-[#D6AC50] hover:text-[#e5bc62]">
+                Enquire about the programme <ArrowRight size={16} />
+              </a>
+            </div>
+            <img src={fitnessFlyer} alt="Fit Tribe men's fitness programme with coach Ghulam Qadir Burfat" loading="lazy" className="w-full h-auto" />
           </div>
         </div>
       </section>
 
       {/* Membership Packages Section */}
-      <section id="packages" className="py-12 sm:py-20 px-4 sm:px-6">
+      <section id="packages" className="py-16 sm:py-24 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              TRANSPARENT MEMBERSHIP PACKAGES
+          <div className="space-y-3">
+            <p className="ft-kicker">
+              Memberships
             </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Choose Your Training Pass</h2>
-            <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Registration fee: Rs. 5,000. Registration is free with quarterly, half-yearly and yearly plans.
+            <h2 className="ft-heading">Membership packages</h2>
+            <p className="text-sm text-[#c1bfb7]">
+              Compare membership options and registration details below.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {plans.filter(p => !p.group || p.group === 'membership').map((plan, i) => (
               <div
                 key={i}
-                className={`rounded-3xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
+                className={`rounded-xl p-7 flex flex-col justify-between relative transition-colors ${
                   plan.popular
-                    ? 'glass-card border-2 border-[#D6AC50] shadow-2xl shadow-[#D6AC50]/10 scale-102'
-                    : 'glass-card border border-white/10 hover:border-white/20'
+                    ? 'ft-panel border-2 border-[#D6AC50] '
+                    : 'ft-panel border border-white/10 hover:border-white/20'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className={`text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest border ${plan.badgeColor}`}>
+                    <span className={`text-xs font-semibold px-3 py-1 rounded-lg border ${plan.badgeColor}`}>
                       {plan.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black uppercase tracking-wider text-white">{plan.name}</h3>
+                  <h3 className="text-xl font-semibold text-white">{plan.name}</h3>
                   <div className="flex items-baseline gap-1.5 my-3">
                     <span className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{plan.price}</span>
-                    <span className="text-xs text-white/40 font-mono">{plan.period}</span>
+                    <span className="text-xs text-[#aaa79e] font-mono">{plan.period}</span>
                   </div>
-                  <p className="text-xs text-white/60 font-medium leading-relaxed mb-6">{plan.description}</p>
+                  <p className="text-sm text-[#c1bfb7] leading-relaxed mb-6">{plan.description}</p>
 
                   <div className="pt-4 border-t border-white/10 space-y-3">
                     {plan.features.map((feat, idx) => (
@@ -563,9 +469,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <a
                     href="#trial"
                     onClick={() => setSelectedOffer(plan.name)}
-                    className={`w-full py-3.5 rounded-full font-black text-xs uppercase tracking-widest text-center block transition-all ${
+                    className={`w-full py-3.5 rounded-lg font-semibold text-xs text-center block transition-colors ${
                       plan.popular
-                        ? 'bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] shadow-lg shadow-[#D6AC50]/20'
+                        ? 'bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] '
                         : 'bg-white/5 hover:bg-white/10 text-white border border-white/20'
                     }`}
                   >
@@ -581,16 +487,16 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           ].filter(group => group.items.length > 0).map(group => (
             <div key={group.title} className="space-y-5">
               <div>
-                <h3 className="text-2xl font-black uppercase tracking-wide text-white">{group.title}</h3>
-                <p className="text-sm text-white/60 mt-1">{group.subtitle}</p>
+                <h3 className="text-2xl font-semibold text-white">{group.title}</h3>
+                <p className="text-sm text-[#c1bfb7] mt-1">{group.subtitle}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {group.items.map(item => (
                   <a key={item.name} href="#trial" onClick={() => setSelectedOffer(item.name)}
-                    className="glass-card rounded-2xl border border-white/10 hover:border-[#D6AC50]/60 p-5 transition-colors">
-                    <p className="text-sm font-bold uppercase tracking-wider text-white">{item.name}</p>
+                    className="ft-panel rounded-xl border border-white/10 hover:border-[#D6AC50]/60 p-5 transition-colors">
+                    <p className="text-sm font-bold text-white">{item.name}</p>
                     <p className="stat-val text-2xl text-[#D6AC50] mt-2">{item.price}</p>
-                    <span className="text-xs text-white/60 mt-3 inline-block">Enquire via WhatsApp →</span>
+                    <span className="text-xs text-[#c1bfb7] mt-3 inline-block">Enquire via WhatsApp →</span>
                   </a>
                 ))}
               </div>
@@ -600,52 +506,52 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       </section>
 
       {/* Ladies Fitness Program */}
-      <section id="ladies-fitness" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 scroll-mt-20">
+      <section id="ladies-fitness" className="py-16 sm:py-24 px-4 sm:px-8 border-t border-white/10 scroll-mt-20">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div className="space-y-5">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
+            <p className="ft-kicker">
               Strong · Healthy · Confident
             </p>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-wide text-white">
+            <h2 className="text-3xl sm:text-5xl font-semibold text-white">
               Ladies Fitness Program
             </h2>
             <p className="text-base text-white/75 leading-relaxed">
-              Your fitness, your strength, your transformation. Train hard, feel better and live healthier with Fit Tribe.
+              Explore the ladies fitness programme at Fit Tribe.
             </p>
-            <p className="text-sm text-white/60">Strong women build stronger communities.</p>
+            <p className="text-sm text-[#c1bfb7]"></p>
             <a href="#trial" onClick={() => setSelectedOffer('Ladies Fitness Program')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-widest transition-colors">
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-sm font-semibold transition-colors">
               Enquire About the Program <ArrowRight className="w-4 h-4" />
             </a>
           </div>
-          <div className="rounded-3xl border border-[#D6AC50]/30 bg-[#111111] p-2 overflow-hidden">
+          <div className="rounded-xl border border-[#D6AC50]/30 bg-[#111111] p-2 overflow-hidden">
             <img src={ladiesFitnessFlyer} alt="Fit Tribe Ladies Fitness Program — train hard, feel better, live healthier"
-              loading="lazy" className="w-full max-h-[640px] object-contain rounded-2xl" />
+              loading="lazy" className="w-full max-h-[640px] object-contain rounded-xl" />
           </div>
         </div>
       </section>
 
       {/* Trainers Showcase Section */}
-      <section id="trainers" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 bg-white/[0.01]">
+      <section id="trainers" className="py-16 sm:py-24 px-4 sm:px-8 border-t border-white/10 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              MEET THE CHAMPIONS
+          <div className="space-y-3">
+            <p className="ft-kicker">
+              Coaching
             </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Elite Gym Trainers</h2>
-            <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Certified master coaches ready to transform your strength, physique, and athletic output.
+            <h2 className="ft-heading">Fit Tribe trainers</h2>
+            <p className="text-sm text-[#c1bfb7]">
+              Meet the coaches listed by Fit Tribe.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {trainers.length === 0 && (
-              <div className="col-span-full glass-card border border-white/10 rounded-3xl p-10 text-center space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
+              <div className="col-span-full ft-panel border border-white/10 rounded-xl p-10 text-center space-y-3">
+                <div className="w-14 h-14 rounded-xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
                   <Dumbbell className="w-7 h-7" aria-hidden="true" />
                 </div>
-                <h3 className="text-sm font-black text-white uppercase tracking-wider">No Trainers Added Yet</h3>
-                <p className="text-xs text-white/50 max-w-sm mx-auto">
+                <h3 className="text-sm font-semibold text-white">No trainers listed yet</h3>
+                <p className="text-xs text-[#aaa79e] max-w-sm mx-auto">
                   The gym admin will add certified coaches soon. Check back shortly!
                 </p>
               </div>
@@ -653,32 +559,32 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             {trainers.map((t) => (
               <div
                 key={t.id}
-                className="glass-card border border-white/10 rounded-3xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 group hover:border-white/20 transition-all relative overflow-hidden"
+                className="ft-panel border border-white/10 rounded-xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 group hover:border-white/20 transition-colors relative overflow-hidden"
               >
                 <img
                   src={t.image}
                   alt={t.name}
-                  className="w-36 h-44 rounded-2xl object-cover shrink-0 group-hover:scale-105 transition-transform shadow-xl"
+                  className="w-36 h-44 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
                 />
 
                 <div className="space-y-3 text-center sm:text-left flex-1">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30">
+                    <span className="text-[9px] font-semibold font-mono px-2.5 py-0.5 rounded-lg bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30">
                       {t.experience}
                     </span>
-                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/10">
+                    <span className="text-[9px] font-semibold font-mono px-2.5 py-0.5 rounded-lg bg-white/10 text-white/80 border border-white/10">
                       {t.transformationsCount}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-black uppercase tracking-wider text-white">{t.name}</h3>
-                    <p className="text-xs text-[#D6AC50] font-bold uppercase tracking-wider">{t.role}</p>
+                    <h3 className="text-xl font-semibold text-white">{t.name}</h3>
+                    <p className="text-xs text-[#D6AC50] font-bold">{t.role}</p>
                   </div>
 
                   <p className="text-xs text-white/70 font-medium leading-relaxed">{t.specialty}</p>
 
-                  <div className="pt-2 text-[11px] text-white/40 space-y-1 font-mono">
+                  <div className="pt-2 text-[11px] text-[#aaa79e] space-y-1 font-mono">
                     <p className="flex items-center gap-1.5 justify-center sm:justify-start">
                       <Clock className="w-3.5 h-3.5 text-[#D6AC50]" />
                       <span>{t.shift}</span>
@@ -688,7 +594,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="pt-3 flex items-center gap-3 justify-center sm:justify-start">
                     <button
                       onClick={() => openWhatsAppCoach(t.name)}
-                      className="px-5 py-2 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-[#D6AC50]/20"
+                      className="px-5 py-2 rounded-lg bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-sm font-semibold transition-colors flex items-center gap-1.5"
                     >
                       <span>Book PT with {t.name.split(' ')[0]}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -702,14 +608,14 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       </section>
 
       {/* Client Progress / Transformations (Before & After) Section */}
-      <section id="transformations" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10 relative">
+      <section id="transformations" className="py-16 sm:py-24 px-4 sm:px-8 border-t border-white/10 relative">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              REAL RESULTS • NO EXCUSES
+          <div className="space-y-3">
+            <p className="ft-kicker">
+              Member progress
             </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Client Transformations</h2>
-            <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
+            <h2 className="ft-heading">Client Transformations</h2>
+            <p className="text-sm text-[#c1bfb7]">
               Real Fit Tribe members who crushed their weight loss & muscle gain goals.
             </p>
 
@@ -718,10 +624,10 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               {(['all', 'fatloss', 'muscle', 'recomp', 'strength'] as const).map((tab) => (
                 <button key={tab}
                   onClick={() => setActiveTransformationTab(tab === 'all' ? 'all' : tab)}
-                  className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
+                  className={`px-5 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     activeTransformationTab === tab
-                      ? 'bg-[#D6AC50] text-[#17120A] shadow-lg shadow-[#D6AC50]/20'
-                      : 'glass-card text-white/60 hover:text-white'
+                      ? 'bg-[#D6AC50] text-[#17120A] '
+                      : 'ft-panel text-[#c1bfb7] hover:text-white'
                   }`}
                 >
                   {tab === 'all' ? 'All Transformations'
@@ -736,18 +642,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredTransformations.length === 0 && (
-              <div className="col-span-full glass-card border border-white/10 rounded-3xl p-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
+              <div className="col-span-full ft-panel border border-white/10 rounded-xl p-12 text-center space-y-4">
+                <div className="w-16 h-16 rounded-xl bg-[#D6AC50]/10 text-[#D6AC50] flex items-center justify-center mx-auto">
                   <Sparkles className="w-8 h-8" />
                 </div>
-                <h3 className="text-base font-black text-white uppercase tracking-wider">
+                <h3 className="text-base font-semibold text-white">
                   Transformations Coming Soon
                 </h3>
-                <p className="text-xs text-white/50 max-w-md mx-auto">
+                <p className="text-xs text-[#aaa79e] max-w-md mx-auto">
                   Real client before &amp; after results will be posted here by the gym admin. Check back soon!
                 </p>
                 <a href="#trial"
-                  className="inline-block mt-2 px-6 py-2.5 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-xs font-black uppercase tracking-widest transition-all">
+                  className="inline-block mt-2 px-6 py-2.5 rounded-lg bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] text-sm font-semibold transition-colors">
                   Start Your Transformation
                 </a>
               </div>
@@ -755,24 +661,24 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             {filteredTransformations.map((t) => (
               <div
                 key={t.id}
-                className="glass-card border border-white/15 rounded-3xl p-6 space-y-6 hover:border-white/25 transition-all shadow-xl"
+                className="ft-panel border border-white/15 rounded-xl p-6 space-y-6 hover:border-white/25 transition-colors"
               >
                 {/* Client Header & Stats */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
-                    <h3 className="text-lg font-black uppercase tracking-wider text-white">
-                      {t.clientName} <span className="text-xs text-white/40 font-normal">({t.age} yrs)</span>
+                    <h3 className="text-lg font-semibold text-white">
+                      {t.clientName} <span className="text-xs text-[#aaa79e] font-normal">({t.age} yrs)</span>
                     </h3>
-                    <p className="text-xs text-white/50 font-mono mt-0.5">
+                    <p className="text-xs text-[#aaa79e] font-mono mt-0.5">
                       Coach: <strong className="text-white">{t.trainerName}</strong>
                     </p>
                   </div>
 
                   <div className="text-right">
-                    <span className="text-xs font-black text-[#D6AC50] px-3 py-1 rounded-full bg-[#D6AC50]/20 border border-[#D6AC50]/30 uppercase tracking-widest block">
+                    <span className="text-xs font-semibold text-[#D6AC50] px-3 py-1 rounded-lg bg-[#D6AC50]/20 border border-[#D6AC50]/30 block">
                       {t.statPrimary}
                     </span>
-                    <span className="text-[10px] text-white/50 font-mono block mt-1">
+                    <span className="text-[10px] text-[#aaa79e] font-mono block mt-1">
                       Timeframe: {t.duration}
                     </span>
                   </div>
@@ -780,24 +686,24 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
                 {/* Side by Side Transformation Photos */}
                 <div className="grid grid-cols-2 gap-3 relative group">
-                  <div className="relative rounded-2xl overflow-hidden border border-white/10">
+                  <div className="relative rounded-xl overflow-hidden border border-white/10">
                     <img
                       src={t.beforeImg}
                       alt={`${t.clientName} Before`}
                       className="w-full h-56 object-cover filter contrast-110 grayscale"
                     />
-                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-white/80 font-black text-[9px] uppercase tracking-widest border border-white/20">
+                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-black/80 backdrop-blur-md text-white/80 font-semibold text-[9px] border border-white/20">
                       BEFORE
                     </div>
                   </div>
 
-                  <div className="relative rounded-2xl overflow-hidden border border-[#D6AC50]/40 shadow-lg shadow-[#D6AC50]/10">
+                  <div className="relative rounded-xl overflow-hidden border border-[#D6AC50]/40">
                     <img
                       src={t.afterImg}
                       alt={`${t.clientName} After`}
                       className="w-full h-56 object-cover"
                     />
-                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-[#D6AC50] text-[#17120A] font-black text-[9px] uppercase tracking-widest shadow-md">
+                    <div className="absolute top-2 left-2 px-2.5 py-0.5 rounded-lg bg-[#D6AC50] text-[#17120A] font-semibold text-[9px]">
                       AFTER
                     </div>
                   </div>
@@ -810,8 +716,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                     <Sparkles className="w-4 h-4" />
                   </div>
 
-                  <p className="text-xs text-white/70 italic leading-relaxed font-medium bg-white/5 p-3.5 rounded-2xl border border-white/10">
-                    "{t.quote}"
+                  <p className="text-xs text-white/70 italic leading-relaxed font-medium bg-white/5 p-3.5 rounded-xl border border-white/10">
+"{t.quote}"
                   </p>
                 </div>
               </div>
@@ -821,29 +727,29 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       </section>
 
       {/* Location / Google Maps Navigation Section */}
-      <section id="location" className="py-12 sm:py-20 px-4 sm:px-6 border-t border-white/10">
+      <section id="location" className="py-16 sm:py-24 px-4 sm:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              FIND OUR GYM
+          <div className="space-y-3">
+            <p className="ft-kicker">
+              Location
             </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Location & Map Navigation</h2>
-            <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
+            <h2 className="ft-heading">Visit Fit Tribe</h2>
+            <p className="text-sm text-[#c1bfb7]">
               Visit us at {siteSettings.gymAddress}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
             {/* Location Details Card */}
-            <div className="glass-card border border-white/15 rounded-3xl p-8 space-y-6 flex flex-col justify-between">
+            <div className="ft-panel border border-white/15 rounded-xl p-8 space-y-6 flex flex-col justify-between">
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center shadow-lg shadow-[#D6AC50]/20">
+                  <div className="w-12 h-12 rounded-xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center">
                     <Navigation className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black uppercase tracking-wider text-white">Fit Tribe HQ</h3>
-                    <p className="text-xs text-white/50 font-mono">Membership enquiries</p>
+                    <h3 className="text-lg font-semibold text-white">Fit Tribe HQ</h3>
+                    <p className="text-xs text-[#aaa79e] font-mono">Membership enquiries</p>
                   </div>
                 </div>
 
@@ -851,8 +757,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-white uppercase">Address</p>
-                      <p className="text-white/60 leading-relaxed mt-0.5">
+                      <p className="font-bold text-white">Address</p>
+                      <p className="text-[#c1bfb7] leading-relaxed mt-0.5">
                         {siteSettings.gymAddress}
                       </p>
                     </div>
@@ -861,17 +767,17 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-white uppercase">Contact · Ghulam Qadir Burfat</p>
-                      <p className="text-white/60 font-mono mt-0.5"><a href={`tel:${siteSettings.gymPhone.replace(/\s/g, '')}`}>{siteSettings.gymPhone}</a></p>
+                      <p className="font-bold text-white">Contact · Ghulam Qadir Burfat</p>
+                      <p className="text-[#c1bfb7] font-mono mt-0.5"><a href={`tel:${siteSettings.gymPhone.replace(/\s/g, '')}`}>{siteSettings.gymPhone}</a></p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
                     <Clock className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-white uppercase">Facility Timings</p>
-                      <p className="text-white/60 font-mono mt-0.5">{siteSettings.gymTimingsWeekday}</p>
-                      <p className="text-white/60 font-mono">{siteSettings.gymTimingsSunday}</p>
+                      <p className="font-bold text-white">Facility Timings</p>
+                      <p className="text-[#c1bfb7] font-mono mt-0.5">{siteSettings.gymTimingsWeekday}</p>
+                      <p className="text-[#c1bfb7] font-mono">{siteSettings.gymTimingsSunday}</p>
                     </div>
                   </div>
                 </div>
@@ -882,37 +788,37 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   href={siteSettings.gymMapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest text-center shadow-xl shadow-[#D6AC50]/20 transition-all flex items-center justify-center gap-2 group"
+                  className="w-full py-4 rounded-lg bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-semibold text-xs text-center transition-colors flex items-center justify-center gap-2 group"
                 >
                   <MapPin className="w-4 h-4 group-hover:scale-110 transition-transform" />
                   <span>Open Route in Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
 
-                <p className="text-[10px] text-center text-white/40 font-mono">
+                <p className="text-[10px] text-center text-[#aaa79e] font-mono">
                   Direct Link: {siteSettings.gymMapsUrl}
                 </p>
               </div>
             </div>
 
             {/* Google Map Interactive Iframe Container */}
-            <div className="lg:col-span-2 glass-card border border-white/15 rounded-3xl p-2.5 overflow-hidden min-h-[400px] flex flex-col relative group">
+            <div className="lg:col-span-2 ft-panel border border-white/15 rounded-xl p-2.5 overflow-hidden min-h-[400px] flex flex-col relative group">
               <iframe
                 title="Fit Tribe Location Map"
                 src={'https://maps.google.com/maps?q=' + encodeURIComponent(siteSettings.gymAddress) + '&output=embed'}
-                className="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl border-0 filter contrast-125 brightness-90"
+                className="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-xl border-0 filter contrast-125 brightness-90"
                 allowFullScreen={true}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
 
               {/* Floating Overlay Badge */}
-              <div className="absolute top-6 left-6 p-4 rounded-2xl glass-card border border-white/20 shadow-2xl flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center font-bold shadow-md">
+              <div className="absolute top-6 left-6 p-4 rounded-xl ft-panel border border-white/20 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#D6AC50] text-[#17120A] flex items-center justify-center font-bold">
                   <Dumbbell className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-black uppercase text-white">Fit Tribe Health & Fitness</p>
+                  <p className="text-xs font-semibold text-white">Fit Tribe Health & Fitness</p>
                   <a
                     href={siteSettings.gymMapsUrl}
                     target="_blank"
@@ -930,24 +836,15 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       </section>
 
       {/* Membership enquiry form */}
-      <section id="trial" className="py-12 sm:py-20 px-4 sm:px-6 relative">
-        <div className="max-w-3xl mx-auto glass-card border border-white/20 rounded-3xl p-5 sm:p-12 shadow-2xl relative overflow-hidden">
-          {/* Background image overlay inside card */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15 filter contrast-125 saturate-50 pointer-events-none -z-10"
-            style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80')`
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/90 to-[#0A0A0A] pointer-events-none -z-10" />
-
-          <div className="text-center space-y-3 mb-8">
-            <span className="text-[10px] font-black text-[#D6AC50] tracking-[0.3em] uppercase">
-              FIT TRIBE CONTACT
+      <section id="trial" className="py-16 sm:py-24 px-4 sm:px-8 relative">
+        <div className="max-w-3xl mx-auto ft-panel border border-white/20 rounded-xl p-5 sm:p-12 relative overflow-hidden">
+          <div className="space-y-3 mb-8">
+            <span className="ft-kicker">
+              Contact
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Enquire About Membership</h2>
-            <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Contact Ghulam Qadir Burfat at 0312 8898198 for membership and training inquiries.
+            <h2 className="ft-heading">Enquire about membership</h2>
+            <p className="text-sm text-[#c1bfb7]">
+              Send your membership or training enquiry to Fit Tribe on WhatsApp.
             </p>
           </div>
 
@@ -955,7 +852,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <form onSubmit={handleTrialSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-white/70 mb-1">
+                <label className="block text-xs font-semibold text-white/70 mb-1">
                   Full Name
                 </label>
                 <input
@@ -964,12 +861,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   placeholder="E.G. TARIQ MAHMOOD"
                   value={trialName}
                   onChange={(e) => setTrialName(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-white/70 mb-1">
+                <label className="block text-xs font-semibold text-white/70 mb-1">
                   WhatsApp / Phone Number
                 </label>
                 <input
@@ -978,20 +875,20 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   placeholder="0312 8898198"
                   value={trialPhone}
                   onChange={(e) => setTrialPhone(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-bold"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-white/70 mb-1">
+                <label className="block text-xs font-semibold text-white/70 mb-1">
                   Primary Fitness Goal
                 </label>
                 <select
                   value={trialGoal}
                   onChange={(e) => setTrialGoal(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-bold"
                 >
                   <option value="Weight Loss & Fat Shred">Weight Loss & Fat Shred</option>
                   <option value="Muscle Gain & Bodybuilding">Muscle Gain & Bodybuilding</option>
@@ -1001,13 +898,13 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-white/70 mb-1">
+                <label className="block text-xs font-semibold text-white/70 mb-1">
                   Preferred Time Slot
                 </label>
                 <select
                   value={trialSlot}
                   onChange={(e) => setTrialSlot(e.target.value)}
-                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
+                  className="w-full px-4 py-3.5 text-xs bg-[#0A0A0A] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] font-bold"
                 >
                   <option value="Morning (7 AM - 10 AM)">Morning (7 AM - 10 AM)</option>
                   <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
@@ -1018,7 +915,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
             <button
               type="submit"
-              className="w-full py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/20 hover:scale-101 transition-all"
+              className="w-full py-4 rounded-lg bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-semibold text-sm transition-colors"
             >
               Send Inquiry via WhatsApp
             </button>
@@ -1027,30 +924,30 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-8 sm:py-12 px-4 sm:px-6 text-center text-xs text-white/40 space-y-6">
+      <footer className="border-t border-white/10 py-8 sm:py-12 px-4 sm:px-6 text-center text-xs text-[#aaa79e] space-y-6">
         <div className="flex justify-center items-center">
           <Logo size="md" showText={true} />
         </div>
-        <p className="max-w-md mx-auto text-white/50 leading-relaxed font-medium">
+        <p className="max-w-md mx-auto text-[#aaa79e] leading-relaxed font-medium">
           Fit Tribe Health &amp; Fitness • {siteSettings.gymAddress}.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <a href={`tel:${siteSettings.gymPhone}`} className="text-white/60 hover:text-[#D6AC50] transition-colors font-mono">
+          <a href={`tel:${siteSettings.gymPhone}`} className="text-[#c1bfb7] hover:text-[#D6AC50] transition-colors font-mono">
             {siteSettings.gymPhone}
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href={siteSettings.gymInstagramUrl} target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-[#c1bfb7] hover:text-[#D6AC50] transition-colors font-bold text-[10px]">
             Instagram
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href={siteSettings.gymFacebookUrl} target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-[#c1bfb7] hover:text-[#D6AC50] transition-colors font-bold text-[10px]">
             Facebook
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
           <a href={siteSettings.gymMapsUrl} target="_blank" rel="noreferrer"
-            className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
+            className="text-[#c1bfb7] hover:text-[#D6AC50] transition-colors font-bold text-[10px]">
             Google Maps
           </a>
         </div>

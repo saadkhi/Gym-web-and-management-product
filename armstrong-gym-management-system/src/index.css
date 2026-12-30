@@ -171,3 +171,37 @@
   .glass-card { background: #fff !important; border: 1px solid #ccc !important; }
   * { color: #000 !important; -webkit-print-color-adjust: exact; }
 }
+
+/* Public Fit Tribe site */
+.fit-tribe-site .ft-panel {
+  background-color: #1a1b18;
+  border: 1px solid #32332d;
+  border-radius: 12px;
+}
+.fit-tribe-site .ft-kicker {
+  color: #d6ac50;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fit-tribe-site .ft-kicker::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: #d6ac50;
+}
+.fit-tribe-site .ft-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 600;
+  color: #f0eee8;
+}
+.fit-tribe-site section[id] {
+  scroll-margin-top: 80px;
+}
+.fit-tribe-site :is(a, button, input, select):focus-visible {
+  outline: 2px solid #d6ac50;
+  outline-offset: 3px;
+}
