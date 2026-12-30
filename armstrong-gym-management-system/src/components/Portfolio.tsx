@@ -545,7 +545,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {plans.map((plan, i) => (
+            {plans.filter(p => !p.group || p.group === 'membership').map((plan, i) => (
               <div
                 key={i}
                 className={`rounded-3xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
@@ -595,9 +595,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             ))}
           </div>
           {[
-            { title: 'Family Package', subtitle: 'For 2, 3 or 4 members of the same family.', items: FAMILY_PACKAGES },
-            { title: 'Training Fees', subtitle: 'Choose the training option that fits your goals.', items: TRAINING_FEES },
-          ].map(group => (
+            { title: 'Family Package', subtitle: 'For members of the same family.', items: plans.some(p => p.group) ? plans.filter(p => p.group === 'family') : FAMILY_PACKAGES },
+            { title: 'Training Fees', subtitle: 'Choose the training option that fits your goals.', items: plans.some(p => p.group) ? plans.filter(p => p.group === 'training') : TRAINING_FEES },
+          ].filter(group => group.items.length > 0).map(group => (
             <div key={group.title} className="space-y-5">
               <div>
                 <h3 className="text-2xl font-black uppercase tracking-wide text-white">{group.title}</h3>

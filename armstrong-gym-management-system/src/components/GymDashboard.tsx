@@ -181,6 +181,42 @@ export const GymDashboard: React.FC<GymDashboardProps> = ({
         </div>
       </section>
 
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Membership breakdown">
+        {[
+          { title: 'Membership overview', parts: [
+            { label: 'Paid', count: members.filter(m => m.remainingBalance <= 0).length, color: '#34d399', tab: 'paid-members' },
+            { label: 'Unpaid / partial', count: members.filter(m => m.remainingBalance > 0).length, color: '#D6AC50', tab: 'unpaid-members' },
+          ] },
+          { title: 'Gender overview', parts: ['Male','Female','Other'].map((g,i) => ({
+            label: g, count: members.filter(m => m.gender === g).length, color: ['#34d399','#f472b6','#94a3b8'][i], tab: 'members',
+          })) },
+          { title: 'Training overview', parts: [
+            { label: 'With training', count: members.filter(m => !!m.trainingType).length, color: '#34d399', tab: 'members' },
+            { label: 'Without training', count: members.filter(m => !m.trainingType).length, color: '#D6AC50', tab: 'members' },
+          ] },
+        ].map(group => {
+          let offset = 0;
+          const stops = group.parts.map(part => {
+            const start = offset; offset += members.length ? part.count / members.length * 100 : 0;
+            return `${part.color} ${start}% ${offset}%`;
+          });
+          return <div key={group.title} className="glass-card rounded-2xl p-5 space-y-4">
+            <h3 className="font-black text-sm uppercase tracking-wide">{group.title}</h3>
+            <div className="flex items-center gap-4">
+              <div className="w-20 h-20 shrink-0 rounded-full grid place-items-center"
+                style={{ background: members.length ? `conic-gradient(${stops.join(',')})` : '#333' }}>
+                <span className="w-14 h-14 rounded-full bg-[#111111] grid place-items-center font-black">{members.length}</span>
+              </div>
+              <div className="space-y-2">{group.parts.map(part =>
+                <button key={part.label} onClick={() => onNavigateTab(part.tab)} className="flex items-center gap-2 text-xs text-white/75 hover:text-white">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{background: part.color}} />
+                  {part.label} · {part.count} ({members.length ? Math.round(part.count / members.length * 100) : 0}%)
+                </button>)}</div>
+            </div>
+          </div>;
+        })}
+      </section>
+
       {/* Charts & Activity Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Revenue & Expenses Area Chart */}

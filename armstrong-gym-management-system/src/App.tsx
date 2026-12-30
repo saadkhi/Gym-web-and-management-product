@@ -6,6 +6,8 @@ import { Topbar } from './components/Topbar';
 import { Portfolio } from './components/Portfolio';
 import { GymDashboard } from './components/GymDashboard';
 import { MembersModule } from './components/MembersModule';
+import { GymOperations, type OperationsTab } from './components/GymOperations';
+import { INITIAL_GYM_PLANS, type GymPlan, type TrainingProduct, type OperationRecord } from './data/operationsCatalog';
 import { MemberProfileModal } from './components/MemberProfileModal';
 import { PaymentsModule } from './components/PaymentsModule';
 import { AttendanceModule } from './components/AttendanceModule';
@@ -29,6 +31,7 @@ import {
 } from './types';
 
 import {
+  fetchOperations,
   fetchStats,
   fetchStatsHistory,
   type MonthlyHistoryPoint,
@@ -150,6 +153,18 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   // Mobile sidebar drawer state
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [gymPlans, setGymPlans] = useState<GymPlan[]>(INITIAL_GYM_PLANS);
+  const [trainingProducts, setTrainingProducts] = useState<TrainingProduct[]>([]);
+  const [operations, setOperations] = useState<OperationRecord[]>([]);
+  const refreshPlans = async () => {
+    try {
+      const records = await fetchOperations();
+      setOperations(records);
+      setGymPlans(records.filter(r => r.kind === 'plan').map(r => r.data as unknown as GymPlan));
+      setTrainingProducts(records.filter(r => r.kind === 'training').map(r => r.data as unknown as TrainingProduct));
+    } catch { /* Existing plan defaults remain available */ }
+  };
+
 
   // Force-logout on any 401 from the API — only when in the admin view
   useEffect(() => {
@@ -268,6 +283,7 @@ export default function App() {
 
   useEffect(() => {
     if (viewMode !== 'admin') return;
+    void refreshPlans();
     refreshData(true); // show skeleton on initial admin load
   }, [viewMode]);
 
@@ -399,8 +415,12 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'members' && (
+              {(['members','add-member','paid-members','unpaid-members','partial-members','inactive-members','update-fees','delete-member'] as ActiveTab[]).includes(activeTab) && (
                 <MembersModule
+                  key={activeTab}
+                  initialView={activeTab}
+                  plans={gymPlans}
+                  trainingProducts={trainingProducts}
                   members={members}
                   onAddMember={async (mData) => {
                     await createMember(mData);
@@ -419,8 +439,14 @@ export default function App() {
                 />
               )}
 
+              {(['plans','day-pass','staff','device-logs','device-attendance','ledger'] as ActiveTab[]).includes(activeTab) && (
+                <GymOperations tab={activeTab as OperationsTab} members={members} trainers={trainers}
+                  payments={payments} expenses={expenses} onPlansChanged={() => void refreshPlans()} onAttendanceChanged={() => void refreshData()} />
+              )}
+
               {activeTab === 'payments' && (
                 <PaymentsModule
+                  operations={operations}
                   payments={payments}
                   members={members}
                   preselectedMemberId={preselectedPayMemberId}
@@ -438,6 +464,7 @@ export default function App() {
 
               {activeTab === 'attendance' && (
                 <AttendanceModule
+                  onRefresh={refreshData}
                   attendance={attendance}
                   members={members}
                   onCheckInMember={async (mId, method) => {
@@ -483,6 +510,7 @@ export default function App() {
 
               {activeTab === 'reports' && (
                 <ReportsModule
+                  operations={operations}
                   payments={payments}
                   expenses={expenses}
                   members={members}
@@ -523,6 +551,7 @@ export default function App() {
 
               {activeTab === 'settings' && (
                 <SettingsModal
+                  onNavigatePlans={() => setActiveTab('plans')}
                   settings={settings}
                   onSaveSettings={async (sData) => {
                     await updateSettings(sData);

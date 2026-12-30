@@ -11,9 +11,11 @@ import {
 import Papa from 'papaparse';
 import { jsPDF } from 'jspdf';
 import { Payment, Expense, Member, Attendance } from '../types';
+import type { OperationRecord } from '../data/operationsCatalog';
 import toast from 'react-hot-toast';
 
 interface ReportsModuleProps {
+  operations: OperationRecord[];
   payments: Payment[];
   expenses: Expense[];
   members: Member[];
@@ -21,12 +23,25 @@ interface ReportsModuleProps {
 }
 
 export const ReportsModule: React.FC<ReportsModuleProps> = ({
-  payments,
-  expenses,
+  operations, payments: memberPayments,
+  expenses: gymExpenses,
   members,
   attendance,
 }) => {
-  const [range, setRange] = useState<'This Month' | 'Last Month' | 'This Year' | 'All Time'>('This Month');
+  const [range, setRange] = useState<'This Month' | 'Last Month' | 'This Year' | 'All Time' | 'Custom'>('This Month');
+  const [from, setFrom] = useState(new Date().toISOString().slice(0, 8) + '01');
+  const [to, setTo] = useState(new Date().toISOString().slice(0, 10));
+  const [compareMonth, setCompareMonth] = useState(new Date().toISOString().slice(0, 7));
+  const dayPasses = operations.filter(r => r.kind === 'day-pass');
+  const payments: Payment[] = [...memberPayments, ...dayPasses.map(r => {
+    const d = r.data as any;
+    return { id: 'DP' + r.id, memberId: '', memberName: d.name, amount: Number(d.amount),
+      paymentMethod: d.method as Payment['paymentMethod'], date: d.date, verificationStatus: 'Verified' as const, notes: 'Day pass' };
+  })];
+  const expenses: Expense[] = [...gymExpenses, ...operations.filter(r => r.kind === 'payroll' && (r.data as any).paidDate).map(r => {
+    const d = r.data as any;
+    return { id: 'SAL' + r.id, title: 'Payroll: ' + d.name, amount: Number(d.net), category: 'Salaries' as const, date: d.paidDate };
+  })];
   const printAreaRef = useRef<HTMLDivElement>(null);
 
   // ── Date range filter ──────────────────────────────────────────────────────
@@ -34,6 +49,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
     const today = new Date();
     const year  = today.getFullYear();
     const month = today.getMonth();
+    if (range === 'Custom') return items.filter(i => i.date.slice(0, 10) >= from && i.date.slice(0, 10) <= to);
     if (range === 'This Month') {
       const prefix = `${year}-${String(month + 1).padStart(2, '0')}`;
       return items.filter((i) => i.date.startsWith(prefix));
@@ -47,12 +63,17 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
     return items;
   };
 
-  const filteredPayments = filterByRange<Payment>(payments);
+  const filteredPayments = filterByRange<Payment>(payments.filter(p => p.verificationStatus === 'Verified'));
   const filteredExpenses = filterByRange<Expense>(expenses);
 
   const totalIncome   = filteredPayments.reduce((s, p) => s + Number(p.amount), 0);
   const totalExpenses = filteredExpenses.reduce((s, e) => s + Number(e.amount), 0);
   const netProfit     = totalIncome - totalExpenses;
+  const staffSales = operations.filter(r => r.kind === 'staff').map(r => {
+    const d = r.data as any;
+    const sales = filteredPayments.filter(p => p.receivedBy === 'S' + r.id).reduce((sum, p) => sum + Number(p.amount), 0);
+    return { id: r.id, name: String(d.name), sales, rate: Number(d.commissionPercent || 0) };
+  });
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   const downloadFile = (data: string, filename: string, type: string) => {
@@ -358,7 +379,7 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
           aria-label="Report date range"
           className="flex items-center gap-1 sm:gap-2 bg-black/60 p-1.5 rounded-xl border border-white/10 overflow-x-auto"
         >
-          {(['This Month', 'Last Month', 'This Year', 'All Time'] as const).map((r) => (
+          {(['This Month', 'Last Month', 'This Year', 'All Time', 'Custom'] as const).map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
@@ -374,6 +395,29 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
           ))}
         </div>
       </div>
+
+      {range === 'Custom' && <div className="flex flex-wrap gap-3 text-xs">
+        <label>From <input type="date" value={from} onChange={e => setFrom(e.target.value)} className="bg-[#111111] p-2 rounded-lg" /></label>
+        <label>To <input type="date" value={to} onChange={e => setTo(e.target.value)} className="bg-[#111111] p-2 rounded-lg" /></label>
+      </div>}
+      <section className="glass-card rounded-2xl p-5 space-y-4">
+        <h2 className="text-lg font-black">Revenue breakdown</h2>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            ['Membership payments', filteredPayments.filter(p => p.memberId).reduce((s,p) => s + Number(p.amount), 0)],
+            ['Day passes', filteredPayments.filter(p => !p.memberId).reduce((s,p) => s + Number(p.amount), 0)],
+            ['Cash', filteredPayments.filter(p => p.paymentMethod === 'Cash').reduce((s,p) => s + Number(p.amount), 0)],
+            ['Online / card', filteredPayments.filter(p => p.paymentMethod !== 'Cash').reduce((s,p) => s + Number(p.amount), 0)],
+          ].map(([label, value]) => <div key={label} className="rounded-xl bg-white/5 p-3">
+            <p className="text-xs text-white/50">{label}</p><p className="font-black text-[#D6AC50]">Rs. {Number(value).toLocaleString('en-PK')}</p>
+          </div>)}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-3 text-sm">
+          <label>Compare with month <input type="month" value={compareMonth} onChange={e => setCompareMonth(e.target.value)} className="bg-[#111111] p-2 rounded-lg" /></label>
+          <span className="text-white/70">Month revenue: Rs. {payments.filter(p => p.verificationStatus === 'Verified' && p.date.startsWith(compareMonth)).reduce((s,p) => s + Number(p.amount), 0).toLocaleString('en-PK')}</span>
+          <span className="text-[#D6AC50]">Difference from selected range: Rs. {(totalIncome - payments.filter(p => p.verificationStatus === 'Verified' && p.date.startsWith(compareMonth)).reduce((s,p) => s + Number(p.amount), 0)).toLocaleString('en-PK')}</span>
+        </div>
+      </section>
 
       {/* KPI cards */}
       <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-4" role="region" aria-label="Financial summary">
@@ -509,6 +553,14 @@ export const ReportsModule: React.FC<ReportsModuleProps> = ({
           <Download className="w-4 h-4 text-white/40 group-hover:text-purple-400" aria-hidden="true" />
         </button>
       </div>
+      <section className="glass-card rounded-2xl p-5 space-y-3">
+        <h2 className="text-lg font-bold text-white">Receptionist sales &amp; commission</h2>
+        <p className="text-xs text-white/50">Verified payments in the selected period, using each staff member’s current commission rate.</p>
+        {staffSales.length ? staffSales.map(s => <div key={s.id} className="flex flex-wrap justify-between gap-2 border-t border-white/10 py-3 text-sm">
+          <span>{s.name}</span><span>Sales Rs. {s.sales.toLocaleString('en-PK')}</span>
+          <span>{s.rate}% · Commission Rs. {(s.sales * s.rate / 100).toLocaleString('en-PK')}</span>
+        </div>) : <p className="text-sm text-white/50">Add staff and assign received payments to see sales.</p>}
+      </section>
     </div>
   );
 };

@@ -2,13 +2,15 @@ import React, { useEffect, useRef } from 'react';
 import {
   LayoutDashboard, Users, CreditCard, QrCode, Dumbbell,
   Receipt, BarChart3, MessageSquare, Settings, Globe, LogOut, X, Sparkles,
+  ClipboardList, Ticket, Activity, Wallet, UserCog, UserPlus,
 } from 'lucide-react';
 import { Logo } from './Logo';
 
 export type ActiveTab =
   | 'dashboard' | 'members' | 'payments' | 'attendance'
   | 'trainers'  | 'expenses' | 'reports'  | 'whatsapp'
-  | 'transformations' | 'settings';
+  | 'transformations' | 'settings' | 'plans' | 'day-pass' | 'staff' | 'device-logs' | 'device-attendance' | 'ledger'
+  | 'add-member' | 'paid-members' | 'unpaid-members' | 'partial-members' | 'inactive-members' | 'update-fees' | 'delete-member';
 
 interface SidebarProps {
   activeTab: ActiveTab;
@@ -31,10 +33,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'members',    label: 'Members',            icon: Users,
       badge: expiringCount > 0 ? `${expiringCount} Expiring` : undefined,
       badgeColor: 'bg-[#D6AC50]/20 text-[#D6AC50] border-[#D6AC50]/30' },
+    { id: 'add-member', label: 'Add Member', icon: UserPlus },
+    { id: 'paid-members', label: 'Paid Members', icon: Users },
+    { id: 'unpaid-members', label: 'Unpaid Members', icon: Users },
+    { id: 'partial-members', label: 'Partial Payments', icon: Wallet },
+    { id: 'inactive-members', label: 'Inactive Members', icon: Users },
+    { id: 'update-fees', label: 'Update Fees', icon: CreditCard },
+    { id: 'delete-member', label: 'Delete Member', icon: Users },
+    { id: 'plans', label: 'Membership Plans', icon: ClipboardList },
+    { id: 'day-pass', label: 'Day Passes', icon: Ticket },
     { id: 'payments',   label: 'Payments',           icon: CreditCard,
       badge: outstandingDuesCount > 0 ? `${outstandingDuesCount} Dues` : undefined,
       badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
     { id: 'attendance', label: 'Attendance',         icon: QrCode },
+    { id: 'device-logs', label: 'Device Logs', icon: Activity },
+    { id: 'device-attendance', label: 'Device Attendance', icon: Activity },
+    { id: 'staff', label: 'Staff & Payroll', icon: UserCog },
+    { id: 'ledger', label: 'Ledger', icon: Wallet },
     { id: 'trainers',   label: 'Trainers',           icon: Dumbbell },
     { id: 'expenses',   label: 'Expenses',           icon: Receipt },
     { id: 'reports',    label: 'Reports',            icon: BarChart3 },

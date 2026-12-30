@@ -211,6 +211,7 @@ export async function createPayment(paymentData: {
   transactionId?: string;
   billUrl?: string;
   verificationStatus?: string;
+  receivedBy?: string;
 }): Promise<{ payment: Payment; member: Member }> {
   const res = await apiFetch(`${API_BASE}/payments`, {
     method: 'POST',
@@ -480,4 +481,27 @@ export async function clearSeedData(): Promise<{ success: boolean; message: stri
     throw new Error((err as any).error || 'Failed to clear seed data');
   }
   return res.json();
+}
+
+// ─── Gym operations ──────────────────────────────────────────────────────────
+export async function fetchOperations(): Promise<import('../data/operationsCatalog').OperationRecord[]> {
+  const res = await apiFetch(`${API_BASE}/operations`);
+  if (!res.ok) throw new Error('Could not load gym records');
+  return res.json();
+}
+
+export async function writeOperation(method: 'POST' | 'PUT' | 'DELETE', kind: import('../data/operationsCatalog').OperationKind, data: Record<string, unknown>, id?: number) {
+  const res = await apiFetch(`${API_BASE}/operations`, {
+    method, body: JSON.stringify({ kind, data, id }),
+  });
+  const result = await res.json();
+  if (!res.ok) throw new Error(result.error || 'Could not save gym record');
+  return result;
+}
+
+export async function markBulkAttendance(memberIds: string[], date: string): Promise<{ inserted: string[]; skipped: string[] }> {
+  const res = await apiFetch(`${API_BASE}/bulk-attendance`, { method: 'POST', body: JSON.stringify({ memberIds, date }) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Could not save attendance');
+  return data;
 }

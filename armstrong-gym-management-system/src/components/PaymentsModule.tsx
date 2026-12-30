@@ -5,6 +5,7 @@ import {
   ShieldCheck, Clock, Eye, Send, AlertCircle, Image as ImageIcon, Upload,
   History, TrendingUp, User, ChevronDown, ChevronUp, Filter,
 } from 'lucide-react';
+import type { OperationRecord } from '../data/operationsCatalog';
 import { Payment, Member, PaymentMethod } from '../types';
 import { verifyPayment } from '../api/client';
 import toast from 'react-hot-toast';
@@ -15,6 +16,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 interface PaymentsModuleProps {
   payments: Payment[];
   members: Member[];
+  operations: OperationRecord[];
   onRecordPayment: (paymentData: {
     memberId: string;
     amount: number;
@@ -23,6 +25,7 @@ interface PaymentsModuleProps {
     transactionId?: string;
     billUrl?: string;
     verificationStatus?: string;
+    receivedBy?: string;
   }) => Promise<void>;
   onDeletePayment: (id: string) => Promise<void>;
   onRefreshData?: () => Promise<void>;
@@ -41,6 +44,7 @@ interface ClientHistory {
 export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
   payments,
   members,
+  operations,
   onRecordPayment,
   onDeletePayment,
   onRefreshData,
@@ -72,6 +76,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
   const [formTransactionId, setFormTransactionId] = useState('');
   const [formBillUrl, setFormBillUrl] = useState('');
   const [formNotes, setFormNotes] = useState('');
+  const [formReceivedBy, setFormReceivedBy] = useState('');
 
   const handleAdminImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -102,7 +107,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
         memberId: formMemberId, amount: Number(formAmount),
         paymentMethod: formMethod,
         transactionId: formTransactionId || `TXN-${Date.now().toString().slice(-6)}`,
-        billUrl: formBillUrl, verificationStatus: 'Verified', notes: formNotes,
+        billUrl: formBillUrl, verificationStatus: 'Verified', notes: formNotes, receivedBy: formReceivedBy,
       });
       toast.success('Payment recorded & portal balance updated!');
       closeModal();
@@ -667,6 +672,12 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="pay-method" className="block text-xs font-semibold text-white/80 mb-1">Method</label>
+                  <select aria-label="Received by" value={formReceivedBy} onChange={e => setFormReceivedBy(e.target.value)}
+                    className="w-full rounded-xl bg-[#111111] border border-white/15 px-3 py-2 text-sm text-white mb-3">
+                    <option value="">Received by — unassigned</option>
+                    {operations.filter(r => r.kind === 'staff' && (r.data as any).active).map(r =>
+                      <option key={r.id} value={'S' + r.id}>{(r.data as any).name}</option>)}
+                  </select>
                   <select id="pay-method" value={formMethod} onChange={(e) => setFormMethod(e.target.value as PaymentMethod)}
                     className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
                     <option value="UPI">UPI / Wallet</option>

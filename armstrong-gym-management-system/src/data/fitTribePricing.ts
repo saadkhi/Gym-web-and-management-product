@@ -1,4 +1,5 @@
 export interface PlanItem {
+  group?: 'membership' | 'family' | 'training';
   name: string;
   price: string;
   period: string;

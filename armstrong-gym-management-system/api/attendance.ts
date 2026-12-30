@@ -49,6 +49,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         });
       }
 
+      if (member.isInactive) return res.status(400).json({ error: 'Member is inactive' });
       const today = todayStr();
       const existing = await getTodayCheckIn(member.id, today);
       if (existing) {

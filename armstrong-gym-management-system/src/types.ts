@@ -1,9 +1,9 @@
-export type MembershipPlanType = 'Monthly' | 'Quarterly' | 'Half-Yearly' | 'Yearly';
+export type MembershipPlanType = string;
 
 export type MembershipStatus = 'Active' | 'Expiring' | 'Expired';
 
 export interface Member {
-  id: string; // e.g. "GM-001"
+  id: string; // e.g. "FT001"
   name: string;
   email: string;
   phone: string;
@@ -14,6 +14,12 @@ export interface Member {
   planType: MembershipPlanType;
   planDurationMonths: number;
   planCost: number;
+  registrationFee?: number;
+  trainingFee?: number;
+  trainingType?: string;
+  preferredShift?: string;
+  isInactive?: boolean;
+  paymentMethod?: PaymentMethod;
   amountPaid: number;
   remainingBalance: number;
   startDate: string; // YYYY-MM-DD
@@ -38,6 +44,7 @@ export interface Payment {
   transactionId?: string;
   billUrl?: string; // Image or document proof URL of the transaction bill
   verificationStatus?: 'Verified' | 'Pending Verification' | 'Rejected';
+  receivedBy?: string;
   verifiedBy?: string;
   verifiedAt?: string;
   notes?: string;

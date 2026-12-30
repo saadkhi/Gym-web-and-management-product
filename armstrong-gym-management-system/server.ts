@@ -1,3 +1,5 @@
+import { planMonths } from './src/services/operationsService';
+import { markAttendance } from './src/services/bulkAttendance';
 import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -76,6 +78,7 @@ import {
 } from './src/db';
 
 import type { Member, Payment, Attendance, Trainer, Expense, ReminderLog } from './src/types';
+import { listOperations, saveOperation } from './src/services/operationsService';
 
 const PORT = Number(process.env.PORT) || 3001;
 
@@ -292,6 +295,18 @@ async function startServer() {
   });
 
   // ─── Stats ─────────────────────────────────────────────────────────────────
+  app.get('/api/operations', requireAuth, async (_req, res) => {
+    try { return res.json(await listOperations()); }
+    catch { return res.status(500).json({ error: 'Could not load gym records' }); }
+  });
+  app.all('/api/operations', requireAuth, async (req, res) => {
+    if (!['POST', 'PUT', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed' });
+    try {
+      const result = await saveOperation(req.method, req.body);
+      return res.status(result.status).json(result.body);
+    } catch { return res.status(500).json({ error: 'Could not save gym record' }); }
+  });
+
   app.get('/api/stats', requireAuth, async (_req: Request, res: Response) => {
     try {
       const { getCache, setCache, CACHE_KEYS } = await import('./src/lib/cache');
@@ -369,7 +384,7 @@ async function startServer() {
     try {
       const { name, email, phone, gender, dateOfBirth, address, photoUrl,
         planType = 'Monthly', planCost = 0, amountPaid = 0,
-        startDate, trainerId, emergencyContact, notes } = req.body;
+        startDate, trainerId, emergencyContact, notes, registrationFee, trainingFee, trainingType, preferredShift, paymentMethod } = req.body;
       if (!name) return res.status(400).json({ error: 'name is required' });
 
       // Duplicate phone check — soft warning, does not block registration
@@ -384,7 +399,7 @@ async function startServer() {
       }
 
       const id = await nextMemberId();
-      const duration = planDuration(planType);
+      const duration = await planMonths(planType, planDuration(planType));
       const start = startDate || todayStr();
       const expiry = calcExpiry(start, duration);
       const cost = Number(planCost); const paid = Number(amountPaid);
@@ -396,7 +411,7 @@ async function startServer() {
         planType, planDurationMonths: duration, planCost: cost,
         amountPaid: paid, remainingBalance: Math.max(0, cost - paid),
         startDate: start, expiryDate: expiry, status: calcMemberStatus(expiry),
-        trainerId, emergencyContact, notes, createdAt: todayStr(),
+        trainerId, emergencyContact, notes, registrationFee, trainingFee, trainingType, preferredShift, createdAt: todayStr(),
       };
       await insertMember(newMember);
 
@@ -404,7 +419,7 @@ async function startServer() {
         const payId = await nextPaymentId();
         await insertPayment({
           id: payId, memberId: id, memberName: name, amount: paid,
-          paymentMethod: 'Cash', date: nowTimestamp(),
+          paymentMethod: paymentMethod || 'Cash', date: nowTimestamp(),
           transactionId: `TXN-${Date.now().toString().slice(-6)}`,
           verificationStatus: 'Verified', verifiedBy: 'Armstrong Admin', verifiedAt: nowTimestamp(),
           notes: `Initial registration payment for ${planType} plan`,
@@ -420,7 +435,7 @@ async function startServer() {
       if (!current) return res.status(404).json({ error: 'Member not found' });
       const merged: any = { ...current, ...req.body };
       if (req.body.planType || req.body.startDate) {
-        merged.planDurationMonths = planDuration(merged.planType);
+        merged.planDurationMonths = await planMonths(merged.planType, planDuration(merged.planType));
         merged.expiryDate = calcExpiry(merged.startDate, merged.planDurationMonths);
       }
       merged.remainingBalance = Math.max(0, Number(merged.planCost) - Number(merged.amountPaid));
@@ -455,7 +470,7 @@ async function startServer() {
 
   app.post('/api/payments', requireAuth, async (req, res) => {
     try {
-      const { memberId, amount, paymentMethod, notes, transactionId, billUrl, verificationStatus } = req.body;
+      const { memberId, amount, paymentMethod, notes, transactionId, billUrl, verificationStatus, receivedBy } = req.body;
       const member = await getMemberById(memberId);
       if (!member) return res.status(404).json({ error: 'Member not found' });
       const payAmt = Number(amount);
@@ -471,7 +486,7 @@ async function startServer() {
         billUrl: billUrl || '', verificationStatus: status,
         verifiedBy: status === 'Verified' ? 'Armstrong Admin' : undefined,
         verifiedAt: status === 'Verified' ? now : undefined,
-        notes: notes || '',
+        notes: notes || '', receivedBy: receivedBy || '',
       };
       // Atomic: insert payment + update member balance in one transaction
       const { member: updatedMember } =
@@ -556,12 +571,20 @@ async function startServer() {
     catch (err) { return res.status(500).json({ error: 'Internal server error' }); }
   });
 
+  app.post('/api/bulk-attendance', requireAuth, async (req, res) => {
+    try {
+      const result = await markAttendance(req.body.memberIds, req.body.date);
+      return res.status(result.status).json(result.body);
+    } catch { return res.status(500).json({ error: 'Could not save attendance' }); }
+  });
+
   app.post('/api/attendance/check-in', requireAuth, async (req, res) => {
     try {
       const { memberId, checkInMethod } = req.body;
       const members = await getMembers();
       const member = members.find((m) => m.id.toLowerCase() === (memberId || '').trim().toLowerCase());
       if (!member) return res.status(404).json({ success: false, error: `Member "${memberId}" not found` });
+      if (member.isInactive) return res.status(400).json({ error: 'Member is inactive' });
       const today = todayStr();
       const existing = await getTodayCheckIn(member.id, today);
       if (existing) return res.status(400).json({ success: false, error: `${member.name} already checked in today at ${existing.time}!`, existingCheckIn: existing, member });

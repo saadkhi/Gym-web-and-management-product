@@ -398,6 +398,8 @@ const MEMBER_SELECT = `
     date_of_birth AS "dateOfBirth", address, photo_url AS "photoUrl",
     plan_type AS "planType", plan_duration_months AS "planDurationMonths",
     plan_cost AS "planCost", amount_paid AS "amountPaid",
+    registration_fee AS "registrationFee", training_fee AS "trainingFee",
+    training_type AS "trainingType", preferred_shift AS "preferredShift", is_inactive AS "isInactive",
     remaining_balance AS "remainingBalance",
     start_date AS "startDate", expiry_date AS "expiryDate",
     status, trainer_id AS "trainerId", emergency_contact AS "emergencyContact",
@@ -418,11 +420,11 @@ export async function insertMember(m: Member): Promise<void> {
   await execute(
     `INSERT INTO members (id,name,email,phone,gender,date_of_birth,address,photo_url,plan_type,
       plan_duration_months,plan_cost,amount_paid,remaining_balance,start_date,expiry_date,status,
-      trainer_id,emergency_contact,qr_code_url,notes,created_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
+      trainer_id,emergency_contact,qr_code_url,notes,created_at,registration_fee,training_fee,training_type,preferred_shift)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25)`,
     [m.id,m.name,m.email,m.phone,m.gender,m.dateOfBirth,m.address,m.photoUrl,m.planType,
      m.planDurationMonths,m.planCost,m.amountPaid,m.remainingBalance,m.startDate,m.expiryDate,
-     m.status,m.trainerId,m.emergencyContact,m.qrCodeUrl,m.notes,m.createdAt]
+     m.status,m.trainerId,m.emergencyContact,m.qrCodeUrl,m.notes,m.createdAt,m.registrationFee || 0,m.trainingFee || 0,m.trainingType || '',m.preferredShift || '']
   );
 }
 
@@ -438,6 +440,7 @@ export async function updateMemberRecord(id: string, m: Partial<Member>): Promis
     startDate: 'start_date', expiryDate: 'expiry_date', status: 'status',
     trainerId: 'trainer_id', emergencyContact: 'emergency_contact',
     qrCodeUrl: 'qr_code_url', notes: 'notes',
+    registrationFee: 'registration_fee', trainingFee: 'training_fee', trainingType: 'training_type', preferredShift: 'preferred_shift', isInactive: 'is_inactive',
   };
   for (const [key, col] of Object.entries(map)) {
     if (key in m) { fields.push(`${col} = $${i++}`); vals.push((m as any)[key]); }
@@ -470,7 +473,7 @@ const PAYMENT_SELECT = `
     payment_method AS "paymentMethod", date,
     transaction_id AS "transactionId", bill_url AS "billUrl",
     verification_status AS "verificationStatus",
-    verified_by AS "verifiedBy", verified_at AS "verifiedAt", notes
+    verified_by AS "verifiedBy", verified_at AS "verifiedAt", notes, received_by AS "receivedBy"
   FROM payments
 `;
 
@@ -486,8 +489,8 @@ export async function getPaymentById(id: string): Promise<Payment | null> {
 export async function insertPayment(p: Payment): Promise<void> {
   await execute(
     `INSERT INTO payments (id,member_id,member_name,amount,payment_method,date,
-      transaction_id,bill_url,verification_status,verified_by,verified_at,notes)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      transaction_id,bill_url,verification_status,verified_by,verified_at,notes,received_by)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
     [p.id,p.memberId,p.memberName,p.amount,p.paymentMethod,p.date,
      p.transactionId,p.billUrl,p.verificationStatus,p.verifiedBy,p.verifiedAt,p.notes]
   );
@@ -739,11 +742,8 @@ export async function getAdminById(id: string): Promise<AdminUser | null> {
 
 // ─── ID generators ─────────────────────────────────────────────────────────────
 export async function nextMemberId(): Promise<string> {
-  const rows = await query<{ id: string }>('SELECT id FROM members ORDER BY id DESC LIMIT 1');
-  if (rows.length === 0) return 'GM-001';
-  const match = rows[0].id.match(/^GM-(\d+)$/);
-  const n = match ? parseInt(match[1], 10) + 1 : 1;
-  return `GM-${String(n).padStart(3, '0')}`;
+  const rows = await query<{ number: string }>("SELECT nextval('fit_tribe_member_number') AS number");
+  return `FT${String(rows[0].number).padStart(3, '0')}`;
 }
 
 export async function nextPaymentId(): Promise<string> {
@@ -967,13 +967,13 @@ export async function insertPaymentWithBalanceUpdate(
     await client.query(
       `INSERT INTO payments
          (id, member_id, member_name, amount, payment_method, date,
-          transaction_id, bill_url, verification_status, verified_by, verified_at, notes)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+          transaction_id, bill_url, verification_status, verified_by, verified_at, notes, received_by)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
       [
         payment.id, payment.memberId, payment.memberName, payment.amount,
         payment.paymentMethod, payment.date, payment.transactionId,
         payment.billUrl ?? '', payment.verificationStatus,
-        payment.verifiedBy ?? null, payment.verifiedAt ?? null, payment.notes ?? '',
+        payment.verifiedBy ?? null, payment.verifiedAt ?? null, payment.notes ?? '', payment.receivedBy ?? '',
       ]
     );
 
@@ -1169,7 +1169,11 @@ export async function renewMembership(
     const durationMap: Record<string, number> = {
       Monthly: 1, Quarterly: 3, 'Half-Yearly': 6, Yearly: 12,
     };
-    const durationMonths = durationMap[opts.planType] ?? 1;
+    const planRows = await client.query(
+      "SELECT data FROM gym_operations WHERE kind = 'plan' AND lower(data->>'name') = lower($1) LIMIT 1", [opts.planType]
+    );
+    const plan = planRows.rows[0]?.data;
+    const durationMonths = plan ? Number(plan.months) + Number(plan.bonusMonths || 0) : (durationMap[opts.planType] ?? 1);
 
     // Start from today or current expiry — whichever is later
     const today = new Date();
@@ -1332,7 +1336,10 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration006 }     = await import('./migrations/006_fix_reminder_logs_fk');
 
   const { migration007 } = await import('./migrations/007_fit_tribe_pricing');
-  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007]);
+  const { migration008 } = await import('./migrations/008_gym_operations');
+  const { migration009 } = await import('./migrations/009_member_fee_details');
+  const { migration010 } = await import('./migrations/010_payment_staff');
+  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007, migration008, migration009, migration010]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────

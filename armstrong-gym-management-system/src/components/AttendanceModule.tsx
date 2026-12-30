@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { Attendance, Member } from '../types';
 import toast from 'react-hot-toast';
+import { markBulkAttendance } from '../api/client';
+import Papa from 'papaparse';
 
 interface AttendanceModuleProps {
   attendance: Attendance[];
@@ -22,6 +24,7 @@ interface AttendanceModuleProps {
     memberId: string,
     checkInMethod?: 'QR Scan' | 'Manual'
   ) => Promise<any>;
+  onRefresh: () => Promise<void>;
   onNavigateRenew?: () => void; // optional: navigate to members tab for renewal
 }
 
@@ -29,12 +32,34 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
   attendance,
   members,
   onCheckInMember,
-  onNavigateRenew,
+  onNavigateRenew, onRefresh,
 }) => {
   const [selectedMemberId, setSelectedMemberId] = useState('');
   const [qrInput, setQrInput] = useState('');
   const [search, setSearch] = useState('');
   const [expiredWarning, setExpiredWarning] = useState<Member | null>(null);
+  const [markDate, setMarkDate] = useState(new Date().toISOString().slice(0, 10));
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [markSearch, setMarkSearch] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [reportStart, setReportStart] = useState(new Date().toISOString().slice(0, 10));
+  const [reportEnd, setReportEnd] = useState(new Date().toISOString().slice(0, 10));
+  const present = new Set(attendance.filter(a => a.date === markDate).map(a => a.memberId));
+  const matching = members.filter(m => [m.name, m.id, m.phone].some(v => v.toLowerCase().includes(markSearch.toLowerCase())));
+  const saveMarked = async () => {
+    setSaving(true);
+    try {
+      const result = await markBulkAttendance(selectedIds, markDate);
+      toast.success(`${result.inserted.length} marked, ${result.skipped.length} skipped`);
+      setSelectedIds([]); await onRefresh();
+    } catch (e: any) { toast.error(e.message); } finally { setSaving(false); }
+  };
+  const downloadAttendance = () => {
+    const rows = attendance.filter(a => a.date >= reportStart && a.date <= reportEnd);
+    const url = URL.createObjectURL(new Blob([Papa.unparse(rows)], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'Fit-Tribe-Attendance.csv'; a.click(); URL.revokeObjectURL(url);
+  };
+
 
   /** Resolve a member ID from any input (direct match, case-insensitive) */
   const resolveMember = (id: string) =>
@@ -75,7 +100,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
 
   const handleManualCheckIn = () => {
     const id = (selectedMemberId || qrInput).trim();
-    if (!id) { toast.error('Please enter or select a Member ID (e.g. GM-001)'); return; }
+    if (!id) { toast.error('Please enter or select a Member ID (e.g. FT001)'); return; }
     guardCheckIn(id, 'Manual');
   };
 
@@ -167,6 +192,36 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
         </p>
       </div>
 
+      <section className="glass-card rounded-2xl p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><h2 className="font-black text-lg">Mark Attendance</h2>
+            <p className="text-xs text-white/50">Select members for a date. Existing check-ins are skipped.</p></div>
+          <input aria-label="Attendance date" type="date" value={markDate} max={new Date().toISOString().slice(0, 10)}
+            onChange={e => { setMarkDate(e.target.value); setSelectedIds([]); }} className="bg-[#111111] rounded-xl border border-white/15 p-2 text-sm" />
+        </div>
+        <input placeholder="Search name, phone or FT ID" value={markSearch} onChange={e => setMarkSearch(e.target.value)}
+          className="w-full bg-[#111111] rounded-xl border border-white/15 p-2 text-sm" />
+        <div className="max-h-72 overflow-auto">
+          <table className="w-full text-left text-xs"><thead className="text-white/50"><tr>
+            {['ID','Name','Fee status','Present'].map(h => <th key={h} className="p-2">{h}</th>)}
+          </tr></thead><tbody>{matching.map(m => <tr key={m.id} className="border-t border-white/10">
+            <td className="p-2">{m.id}</td><td className="p-2">{m.name}</td>
+            <td className="p-2">{m.remainingBalance > 0 ? 'Due' : 'Paid'}</td>
+            <td className="p-2"><input type="checkbox" aria-label={'Mark ' + m.name}
+              disabled={present.has(m.id)} checked={present.has(m.id) || selectedIds.includes(m.id)}
+              onChange={e => setSelectedIds(p => e.target.checked ? [...p, m.id] : p.filter(id => id !== m.id))} /></td>
+          </tr>)}</tbody></table>
+        </div>
+        <button disabled={saving || !selectedIds.length} onClick={() => void saveMarked()}
+          className="bg-[#D6AC50] text-black rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-40">Save Attendance ({selectedIds.length})</button>
+        <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+          <span className="text-xs text-white/60">Report dates</span>
+          <input type="date" aria-label="Report start" value={reportStart} onChange={e => setReportStart(e.target.value)} className="bg-[#111111] p-2 rounded-lg text-xs" />
+          <input type="date" aria-label="Report end" value={reportEnd} onChange={e => setReportEnd(e.target.value)} className="bg-[#111111] p-2 rounded-lg text-xs" />
+          <button onClick={downloadAttendance} className="border border-white/20 rounded-lg px-3 py-2 text-xs">Download CSV</button>
+        </div>
+      </section>
+
       {/* Check-In Action Cards */}
       <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
         {/* QR Scanner Card */}
@@ -186,7 +241,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({
               type="text"
               value={qrInput}
               onChange={(e) => setQrInput(e.target.value)}
-              placeholder="Scan or paste Member QR Pass (e.g. GM-001)…"
+              placeholder="Scan or paste Member QR Pass (e.g. FT001)…"
               aria-label="Member ID for QR scan"
               className="w-full px-4 py-3 text-xs bg-white/5 text-[#D6AC50] font-mono font-bold placeholder-white/30 rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]"
             />

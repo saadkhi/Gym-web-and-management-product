@@ -5,7 +5,10 @@ import {
   Printer, Sparkles, Camera, Upload, UserCircle2, RefreshCw,
 } from 'lucide-react';
 import { Member, MembershipPlanType } from '../types';
-import { MEMBERSHIP_COSTS } from '../data/fitTribePricing';
+import type { GymPlan, TrainingProduct } from '../data/operationsCatalog';
+import type { ActiveTab } from './Sidebar';
+import { createPayment } from '../api/client';
+import { jsPDF } from 'jspdf';
 import toast from 'react-hot-toast';
 import logoImg from '../assets/images/logo.jpg';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -13,6 +16,9 @@ import { uploadImage, renewMember } from '../api/client';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface MembersModuleProps {
+  initialView: ActiveTab;
+  plans: GymPlan[];
+  trainingProducts: TrainingProduct[];
   members: Member[];
   onAddMember: (memberData: Partial<Member>) => Promise<void>;
   onUpdateMember: (id: string, memberData: Partial<Member>) => Promise<void>;
@@ -22,7 +28,7 @@ interface MembersModuleProps {
 }
 
 export const MembersModule: React.FC<MembersModuleProps> = ({
-  members,
+  members, initialView, plans, trainingProducts,
   onAddMember,
   onUpdateMember,
   onDeleteMember,
@@ -31,7 +37,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | 'Active' | 'Expiring' | 'Expired'>('All');
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(initialView === 'add-member');
   const [showCardModal, setShowCardModal] = useState<Member | null>(null);
   const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [confirmTarget, setConfirmTarget] = useState<Member | null>(null);
@@ -49,6 +55,21 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
   );
   const [formNotes, setFormNotes] = useState('');
+  const [formAddress, setFormAddress] = useState('');
+  const [formDob, setFormDob] = useState('');
+  const [formShift, setFormShift] = useState('');
+  const [registrationFee, setRegistrationFee] = useState(5000);
+  const [trainingType, setTrainingType] = useState('');
+  const [trainingFee, setTrainingFee] = useState(0);
+  const [paymentMethod, setPaymentMethod] = useState<'Cash' | 'UPI' | 'Card' | 'Net Banking'>('Cash');
+  const [gridView, setGridView] = useState(false);
+  const [genderFilter, setGenderFilter] = useState('All');
+  const [trainingFilter, setTrainingFilter] = useState('All');
+  const [page, setPage] = useState(1);
+  const [feeTarget, setFeeTarget] = useState<Member | null>(null);
+  const [feeAmount, setFeeAmount] = useState(0);
+  const [feeMethod, setFeeMethod] = useState('Cash');
+
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
   // Renewal modal state
@@ -72,9 +93,9 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
   const handleRenewPlanChange = (plan: MembershipPlanType) => {
     setRenewPlanType(plan);
-    const costs = MEMBERSHIP_COSTS;
-    setRenewPlanCost(costs[plan]);
-    setRenewAmountPaid(costs[plan]);
+    const cost = plans.find(p => p.name === plan)?.price ?? 0;
+    setRenewPlanCost(cost);
+    setRenewAmountPaid(cost);
   };
 
   const handleRenewSubmit = async (e: React.FormEvent) => {
@@ -137,7 +158,9 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
   // Auto set plan cost when planType changes
   const handlePlanTypeChange = (plan: MembershipPlanType) => {
     setFormPlanType(plan);
-    setFormPlanCost(MEMBERSHIP_COSTS[plan]);
+    const selected = plans.find(p => p.name === plan);
+    setFormPlanCost(selected?.price ?? 0);
+    if (!editingMember) setRegistrationFee(selected?.registrationFree ? 0 : 5000);
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -155,7 +178,9 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
           phone: formPhone,
           gender: formGender,
           planType: formPlanType,
-          planCost: Number(formPlanCost),
+          planCost: Number(formPlanCost) + registrationFee + trainingFee,
+          registrationFee, trainingFee, trainingType, preferredShift: formShift,
+          address: formAddress, dateOfBirth: formDob, paymentMethod,
           amountPaid: Number(formAmountPaid),
           startDate: formStartDate,
           photoUrl: formPhotoUrl,
@@ -169,7 +194,9 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
           phone: formPhone,
           gender: formGender,
           planType: formPlanType,
-          planCost: Number(formPlanCost),
+          planCost: Number(formPlanCost) + registrationFee + trainingFee,
+          registrationFee, trainingFee, trainingType, preferredShift: formShift,
+          address: formAddress, dateOfBirth: formDob, paymentMethod,
           amountPaid: Number(formAmountPaid),
           startDate: formStartDate,
           photoUrl: formPhotoUrl,
@@ -191,7 +218,10 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
     setFormPhone(m.phone);
     setFormGender(m.gender);
     setFormPlanType(m.planType);
-    setFormPlanCost(m.planCost);
+    setFormPlanCost(m.planCost - (m.registrationFee || 0) - (m.trainingFee || 0));
+    setRegistrationFee(m.registrationFee || 0); setTrainingFee(m.trainingFee || 0);
+    setTrainingType(m.trainingType || ''); setFormShift(m.preferredShift || '');
+    setFormAddress(m.address || ''); setFormDob(m.dateOfBirth || '');
     setFormAmountPaid(m.amountPaid);
     setFormStartDate(m.startDate);
     setFormPhotoUrl(m.photoUrl || '');
@@ -206,7 +236,9 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
     setFormEmail('');
     setFormPhone('');
     setFormPlanCost(5000);
-    setFormAmountPaid(5000);
+    setFormAmountPaid(0);
+    setFormPlanType('Monthly'); setRegistrationFee(5000); setTrainingFee(0); setTrainingType('');
+    setFormAddress(''); setFormDob(''); setFormShift(''); setPaymentMethod('Cash');
     setFormNotes('');
   };
 
@@ -216,9 +248,30 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
       m.id.toLowerCase().includes(search.toLowerCase()) ||
       m.phone.includes(search);
 
-    if (statusFilter === 'All') return matchesSearch;
-    return matchesSearch && m.status === statusFilter;
+    const matchesView = initialView === 'paid-members' ? m.remainingBalance <= 0
+      : initialView === 'unpaid-members' ? m.remainingBalance > 0
+      : initialView === 'partial-members' ? m.remainingBalance > 0 && m.amountPaid > 0
+      : initialView === 'inactive-members' ? !!m.isInactive : true;
+    return matchesSearch && matchesView && (statusFilter === 'All' || m.status === statusFilter)
+      && (genderFilter === 'All' || m.gender === genderFilter)
+      && (trainingFilter === 'All' || (trainingFilter === 'With training' ? !!m.trainingType : !m.trainingType));
   });
+
+  const pageSize = 12;
+  const pageCount = Math.max(1, Math.ceil(filteredMembers.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageMembers = filteredMembers.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const viewTitle: Partial<Record<ActiveTab, string>> = {
+    'paid-members': 'Paid Members', 'unpaid-members': 'Unpaid Members', 'partial-members': 'Partial Payments',
+    'inactive-members': 'Inactive Members', 'update-fees': 'Update Members Fees', 'delete-member': 'Remove Members',
+  };
+  const recordFee = async () => {
+    if (!feeTarget || feeAmount <= 0) return;
+    try {
+      await createPayment({ memberId: feeTarget.id, amount: feeAmount, paymentMethod: feeMethod, notes: 'Membership fee payment' });
+      setFeeTarget(null); setFeeAmount(0); if (onRefresh) await onRefresh(); toast.success('Payment recorded');
+    } catch (e: any) { toast.error(e.message); }
+  };
 
   return (
     <div className="space-y-6 pb-12">
@@ -227,13 +280,17 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
         <div>
           <h1 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
             <Users className="w-5 h-5 text-emerald-400" />
-            <span>Members Directory</span>
+            <span>{viewTitle[initialView] || 'Members Directory'}</span>
           </h1>
           <p className="text-xs text-white/50">
-            Manage gym memberships, auto GM IDs, QR passes & balance calculations
+            Manage gym memberships, automatic FT IDs, QR passes & balance calculations
           </p>
         </div>
 
+        <button
+          onClick={() => setGridView(v => !v)}
+          className="px-4 py-2 rounded-xl border border-white/15 text-xs text-white/70"
+        >{gridView ? 'Table view' : 'Grid view'}</button>
         <button
           onClick={() => setShowAddModal(true)}
           className="px-4 py-2.5 rounded-xl bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-extrabold text-xs shadow-lg shadow-[#D6AC50]/20 flex items-center gap-2 transition-all hover:scale-102"
@@ -250,12 +307,30 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by ID (GM-001), Name, Phone..."
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            placeholder="Search by ID (FT001), Name, Phone..."
             className="w-full pl-10 pr-4 py-2 text-xs bg-[#0A0A0A] text-white placeholder-white/30 rounded-xl border border-white/8 focus:outline-none focus:border-[#D6AC50]"
           />
         </div>
 
+        <div className="flex flex-wrap gap-2">
+          <select aria-label="Gender filter" className="bg-[#111111] rounded-lg border border-white/15 p-2 text-xs" value={genderFilter} onChange={e => { setGenderFilter(e.target.value); setPage(1); }}>
+            {['All','Male','Female','Other'].map(v => <option key={v} value={v}>{v === 'All' ? 'All genders' : v}</option>)}
+          </select>
+          <select aria-label="Training filter" className="bg-[#111111] rounded-lg border border-white/15 p-2 text-xs" value={trainingFilter} onChange={e => { setTrainingFilter(e.target.value); setPage(1); }}>
+            {['All','With training','Without training'].map(v => <option key={v}>{v}</option>)}
+          </select>
+          <button className="border border-white/15 rounded-lg px-3 py-2 text-xs" onClick={() => {
+            const doc = new jsPDF();
+            doc.setFontSize(14); doc.text('Fit Tribe - Members', 14, 18); doc.setFontSize(9);
+            let y = 28;
+            for (const m of filteredMembers) {
+              if (y > 280) { doc.addPage(); y = 18; }
+              doc.text(`${m.id}  ${m.name}  |  ${m.planType}  |  Due Rs. ${m.remainingBalance}`, 14, y); y += 7;
+            }
+            doc.save('Fit-Tribe-Members.pdf');
+          }}>Download PDF</button>
+        </div>
         <div className="flex items-center gap-1.5 w-full overflow-x-auto pb-1 scrollbar-none">
           {(['All', 'Active', 'Expiring', 'Expired'] as const).map((st) => (
             <button
@@ -274,7 +349,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
       </div>
 
       {/* Members Table */}
-      <div className="glass-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+      <div className={gridView ? 'hidden' : 'glass-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl'}>
         <div className="overflow-x-auto w-full">
           <table className="w-full text-left text-xs mobile-card-table">
             <thead className="bg-white/5 text-white/50 font-semibold border-b border-white/10 uppercase text-[10px] tracking-wider">
@@ -288,8 +363,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 font-medium">
-              {filteredMembers.length > 0 ? (
-                filteredMembers.map((m) => (
+              {pageMembers.length > 0 ? (
+                pageMembers.map((m) => (
                   <tr key={m.id} className="hover:bg-white/5 transition-colors">
                     <td className="py-3 px-3 sm:px-4" data-label="Member">
                       <div className="flex items-center gap-3">
@@ -332,7 +407,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                         {m.status === 'Active' && <CheckCircle2 className="w-3 h-3" />}
                         {m.status === 'Expiring' && <AlertTriangle className="w-3 h-3" />}
                         {m.status === 'Expired' && <XCircle className="w-3 h-3" />}
-                        {m.status}
+                        {m.isInactive ? 'Inactive' : m.status}
                       </span>
                     </td>
 
@@ -361,6 +436,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
                     <td className="py-3.5 px-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
+                        <a href={`https://wa.me/${m.phone.replace(/\D/g, '').replace(/^0/, '92')}?text=${encodeURIComponent('Hello ' + m.name + ', this is Fit Tribe regarding your membership.')}`}
+                          target="_blank" rel="noreferrer" title="WhatsApp member" className="text-emerald-400 text-[10px]">WhatsApp</a>
                         <button
                           onClick={() => onSelectMember(m)}
                           title="View Profile"
@@ -375,7 +452,12 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                         >
                           <Edit className="w-3.5 h-3.5" />
                         </button>
-                        {(m.status === 'Expiring' || m.status === 'Expired') && (
+                        <button title={m.isInactive ? 'Reactivate member' : 'Mark inactive'} onClick={async () => {
+                          try { await onUpdateMember(m.id, { isInactive: !m.isInactive }); toast.success(m.isInactive ? 'Member reactivated' : 'Member marked inactive'); }
+                          catch (e: any) { toast.error(e.message); }
+                        }} className="px-2 py-1 rounded-lg bg-white/5 text-[10px] text-white/70">{m.isInactive ? 'Reactivate' : 'Inactive'}</button>
+                        {m.remainingBalance > 0 && <button title="Record fee payment"  onClick={() => { setFeeTarget(m); setFeeAmount(m.remainingBalance); }} className="p-1.5 rounded-lg bg-white/5 text-[#D6AC50]"><CreditCard className="w-3.5 h-3.5" /></button>}
+                        {(
                           <button
                             onClick={() => openRenew(m)}
                             title="Renew Membership"
@@ -406,6 +488,27 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
           </table>
         </div>
       </div>
+
+      {gridView && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {pageMembers.map(m => <button key={m.id} onClick={() => onSelectMember(m)}
+          className="glass-card rounded-2xl p-4 text-left flex items-center gap-3">
+          <img src={m.photoUrl} alt="" className="w-12 h-12 rounded-xl object-cover" />
+          <span><strong className="block">{m.name}</strong><span className="text-xs text-white/50">{m.id} · {m.isInactive ? 'Inactive' : m.status}</span></span>
+        </button>)}
+      </div>}
+      <div className="flex items-center justify-between text-xs text-white/70">
+        <button className="px-3 py-2 border border-white/15 rounded-lg disabled:opacity-30" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
+        <span>Page {currentPage} of {pageCount} · {filteredMembers.length} members</span>
+        <button className="px-3 py-2 border border-white/15 rounded-lg disabled:opacity-30" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</button>
+      </div>
+      {feeTarget && <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <form className="bg-[#111111] rounded-2xl border border-white/15 p-6 w-full max-w-sm space-y-4" onSubmit={e => { e.preventDefault(); void recordFee(); }}>
+          <h2 className="font-black">Record fee · {feeTarget.name}</h2>
+          <label className="block text-xs">Amount (Rs.)<input className="block w-full bg-white/5 rounded-lg p-2" type="number" min={1} required value={feeAmount} onChange={e => setFeeAmount(Number(e.target.value))} /></label>
+          <label className="block text-xs">Method<select className="block w-full bg-[#111111] rounded-lg p-2" value={feeMethod} onChange={e => setFeeMethod(e.target.value)}>{['Cash','UPI','Card','Net Banking'].map(m => <option key={m}>{m}</option>)}</select></label>
+          <div className="flex justify-end gap-3"><button type="button" onClick={() => setFeeTarget(null)}>Cancel</button><button className="bg-[#D6AC50] text-black px-4 py-2 rounded-lg">Save payment</button></div>
+        </form>
+      </div>}
 
       {/* Add / Edit Member Modal */}
       {showAddModal && (
@@ -452,16 +555,26 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <label htmlFor="member-plan" className="block text-xs font-semibold text-white/80 mb-1">Membership Plan Type</label>
                 <select id="member-plan" value={formPlanType} onChange={(e) => handlePlanTypeChange(e.target.value as MembershipPlanType)}
                   className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
-                  <option value="Monthly">Monthly Pass (1 Month — Rs. 5,000)</option>
-                  <option value="Quarterly">Quarterly (3 Months — Rs. 15,000)</option>
-                  <option value="Half-Yearly">Half-Yearly (6 Months — Rs. 25,000)</option>
-                  <option value="Yearly">Yearly (12 Months — Rs. 50,000)</option>
+                  {plans.filter(p => p.active || p.name === formPlanType || p.name === renewPlanType).map(p =>
+                    <option key={p.name} value={p.name}>{p.name} — Rs. {p.price.toLocaleString('en-PK')}</option>)}
                 </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <label>Address<input className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={formAddress} onChange={e => setFormAddress(e.target.value)} /></label>
+                <label>Date of birth<input type="date" className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={formDob} onChange={e => setFormDob(e.target.value)} /></label>
+                <label>Preferred timing<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={formShift} onChange={e => setFormShift(e.target.value)}>{['','Morning','Afternoon','Evening'].map(v => <option key={v} value={v}>{v || 'Select timing'}</option>)}</select></label>
+                <label>Registration fee (Rs.)<input type="number" min={0} className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={registrationFee} onChange={e => setRegistrationFee(Number(e.target.value))} /></label>
+                <label>Training<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={trainingType} onChange={e => { setTrainingType(e.target.value); setTrainingFee(trainingProducts.find(t => t.name === e.target.value)?.price || 0); }}>
+                  <option value="">No training</option>{trainingProducts.filter(t => t.active).map(t => <option key={t.name}>{t.name}</option>)}</select></label>
+                <label>Training fee (Rs.)<input type="number" min={0} className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={trainingFee} onChange={e => setTrainingFee(Number(e.target.value))} /></label>
+                <label>Payment method<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as typeof paymentMethod)}>{['Cash','UPI','Card','Net Banking'].map(v => <option key={v}>{v}</option>)}</select></label>
+                <p className="self-end text-[#D6AC50] font-bold">Total: Rs. {(formPlanCost + registrationFee + trainingFee).toLocaleString('en-PK')}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="member-plan-cost" className="block text-xs font-semibold text-white/80 mb-1">Total Plan Cost (Rs.)</label>
+                  <label htmlFor="member-plan-cost" className="block text-xs font-semibold text-white/80 mb-1">Membership Fee (Rs.)</label>
                   <input id="member-plan-cost" type="number" value={formPlanCost} onChange={(e) => setFormPlanCost(Number(e.target.value))}
                     className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
                 </div>
@@ -641,10 +754,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <label htmlFor="renew-plan" className="block text-xs font-semibold text-white/80 mb-1">New Plan *</label>
                 <select id="renew-plan" value={renewPlanType} onChange={(e) => handleRenewPlanChange(e.target.value as MembershipPlanType)}
                   className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-emerald-500">
-                  <option value="Monthly">Monthly — Rs. 5,000</option>
-                  <option value="Quarterly">Quarterly — Rs. 15,000</option>
-                  <option value="Half-Yearly">Half-Yearly — Rs. 25,000</option>
-                  <option value="Yearly">Yearly — Rs. 50,000</option>
+                  {plans.filter(p => p.active || p.name === formPlanType || p.name === renewPlanType).map(p =>
+                    <option key={p.name} value={p.name}>{p.name} — Rs. {p.price.toLocaleString('en-PK')}</option>)}
                 </select>
               </div>
 

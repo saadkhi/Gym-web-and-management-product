@@ -147,7 +147,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (req.method === 'POST') {
       try {
-        const { memberId, amount, paymentMethod, notes, transactionId, billUrl, verificationStatus }
+        const { memberId, amount, paymentMethod, notes, transactionId, billUrl, verificationStatus, receivedBy }
           = await readBody(req as any);
 
         const member = await getMemberById(memberId);
@@ -174,7 +174,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           verificationStatus: status,
           verifiedBy:  status === 'Verified' ? 'Armstrong Admin' : undefined,
           verifiedAt:  status === 'Verified' ? now               : undefined,
-          notes: notes || '',
+          notes: notes || '', receivedBy: receivedBy || '',
         };
 
         // Single atomic transaction: insert payment + update balance if verified

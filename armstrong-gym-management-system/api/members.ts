@@ -1,3 +1,4 @@
+import { planMonths } from '../src/services/operationsService';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { applyCors } from '../src/apilib/cors';
 import { authenticateRequest } from '../src/apilib/auth';
@@ -85,7 +86,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const {
           name, email, phone, gender, dateOfBirth, address, photoUrl,
           planType = 'Monthly', planCost = 0, amountPaid = 0,
-          startDate, trainerId, emergencyContact, notes,
+          startDate, trainerId, emergencyContact, notes, registrationFee, trainingFee, trainingType, preferredShift, paymentMethod,
         } = body;
 
         if (!name) return res.status(400).json({ error: 'name is required' });
@@ -104,7 +105,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         const newId = await nextMemberId();
-        const duration = planDuration(planType as string);
+        const duration = await planMonths(planType as string, planDuration(planType as string));
         const start = startDate || todayStr();
         const expiry = calcExpiry(start, duration);
         const cost = Number(planCost);
@@ -130,7 +131,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           status: calcMemberStatus(expiry),
           trainerId,
           emergencyContact,
-          notes,
+          notes, registrationFee, trainingFee, trainingType, preferredShift,
           createdAt: todayStr(),
         };
 
@@ -143,7 +144,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             memberId: newId,
             memberName: name,
             amount: paid,
-            paymentMethod: 'Cash',
+            paymentMethod: paymentMethod || 'Cash',
             date: nowTimestamp(),
             transactionId: `TXN-${Date.now().toString().slice(-6)}`,
             verificationStatus: 'Verified',
@@ -183,7 +184,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const body = await readBody(req as any);
       const merged = { ...current, ...body };
       if (body.planType || body.startDate) {
-        merged.planDurationMonths = planDuration(merged.planType);
+        merged.planDurationMonths = await planMonths(merged.planType, planDuration(merged.planType));
         merged.expiryDate = calcExpiry(merged.startDate, merged.planDurationMonths);
       }
       merged.remainingBalance = Math.max(0, Number(merged.planCost) - Number(merged.amountPaid));
