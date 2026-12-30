@@ -67,8 +67,8 @@ function exportPdf(name: string, rows: Record<string, unknown>[]) {
   doc.save(name.replace(/\s+/g, '-') + '.pdf');
 }
 
-export function GymOperations({ tab, members, trainers, payments, expenses, onPlansChanged, onAttendanceChanged }: {
-  tab: OperationsTab; members: Member[]; trainers: Trainer[]; payments: Payment[]; expenses: Expense[]; onPlansChanged: () => void; onAttendanceChanged: () => void;
+export function GymOperations({ tab, members, trainers, payments, expenses, onPlansChanged, onAttendanceChanged, onOpenTrainers }: {
+  tab: OperationsTab; members: Member[]; trainers: Trainer[]; payments: Payment[]; expenses: Expense[]; onPlansChanged: () => void; onAttendanceChanged: () => void; onOpenTrainers: () => void;
 }) {
   const [records, setRecords] = useState<OperationRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -226,6 +226,7 @@ export function GymOperations({ tab, members, trainers, payments, expenses, onPl
     </div>
     {error && <p role="alert" className="text-rose-400">{error}</p>}
     {tab === 'staff' && <div className="flex flex-wrap gap-2">
+      <button className={secondary} onClick={onOpenTrainers}>Manage trainers</button>
       {(['staff', 'training', 'attendance', 'payroll'] as const).map(s => <button key={s} className={section === s ? primary : secondary} onClick={() => setSection(s)}>{s === 'training' ? 'Training products' : s === 'attendance' ? 'Staff attendance' : s}</button>)}
     </div>}
     {tab === 'ledger' ? <>

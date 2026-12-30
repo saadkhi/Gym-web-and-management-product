@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import {
-  LayoutDashboard, Users, CreditCard, QrCode, Dumbbell,
+  LayoutDashboard, Users, CreditCard, QrCode,
   Receipt, BarChart3, MessageSquare, Settings, Globe, LogOut, X, Sparkles,
   ClipboardList, Ticket, Activity, Wallet, UserCog, UserPlus,
 } from 'lucide-react';
@@ -29,33 +29,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
   expiringCount, outstandingDuesCount, mobileOpen, onMobileClose,
 }) => {
   const menuItems = [
-    { id: 'dashboard',  label: 'Dashboard',         icon: LayoutDashboard },
-    { id: 'members',    label: 'Members',            icon: Users,
-      badge: expiringCount > 0 ? `${expiringCount} Expiring` : undefined,
-      badgeColor: 'bg-[#D6AC50]/20 text-[#D6AC50] border-[#D6AC50]/30' },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'device-logs', label: 'Device Logs', icon: Activity },
+    { id: 'members', label: 'Members', icon: Users },
+    { id: 'staff', label: 'Trainers / Staff', icon: UserCog },
+    { id: 'attendance', label: 'Attendance', icon: QrCode },
+    { id: 'device-attendance', label: 'Device Attendance', icon: Activity },
+    { id: 'plans', label: 'Membership Plans', icon: ClipboardList },
     { id: 'add-member', label: 'Add Member', icon: UserPlus },
+    { id: 'day-pass', label: 'Day Pass', icon: Ticket },
     { id: 'paid-members', label: 'Paid Members', icon: Users },
     { id: 'unpaid-members', label: 'Unpaid Members', icon: Users },
     { id: 'partial-members', label: 'Partial Payments', icon: Wallet },
     { id: 'inactive-members', label: 'Inactive Members', icon: Users },
     { id: 'update-fees', label: 'Update Fees', icon: CreditCard },
     { id: 'delete-member', label: 'Delete Member', icon: Users },
-    { id: 'plans', label: 'Membership Plans', icon: ClipboardList },
-    { id: 'day-pass', label: 'Day Passes', icon: Ticket },
-    { id: 'payments',   label: 'Payments',           icon: CreditCard,
+    { id: 'expenses', label: 'Expense Tracker', icon: Receipt },
+    { id: 'reports', label: 'Accounts & Reports', icon: BarChart3 },
+    { id: 'ledger', label: 'Ledger', icon: Wallet },
+    { id: 'payments', label: 'Payments', icon: CreditCard,
       badge: outstandingDuesCount > 0 ? `${outstandingDuesCount} Dues` : undefined,
       badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
-    { id: 'attendance', label: 'Attendance',         icon: QrCode },
-    { id: 'device-logs', label: 'Device Logs', icon: Activity },
-    { id: 'device-attendance', label: 'Device Attendance', icon: Activity },
-    { id: 'staff', label: 'Staff & Payroll', icon: UserCog },
-    { id: 'ledger', label: 'Ledger', icon: Wallet },
-    { id: 'trainers',   label: 'Trainers',           icon: Dumbbell },
-    { id: 'expenses',   label: 'Expenses',           icon: Receipt },
-    { id: 'reports',    label: 'Reports',            icon: BarChart3 },
     { id: 'transformations', label: 'Transformations', icon: Sparkles },
-    { id: 'whatsapp',   label: 'WhatsApp Reminders', icon: MessageSquare },
-    { id: 'settings',   label: 'Settings & Cron',   icon: Settings },
+    { id: 'whatsapp', label: 'WhatsApp Reminders', icon: MessageSquare },
+    { id: 'settings', label: 'Settings & Cron', icon: Settings },
   ];
 
   // Close drawer when a tab is selected on mobile
@@ -84,7 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const navContent = (
     <>
       {/* Brand */}
-      <div className="p-5 border-b border-white/8 flex items-center justify-between">
+      <div className="shrink-0 p-5 border-b border-white/8 flex items-center justify-between">
         <Logo size="sm" showText={true} />
         {/* Close button — only visible on mobile inside the drawer */}
         <button
@@ -97,7 +94,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Nav items */}
-      <nav aria-label="Admin navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
+      <nav aria-label="Admin navigation" className="flex-1 min-h-0 px-3 py-2 space-y-0.5 overflow-y-auto overscroll-contain">
         <p className="px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/30">
           Management
         </p>
@@ -109,7 +106,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               key={item.id}
               onClick={() => handleTabClick(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all duration-200 group relative ${
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 group relative ${
                 isActive
                   ? 'bg-[#D6AC50]/10 text-white border border-[#D6AC50]/30'
                   : 'text-white/50 hover:text-white hover:bg-white/5 border border-transparent'
@@ -141,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-white/8 space-y-2">
+      <div className="shrink-0 p-3 border-t border-white/8 space-y-2">
         <button
           onClick={() => { onNavigatePortfolio(); onMobileClose(); }}
           className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-white/70 bg-white/5 hover:bg-white/8 border border-white/10 transition-all group"
@@ -169,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* ── Desktop sidebar — always visible lg+ ── */}
       <aside
         aria-label="Admin sidebar"
-        className="hidden lg:flex w-64 bg-[#0D0D0D] border-r border-white/8 flex-col justify-between shrink-0 h-screen sticky top-0 z-30 select-none"
+        className="hidden lg:flex w-64 bg-[#0D0D0D] border-r border-white/8 flex-col justify-between shrink-0 h-dvh sticky top-0 z-30 select-none"
       >
         {navContent}
       </aside>

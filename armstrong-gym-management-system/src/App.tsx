@@ -441,7 +441,7 @@ export default function App() {
 
               {(['plans','day-pass','staff','device-logs','device-attendance','ledger'] as ActiveTab[]).includes(activeTab) && (
                 <GymOperations tab={activeTab as OperationsTab} members={members} trainers={trainers}
-                  payments={payments} expenses={expenses} onPlansChanged={() => void refreshPlans()} onAttendanceChanged={() => void refreshData()} />
+                  payments={payments} expenses={expenses} onPlansChanged={() => void refreshPlans()} onAttendanceChanged={() => void refreshData()} onOpenTrainers={() => setActiveTab('trainers')} />
               )}
 
               {activeTab === 'payments' && (
