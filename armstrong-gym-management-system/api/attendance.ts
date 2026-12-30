@@ -4,6 +4,8 @@ import { authenticateRequest } from '../src/apilib/auth';
 import { readBody, todayStr } from '../src/apilib/helpers';
 import { getAttendance, getMembers, getTodayCheckIn, insertAttendance, nextAttendanceId, ensureDb, getAttendancePaged } from '../src/apilib/db';
 import type { Attendance } from '../src/types';
+import { listOperations, saveOperation } from '../src/services/operationsService';
+import { markAttendance } from '../src/services/bulkAttendance';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (applyCors(req as any, res as any)) return;
@@ -15,6 +17,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // _route injected by vercel.json rewrite
   const route = (req.query._route as string) || '';
   const isCheckIn = route === 'check-in';
+
+  if (route === 'operations') {
+    try {
+      if (req.method === 'GET') return res.status(200).json(await listOperations());
+      if (!['POST', 'PUT', 'DELETE'].includes(req.method || '')) {
+        return res.status(405).json({ error: 'Method not allowed' });
+      }
+      const result = await saveOperation(req.method!, await readBody(req as any));
+      return res.status(result.status).json(result.body);
+    } catch {
+      return res.status(500).json({ error: 'Could not save or load gym records' });
+    }
+  }
+
+  if (route === 'bulk') {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    try {
+      const { memberIds, date } = await readBody(req as any);
+      const result = await markAttendance(memberIds, date);
+      return res.status(result.status).json(result.body);
+    } catch {
+      return res.status(500).json({ error: 'Could not save attendance' });
+    }
+  }
+
 
   // GET /api/attendance
   if (!isCheckIn && req.method === 'GET') {

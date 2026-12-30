@@ -17,6 +17,8 @@
     { "source": "/api/payments/submit-bill",          "destination": "/api/payments?_route=submit-bill" },
     { "source": "/api/payments/verify/:id",           "destination": "/api/payments?_route=verify&_id=:id" },
     { "source": "/api/payments/:id",                  "destination": "/api/payments?_id=:id" },
+    { "source": "/api/operations", "destination": "/api/attendance?_route=operations" },
+    { "source": "/api/bulk-attendance", "destination": "/api/attendance?_route=bulk" },
     { "source": "/api/attendance/check-in",           "destination": "/api/attendance?_route=check-in" },
     { "source": "/api/trainers/:id",                  "destination": "/api/trainers?_id=:id" },
     { "source": "/api/expenses/:id",                  "destination": "/api/expenses?_id=:id" },
