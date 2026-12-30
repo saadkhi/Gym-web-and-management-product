@@ -512,8 +512,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
       {/* Add / Edit Member Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
-          <div ref={modalRef} className="bg-[#0D0D0D] border border-white/15 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+          <div ref={modalRef} className="bg-[#0D0D0D] border border-white/15 rounded-2xl w-full max-w-3xl max-h-[92dvh] lg:w-[min(850px,90dvh)] lg:aspect-square p-4 sm:p-6 shadow-2xl relative flex flex-col gap-4">
             <button onClick={closeModal} aria-label="Close modal" className="absolute top-5 right-5 text-white/50 hover:text-white">
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -523,18 +523,18 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 {editingMember ? `Edit Member: ${editingMember.id}` : 'Register New Member'}
               </h2>
               <p className="text-xs text-white/50">
-                {editingMember ? 'Update membership plan, contact, or photo.' : 'Auto ID (GM-XXX) will be assigned automatically.'}
+                {editingMember ? 'Update membership plan, contact, or photo.' : 'An FT member ID is assigned automatically on registration.'}
               </p>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4">
+            <form onSubmit={handleSave} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3 content-start min-h-0 overflow-y-auto pr-1">
               <div>
                 <label htmlFor="member-name" className="block text-xs font-semibold text-white/80 mb-1">Full Name *</label>
                 <input id="member-name" type="text" required placeholder="e.g. Tariq Mahmood" value={formName} onChange={(e) => setFormName(e.target.value)}
                   className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="contents">
                 <div>
                   <label htmlFor="member-phone" className="block text-xs font-semibold text-white/80 mb-1">Phone Number *</label>
                   <input id="member-phone" type="tel" required placeholder="+92 300 1234567" value={formPhone} onChange={(e) => setFormPhone(e.target.value)}
@@ -560,19 +560,19 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <label>Address<input className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={formAddress} onChange={e => setFormAddress(e.target.value)} /></label>
-                <label>Date of birth<input type="date" className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={formDob} onChange={e => setFormDob(e.target.value)} /></label>
-                <label>Preferred timing<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={formShift} onChange={e => setFormShift(e.target.value)}>{['','Morning','Afternoon','Evening'].map(v => <option key={v} value={v}>{v || 'Select timing'}</option>)}</select></label>
-                <label>Registration fee (Rs.)<input type="number" min={0} className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={registrationFee} onChange={e => setRegistrationFee(Number(e.target.value))} /></label>
-                <label>Training<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={trainingType} onChange={e => { setTrainingType(e.target.value); setTrainingFee(trainingProducts.find(t => t.name === e.target.value)?.price || 0); }}>
+              <div className="contents text-xs">
+                <label>Address<input className="block w-full min-w-0 bg-white/5 text-white border border-white/10 rounded-xl p-2 mt-1" value={formAddress} onChange={e => setFormAddress(e.target.value)} /></label>
+                <label>Date of birth<input type="date" className="block w-full min-w-0 bg-white/5 text-white border border-white/10 rounded-xl p-2 mt-1" value={formDob} onChange={e => setFormDob(e.target.value)} /></label>
+                <label>Preferred timing<select className="block w-full min-w-0 bg-[#111111] text-white border border-white/10 rounded-xl p-2 mt-1" value={formShift} onChange={e => setFormShift(e.target.value)}>{['','Morning','Afternoon','Evening'].map(v => <option key={v} value={v}>{v || 'Select timing'}</option>)}</select></label>
+                <label>Registration fee (Rs.)<input type="number" min={0} className="block w-full min-w-0 bg-white/5 text-white border border-white/10 rounded-xl p-2 mt-1" value={registrationFee} onChange={e => setRegistrationFee(Number(e.target.value))} /></label>
+                <label>Training<select className="block w-full min-w-0 bg-[#111111] text-white border border-white/10 rounded-xl p-2 mt-1" value={trainingType} onChange={e => { setTrainingType(e.target.value); setTrainingFee(trainingProducts.find(t => t.name === e.target.value)?.price || 0); }}>
                   <option value="">No training</option>{trainingProducts.filter(t => t.active).map(t => <option key={t.name}>{t.name}</option>)}</select></label>
-                <label>Training fee (Rs.)<input type="number" min={0} className="block w-full bg-white/5 rounded-lg p-2 mt-1" value={trainingFee} onChange={e => setTrainingFee(Number(e.target.value))} /></label>
-                <label>Payment method<select className="block w-full bg-[#111111] rounded-lg p-2 mt-1" value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as typeof paymentMethod)}>{['Cash','UPI','Card','Net Banking'].map(v => <option key={v}>{v}</option>)}</select></label>
+                <label>Training fee (Rs.)<input type="number" min={0} className="block w-full min-w-0 bg-white/5 text-white border border-white/10 rounded-xl p-2 mt-1" value={trainingFee} onChange={e => setTrainingFee(Number(e.target.value))} /></label>
+                <label>Payment method<select className="block w-full min-w-0 bg-[#111111] text-white border border-white/10 rounded-xl p-2 mt-1" value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as typeof paymentMethod)}>{['Cash','UPI','Card','Net Banking'].map(v => <option key={v}>{v}</option>)}</select></label>
                 <p className="self-end text-[#D6AC50] font-bold">Total: Rs. {(formPlanCost + registrationFee + trainingFee).toLocaleString('en-PK')}</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="contents">
                 <div>
                   <label htmlFor="member-plan-cost" className="block text-xs font-semibold text-white/80 mb-1">Membership Fee (Rs.)</label>
                   <input id="member-plan-cost" type="number" value={formPlanCost} onChange={(e) => setFormPlanCost(Number(e.target.value))}
@@ -591,7 +591,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                   className="w-full px-3.5 py-2 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]" />
               </div>
 
-              <div>
+              <div className="col-span-full text-xs">
                 <label className="block text-xs font-semibold text-white/80 mb-1">Member Photo</label>
                 <input ref={photoInputRef} id="member-photo-gallery" type="file" accept="image/*" className="hidden" onChange={handlePhotoFileChange} />
                 <input ref={photoCameraRef} id="member-photo-camera" type="file" accept="image/*" capture="environment" className="hidden" onChange={handlePhotoFileChange} />
@@ -618,18 +618,18 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                       </div>
                     )}
                   </div>
-                  <div className="flex-1 flex flex-col gap-2">
+                  <div className="flex-1 flex flex-wrap gap-2">
                     <button type="button" onClick={() => photoInputRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="flex-1 min-w-28 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Upload className="w-3.5 h-3.5" aria-hidden="true" /> Upload from Gallery
                     </button>
                     <button type="button" onClick={() => photoCameraRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
+                      className="flex-1 min-w-28 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D6AC50]/40 text-white/70 hover:text-white text-xs font-semibold transition-all">
                       <Camera className="w-3.5 h-3.5" aria-hidden="true" /> Take a Photo
                     </button>
                     {formPhotoUrl && (
                       <button type="button" onClick={() => setFormPhotoUrl('')}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-white/3 hover:bg-red-500/10 border border-white/8 hover:border-red-500/30 text-white/40 hover:text-red-400 text-xs font-semibold transition-all">
+                        className="flex-1 min-w-28 flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl bg-white/3 hover:bg-red-500/10 border border-white/8 hover:border-red-500/30 text-white/40 hover:text-red-400 text-xs font-semibold transition-all">
                         <X className="w-3 h-3" aria-hidden="true" /> Remove Photo
                       </button>
                     )}
@@ -637,7 +637,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="col-span-full flex items-center justify-end gap-3 pt-2 border-t border-white/10">
                 <button type="button" onClick={closeModal} className="px-4 py-2 rounded-xl bg-white/10 text-white/70 text-xs font-bold hover:bg-white/20">Cancel</button>
                 <button type="submit" disabled={isUploadingPhoto}
                   className="px-5 py-2 rounded-xl bg-[#D6AC50] text-[#17120A] text-xs font-extrabold hover:bg-[#E8C875] transition-all shadow-lg shadow-[#D6AC50]/20 disabled:opacity-50 disabled:cursor-not-allowed">
