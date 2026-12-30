@@ -1,4 +1,4 @@
-import { FIT_TRIBE_ADDRESS, FIT_TRIBE_MAP_URL } from './data/fitTribeLocation';
+import { FIT_TRIBE_ADDRESS, FIT_TRIBE_MAP_URL, normalizeFitTribeLocation } from './data/fitTribeLocation';
 import { Pool, types } from 'pg';
 import {
   initialAdmin,
@@ -668,7 +668,8 @@ export async function getSettings(): Promise<DbSettings> {
        COALESCE(plans_json,           '[]')                                                      AS "plansJson"
      FROM settings WHERE id = 1`
   );
-  return rows[0] ?? {
+  if (rows[0]) return normalizeFitTribeLocation(rows[0]);
+  return {
     gymName: process.env.GYM_NAME || 'Fit Tribe Health & Fitness',
     twilioAccountSid: '', twilioAuthToken: '',
     twilioWhatsappFrom: 'whatsapp:+14155238886',

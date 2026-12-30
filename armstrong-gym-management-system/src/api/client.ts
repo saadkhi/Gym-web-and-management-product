@@ -1,3 +1,4 @@
+import { normalizeFitTribeLocation } from '../data/fitTribeLocation';
 import {
   Member,
   Payment,
@@ -424,7 +425,7 @@ export async function fetchSettings(): Promise<any> {
 export async function fetchPublicSettings(): Promise<any> {
   const res = await fetch(`${API_BASE}/settings/public`);
   if (!res.ok) throw new Error('Failed to fetch public settings');
-  return res.json();
+  return normalizeFitTribeLocation(await res.json());
 }
 
 export async function updateSettings(settings: any): Promise<any> {
