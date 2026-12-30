@@ -1,3 +1,4 @@
+import { FIT_TRIBE_ADDRESS, FIT_TRIBE_MAP_URL } from '../data/fitTribeLocation';
 import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
@@ -58,8 +59,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({
     gymName:            'Fit Tribe Health & Fitness',
     gymPhone:           FIT_TRIBE_CONTACT,
-    gymAddress:         'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
-    gymMapsUrl:         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
+    gymAddress:         FIT_TRIBE_ADDRESS,
+    gymMapsUrl:         FIT_TRIBE_MAP_URL,
     gymInstagramUrl:    'https://www.instagram.com/p/CWTOqdbIXqD/',
     gymFacebookUrl:     'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
     gymWhatsappBooking: FIT_TRIBE_WHATSAPP,
@@ -97,7 +98,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         '@id': 'https://armstrong-gym.vercel.app/#gym',
         name: 'Fit Tribe Health & Fitness',
         description:
-          'Premium strength training facility in Gulzar-e-Hijri, Karachi. Heavy lifting equipment, certified coaches, QR attendance, and personalised nutrition plans.',
+          'Fit Tribe Health and Fitness in Karachi. Heavy lifting equipment, certified coaches, QR attendance, and personalised nutrition plans.',
         url: 'https://armstrong-gym.vercel.app/',
         telephone: '+923128898198',
         email: 'info@armstronggym.pk',
@@ -108,32 +109,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         paymentAccepted: 'Cash, JazzCash, EasyPaisa, Bank Transfer',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Rimjhim Tower, Safoor, near KESC Society, Gulzar-e-Hijri, Scheme 33',
+          streetAddress: siteSettings.gymAddress,
           addressLocality: 'Karachi',
           addressRegion: 'Sindh',
-          postalCode: '75270',
           addressCountry: 'PK',
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 24.9508,
-          longitude: 67.1147,
-        },
-        hasMap: 'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '05:00',
-            closes: '23:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: 'Sunday',
-            opens: '06:00',
-            closes: '20:00',
-          },
-        ],
+        hasMap: siteSettings.gymMapsUrl,
         amenityFeature: [
           { '@type': 'LocationFeatureSpecification', name: 'Olympic Barbells', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Power Cages',      value: true },
@@ -144,7 +125,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           { '@type': 'LocationFeatureSpecification', name: 'Personal Training', value: true },
         ],
         sameAs: [
-          'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
+          siteSettings.gymMapsUrl,
           'https://www.instagram.com/p/CWTOqdbIXqD/',
           'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
         ],
@@ -175,7 +156,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             name: 'What are Fit Tribe\'s opening hours?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Monday to Saturday: 5:00 AM – 11:00 PM. Sunday: 6:00 AM – 8:00 PM.',
+              text: `${siteSettings.gymTimingsWeekday}. ${siteSettings.gymTimingsSunday}.`,
             },
           },
           {
@@ -207,7 +188,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         if (el.parentNode) el.parentNode.removeChild(el);
       });
     };
-  }, []);
+  }, [siteSettings]);
 
   // Fetch live trainers from the backend on mount
   useEffect(() => {
@@ -918,7 +899,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             <div className="lg:col-span-2 glass-card border border-white/15 rounded-3xl p-2.5 overflow-hidden min-h-[400px] flex flex-col relative group">
               <iframe
                 title="Fit Tribe Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.876!2d67.1147!3d24.9508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sArmstrong%20Gym%20Karachi!5e0!3m2!1sen!2spk!4v1700000000000!5m2!1sen!2spk"
+                src={'https://maps.google.com/maps?q=' + encodeURIComponent(siteSettings.gymAddress) + '&output=embed'}
                 className="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl border-0 filter contrast-125 brightness-90"
                 allowFullScreen={true}
                 loading="lazy"

@@ -195,7 +195,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
               <div>
                 <label htmlFor="s-address" className={lbl}>Full Address</label>
-                <textarea id="s-address" rows={2} value={gymAddress} onChange={e => setGymAddress(e.target.value)} className={inp + ' resize-none'} placeholder="Rimjhim Tower, Safoor, Karachi..." />
+                <textarea id="s-address" rows={2} value={gymAddress} onChange={e => setGymAddress(e.target.value)} className={inp + ' resize-none'} placeholder="Saima Jinnah Avenue Apartments, Karachi..." />
               </div>
               <div>
                 <label htmlFor="s-maps" className={lbl}>Google Maps Link</label>

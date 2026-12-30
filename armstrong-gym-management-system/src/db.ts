@@ -1,3 +1,4 @@
+import { FIT_TRIBE_ADDRESS, FIT_TRIBE_MAP_URL } from './data/fitTribeLocation';
 import { Pool, types } from 'pg';
 import {
   initialAdmin,
@@ -652,8 +653,8 @@ export async function getSettings(): Promise<DbSettings> {
        twilio_whatsapp_from  AS "twilioWhatsappFrom",
        cron_secret           AS "cronSecret",
        COALESCE(gym_phone,            '0312 8898198')                                            AS "gymPhone",
-       COALESCE(gym_address,          'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270') AS "gymAddress",
-       COALESCE(gym_maps_url,         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9')              AS "gymMapsUrl",
+       COALESCE(gym_address,          '${FIT_TRIBE_ADDRESS}') AS "gymAddress",
+       COALESCE(gym_maps_url,         '${FIT_TRIBE_MAP_URL}')              AS "gymMapsUrl",
        COALESCE(gym_instagram_url,    'https://www.instagram.com/p/CWTOqdbIXqD/')               AS "gymInstagramUrl",
        COALESCE(gym_facebook_url,     'https://www.facebook.com/p/ArmStrong-gym-100064082887275/') AS "gymFacebookUrl",
        COALESCE(gym_whatsapp_booking, '923128898198')                                            AS "gymWhatsappBooking",
@@ -673,8 +674,8 @@ export async function getSettings(): Promise<DbSettings> {
     twilioWhatsappFrom: 'whatsapp:+14155238886',
     cronSecret: process.env.CRON_SECRET || '',
     gymPhone: '0312 8898198',
-    gymAddress: 'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
-    gymMapsUrl: 'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
+    gymAddress: FIT_TRIBE_ADDRESS,
+    gymMapsUrl: FIT_TRIBE_MAP_URL,
     gymInstagramUrl: 'https://www.instagram.com/p/CWTOqdbIXqD/',
     gymFacebookUrl: 'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
     gymWhatsappBooking: '923128898198',
@@ -1339,7 +1340,8 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration008 } = await import('./migrations/008_gym_operations');
   const { migration009 } = await import('./migrations/009_member_fee_details');
   const { migration010 } = await import('./migrations/010_payment_staff');
-  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007, migration008, migration009, migration010]);
+  const { migration011 } = await import('./migrations/011_fit_tribe_location');
+  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007, migration008, migration009, migration010, migration011]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────

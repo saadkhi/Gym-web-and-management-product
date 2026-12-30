@@ -1,3 +1,4 @@
+import { FIT_TRIBE_ADDRESS } from '../data/fitTribeLocation';
 import React, { useState, useMemo } from 'react';
 import {
   CreditCard, PlusCircle, Search, Trash2, Printer, IndianRupee,
@@ -808,8 +809,8 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
 
               {/* Footer */}
               <div className="border-t border-gray-200 pt-2 text-center">
-                <p className="text-[9px] text-gray-400">Rimjhim Tower, Safoor, Scheme 33, Karachi</p>
-                <p className="text-[9px] text-gray-400">0332 2464479 • armstrong-gym.vercel.app</p>
+                <p className="text-[9px] text-gray-400">{FIT_TRIBE_ADDRESS}</p>
+                <p className="text-[9px] text-gray-400">0312 8898198</p>
               </div>
             </div>
 
@@ -839,7 +840,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                   <div class="row"><span class="label">Method</span><span class="val">${selectedReceipt.paymentMethod}</span></div>
                   <div class="row"><span class="label">Transaction ID</span><span class="val" style="color:#2563eb">${selectedReceipt.transactionId || '—'}</span></div>
                   <div class="row"><span class="label">Status</span><span class="val" style="color:#16a34a">${selectedReceipt.verificationStatus === 'Pending Verification' ? 'Pending' : 'Verified ✓'}</span></div>
-                  <div class="footer">Rimjhim Tower, Safoor, Scheme 33, Karachi &bull; 0332 2464479</div>
+                  <div class="footer">${FIT_TRIBE_ADDRESS} &bull; 0312 8898198</div>
                   </body></html>`);
                 win.document.close();
                 win.print();
