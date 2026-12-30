@@ -5,6 +5,7 @@ import {
   PlusCircle, Trash2, ChevronDown, ChevronUp, Instagram, Facebook, AlertTriangle,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { DEFAULT_PLANS, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
 import type { PlanItem } from './Portfolio';
 import { clearSeedData } from '../api/client';
 
@@ -73,12 +74,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setTwilioAuthToken(settings.twilioAuthToken   || '');
     setTwilioWhatsappFrom(settings.twilioWhatsappFrom || '');
     setCronSecret(settings.cronSecret          || '');
-    setGymPhone(settings.gymPhone            || '0332 2464479');
+    setGymPhone(settings.gymPhone            || FIT_TRIBE_CONTACT);
     setGymAddress(settings.gymAddress          || '');
     setGymMapsUrl(settings.gymMapsUrl          || '');
     setGymInstagramUrl(settings.gymInstagramUrl     || '');
     setGymFacebookUrl(settings.gymFacebookUrl      || '');
-    setGymWhatsappBooking(settings.gymWhatsappBooking  || '923322464479');
+    setGymWhatsappBooking(settings.gymWhatsappBooking  || FIT_TRIBE_WHATSAPP);
     setGymTimingsWeekday(settings.gymTimingsWeekday   || 'Mon – Sat: 6:00 AM – 11:00 PM');
     setGymTimingsSunday(settings.gymTimingsSunday    || 'Sunday: 8:00 AM – 8:00 PM');
     setStatMembers(settings.statMembers         || '500+');
@@ -88,8 +89,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setHeroTagline(settings.heroTagline         || '');
     try {
       const parsed: PlanItem[] = JSON.parse(settings.plansJson || '[]');
-      setPlans(Array.isArray(parsed) ? parsed : []);
-    } catch { setPlans([]); }
+      setPlans(Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PLANS);
+    } catch { setPlans(DEFAULT_PLANS); }
   }, [settings]);
 
   // ── Save handlers ────────────────────────────────────────────────────────
@@ -189,7 +190,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </h2>
               <div>
                 <label htmlFor="s-phone" className={lbl}>Front Desk Phone</label>
-                <input id="s-phone" type="text" value={gymPhone} onChange={e => setGymPhone(e.target.value)} className={mono} placeholder="0332 2464479" />
+                <input id="s-phone" type="text" value={gymPhone} onChange={e => setGymPhone(e.target.value)} className={mono} placeholder="0312 8898198" />
               </div>
               <div>
                 <label htmlFor="s-address" className={lbl}>Full Address</label>
@@ -201,7 +202,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </div>
               <div>
                 <label htmlFor="s-whatsapp" className={lbl}>WhatsApp Booking Number (digits only)</label>
-                <input id="s-whatsapp" type="text" value={gymWhatsappBooking} onChange={e => setGymWhatsappBooking(e.target.value.replace(/\D/g,''))} className={mono} placeholder="923322464479" />
+                <input id="s-whatsapp" type="text" value={gymWhatsappBooking} onChange={e => setGymWhatsappBooking(e.target.value.replace(/\D/g,''))} className={mono} placeholder="923128898198" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -320,7 +321,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <div>
                       <label htmlFor={`pprice-${idx}`} className={lbl}>Price</label>
                       <input id={`pprice-${idx}`} type="text" value={plan.price}
-                        onChange={e => updatePlan(idx, 'price', e.target.value)} className={mono} placeholder="Rs. 2,500" />
+                        onChange={e => updatePlan(idx, 'price', e.target.value)} className={mono} placeholder="Rs. 5,000" />
                     </div>
                     <div>
                       <label htmlFor={`pperiod-${idx}`} className={lbl}>Period</label>

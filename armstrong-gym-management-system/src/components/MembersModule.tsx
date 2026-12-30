@@ -5,6 +5,7 @@ import {
   Printer, Sparkles, Camera, Upload, UserCircle2, RefreshCw,
 } from 'lucide-react';
 import { Member, MembershipPlanType } from '../types';
+import { MEMBERSHIP_COSTS } from '../data/fitTribePricing';
 import toast from 'react-hot-toast';
 import logoImg from '../assets/images/logo.jpg';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -41,8 +42,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
   const [formPhone, setFormPhone] = useState('');
   const [formGender, setFormGender] = useState<'Male' | 'Female' | 'Other'>('Male');
   const [formPlanType, setFormPlanType] = useState<MembershipPlanType>('Monthly');
-  const [formPlanCost, setFormPlanCost] = useState(2500);
-  const [formAmountPaid, setFormAmountPaid] = useState(2500);
+  const [formPlanCost, setFormPlanCost] = useState(5000);
+  const [formAmountPaid, setFormAmountPaid] = useState(5000);
   const [formStartDate, setFormStartDate] = useState(new Date().toISOString().split('T')[0]);
   const [formPhotoUrl, setFormPhotoUrl] = useState(
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
@@ -53,8 +54,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
   // Renewal modal state
   const [renewTarget, setRenewTarget] = useState<Member | null>(null);
   const [renewPlanType, setRenewPlanType] = useState<MembershipPlanType>('Monthly');
-  const [renewPlanCost, setRenewPlanCost] = useState(2500);
-  const [renewAmountPaid, setRenewAmountPaid] = useState(2500);
+  const [renewPlanCost, setRenewPlanCost] = useState(5000);
+  const [renewAmountPaid, setRenewAmountPaid] = useState(5000);
   const [renewPaymentMethod, setRenewPaymentMethod] = useState('Cash');
   const [renewTxnId, setRenewTxnId] = useState('');
   const [isRenewing, setIsRenewing] = useState(false);
@@ -71,9 +72,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
 
   const handleRenewPlanChange = (plan: MembershipPlanType) => {
     setRenewPlanType(plan);
-    const costs: Record<MembershipPlanType, number> = {
-      Monthly: 2500, Quarterly: 6000, 'Half-Yearly': 10000, Yearly: 18000,
-    };
+    const costs = MEMBERSHIP_COSTS;
     setRenewPlanCost(costs[plan]);
     setRenewAmountPaid(costs[plan]);
   };
@@ -138,10 +137,7 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
   // Auto set plan cost when planType changes
   const handlePlanTypeChange = (plan: MembershipPlanType) => {
     setFormPlanType(plan);
-    if (plan === 'Monthly') setFormPlanCost(2500);
-    else if (plan === 'Quarterly') setFormPlanCost(6000);
-    else if (plan === 'Half-Yearly') setFormPlanCost(10000);
-    else if (plan === 'Yearly') setFormPlanCost(18000);
+    setFormPlanCost(MEMBERSHIP_COSTS[plan]);
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -209,8 +205,8 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
     setFormName('');
     setFormEmail('');
     setFormPhone('');
-    setFormPlanCost(2500);
-    setFormAmountPaid(2500);
+    setFormPlanCost(5000);
+    setFormAmountPaid(5000);
     setFormNotes('');
   };
 
@@ -456,10 +452,10 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <label htmlFor="member-plan" className="block text-xs font-semibold text-white/80 mb-1">Membership Plan Type</label>
                 <select id="member-plan" value={formPlanType} onChange={(e) => handlePlanTypeChange(e.target.value as MembershipPlanType)}
                   className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50]">
-                  <option value="Monthly">Monthly Pass (1 Month — Rs. 2,500)</option>
-                  <option value="Quarterly">Quarterly Beast (3 Months — Rs. 6,000)</option>
-                  <option value="Half-Yearly">Half-Yearly Elite (6 Months — Rs. 10,000)</option>
-                  <option value="Yearly">Yearly Champion (12 Months — Rs. 18,000)</option>
+                  <option value="Monthly">Monthly Pass (1 Month — Rs. 5,000)</option>
+                  <option value="Quarterly">Quarterly (3 Months — Rs. 15,000)</option>
+                  <option value="Half-Yearly">Half-Yearly (6 Months — Rs. 25,000)</option>
+                  <option value="Yearly">Yearly (12 Months — Rs. 50,000)</option>
                 </select>
               </div>
 
@@ -645,10 +641,10 @@ export const MembersModule: React.FC<MembersModuleProps> = ({
                 <label htmlFor="renew-plan" className="block text-xs font-semibold text-white/80 mb-1">New Plan *</label>
                 <select id="renew-plan" value={renewPlanType} onChange={(e) => handleRenewPlanChange(e.target.value as MembershipPlanType)}
                   className="w-full px-3.5 py-2 text-xs bg-[#0D0D0D] text-white rounded-xl border border-white/10 focus:outline-none focus:border-emerald-500">
-                  <option value="Monthly">Monthly — Rs. 2,500</option>
-                  <option value="Quarterly">Quarterly — Rs. 6,000</option>
-                  <option value="Half-Yearly">Half-Yearly — Rs. 10,000</option>
-                  <option value="Yearly">Yearly — Rs. 18,000</option>
+                  <option value="Monthly">Monthly — Rs. 5,000</option>
+                  <option value="Quarterly">Quarterly — Rs. 15,000</option>
+                  <option value="Half-Yearly">Half-Yearly — Rs. 25,000</option>
+                  <option value="Yearly">Yearly — Rs. 50,000</option>
                 </select>
               </div>
 

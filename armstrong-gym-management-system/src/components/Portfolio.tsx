@@ -34,55 +34,16 @@ import { Trainer, Transformation } from '../types';
 import gymBg from '../../assets/gym-bg.jpeg';
 import fitnessFlyer from '../assets/images/fit-tribe-mens-fitness.jpeg';
 
-// ── Plan type (matches plansJson stored in settings) ─────────────────────────
-export interface PlanItem {
-  name:        string;
-  price:       string;
-  period:      string;
-  badge:       string;
-  badgeColor:  string;
-  description: string;
-  features:    string[];
-  popular:     boolean;
-}
-
-// Default plans shown when admin has not yet saved custom plans
-const DEFAULT_PLANS: PlanItem[] = [
-  {
-    name: 'Monthly',       price: 'Rs. 2,500',  period: '/ month',
-    badge: 'FLEXIBLE',     badgeColor: 'bg-white/10 text-white border-white/20',
-    description: 'Perfect for beginners & short-term members.',
-    features: ['Full Gym & Cardio Access', 'Locker Room', 'Standard Workout Chart', 'QR Digital Pass'],
-    popular: false,
-  },
-  {
-    name: 'Quarterly',     price: 'Rs. 6,000',  period: '/ 3 months',
-    badge: 'MOST POPULAR', badgeColor: 'bg-[#D6AC50] text-[#17120A] border-[#D6AC50]/50 shadow-lg shadow-[#D6AC50]/20',
-    description: 'Save 20% — ideal 90-day transformation plan.',
-    features: ['Everything in Monthly', '1-on-1 Trainer Assessment', 'Body Composition Check', 'Custom Nutrition Outline'],
-    popular: true,
-  },
-  {
-    name: 'Half-Yearly',   price: 'Rs. 10,000', period: '/ 6 months',
-    badge: 'SAVE 35%',     badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-    description: 'Serious results for dedicated fitness enthusiasts.',
-    features: ['Everything in Quarterly', 'Personalised Macro Diet', 'Customised Strength Programme', '2x Guest Passes / Month'],
-    popular: false,
-  },
-  {
-    name: 'Yearly',        price: 'Rs. 18,000', period: '/ year',
-    badge: 'BEST VALUE',   badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-    description: 'Ultimate savings & year-round unlimited access.',
-    features: ['Unlimited VIP Access', '4x Trainer Sessions', 'Free Gym Merchandise', 'Priority Locker'],
-    popular: false,
-  },
-];
+import { DEFAULT_PLANS, FAMILY_PACKAGES, TRAINING_FEES, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
+import type { PlanItem } from '../data/fitTribePricing';
+export type { PlanItem } from '../data/fitTribePricing';
 
 interface PortfolioProps {
   onGoToAdmin: () => void;
 }
 
 export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
+  const [selectedOffer, setSelectedOffer] = useState('');
   const [trialName, setTrialName] = useState('');
   const [trialPhone, setTrialPhone] = useState('');
   const [trialSlot, setTrialSlot] = useState('Morning (7 AM - 10 AM)');
@@ -95,12 +56,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
   // ── Dynamic site settings fetched from the admin portal ──────────────────
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({
     gymName:            'Fit Tribe Health & Fitness',
-    gymPhone:           '0332 2464479',
+    gymPhone:           FIT_TRIBE_CONTACT,
     gymAddress:         'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
     gymMapsUrl:         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
     gymInstagramUrl:    'https://www.instagram.com/p/CWTOqdbIXqD/',
     gymFacebookUrl:     'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
-    gymWhatsappBooking: '923322464479',
+    gymWhatsappBooking: FIT_TRIBE_WHATSAPP,
     gymTimingsWeekday:  'Mon – Sat: 6:00 AM – 11:00 PM',
     gymTimingsSunday:   'Sunday: 8:00 AM – 8:00 PM',
     statMembers:        '500+',
@@ -137,7 +98,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         description:
           'Premium strength training facility in Gulzar-e-Hijri, Karachi. Heavy lifting equipment, certified coaches, QR attendance, and personalised nutrition plans.',
         url: 'https://armstrong-gym.vercel.app/',
-        telephone: '+923322464479',
+        telephone: '+923128898198',
         email: 'info@armstronggym.pk',
         image: 'https://armstrong-gym.vercel.app/og-image.jpg',
         logo: 'https://armstrong-gym.vercel.app/logo.jpg',
@@ -197,7 +158,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             name: 'What are the membership plans at Fit Tribe?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Fit Tribe offers Monthly (Rs. 2,500), Quarterly (Rs. 6,000), Half-Yearly (Rs. 10,000), Yearly (Rs. 18,000), Student Pass (Rs. 1,800/month) and VIP Personal Coaching (Rs. 12,000/month) plans. No admission or joining fees.',
+              text: 'Registration is Rs. 5,000. Memberships cost Rs. 5,000 monthly, Rs. 15,000 quarterly, Rs. 25,000 half-yearly and Rs. 50,000 yearly. Registration is free for quarterly and longer plans. Half-yearly includes one free month and yearly includes two free months.',
             },
           },
           {
@@ -205,7 +166,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             name: 'Where is Fit Tribe located?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Fit Tribe is located at {siteSettings.gymAddress}. Google Maps: https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
+              text: `Fit Tribe is located at ${siteSettings.gymAddress}. Google Maps: ${siteSettings.gymMapsUrl}`,
             },
           },
           {
@@ -224,14 +185,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               text: 'Yes. Fit Tribe has certified master coaches specialising in powerlifting, bodybuilding, HIIT, fat loss, and sports nutrition. Book a 1-on-1 session via WhatsApp.',
             },
           },
-          {
-            '@type': 'Question',
-            name: 'Can I get a free trial at Fit Tribe?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Fit Tribe offers a free 1-day VIP trial pass. Fill in the form on the website and receive your pass via WhatsApp.',
-            },
-          },
+
         ],
       },
     ];
@@ -341,16 +295,17 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       toast.error('Please fill in your name and phone number');
       return;
     }
-    const waNum = siteSettings.gymWhatsappBooking || '923322464479';
-    const msg = encodeURIComponent(`Hi! Free trial request from ${trialName} (${trialPhone}). Slot: ${trialSlot}, Goal: ${trialGoal}`);
+    const waNum = siteSettings.gymWhatsappBooking || FIT_TRIBE_WHATSAPP;
+    const msg = encodeURIComponent(`Hi! I would like to inquire about ${selectedOffer || 'Fit Tribe membership'}. Name: ${trialName}, Phone: ${trialPhone}, Preferred time: ${trialSlot}, Goal: ${trialGoal}`);
     window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
-    toast.success(`Free Trial Pass booked for ${trialName}! Details sent via WhatsApp.`);
+    toast.success('WhatsApp inquiry opened. Please send the message to the gym.');
     setTrialName('');
     setTrialPhone('');
+    setSelectedOffer('');
   };
 
   const openWhatsAppCoach = (coachName: string) => {
-    const num  = siteSettings.gymWhatsappBooking || '923322464479';
+    const num  = siteSettings.gymWhatsappBooking || FIT_TRIBE_WHATSAPP;
     const text = encodeURIComponent(`Hi! I want to book a 1-on-1 personal coaching session with ${coachName} at Fit Tribe.`);
     window.open(`https://wa.me/${num}?text=${text}`, '_blank');
   };
@@ -420,7 +375,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               Location / Map
             </a>
             <a href="#trial" className="hover:text-[#D6AC50] transition-colors">
-              Free Pass
+              Contact
             </a>
           </div>
 
@@ -475,7 +430,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-white text-xs font-extrabold uppercase tracking-widest">
               <Flame className="w-4 h-4 text-[#D6AC50] animate-pulse" />
-              <span>PREMIUM HEAVY LIFT FACILITY • KARACHI</span>
+              <span>STRONGER • HEALTHIER • TOGETHER</span>
             </div>
 
             <h1 className="text-3xl xs:text-5xl sm:text-7xl font-black tracking-wide text-white leading-none uppercase">
@@ -494,7 +449,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 href="#trial"
                 className="px-8 py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/30 hover:scale-102 transition-all flex items-center gap-2"
               >
-                <span>Claim Free 1-Day Trial Pass</span>
+                <span>Enquire About Membership</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </a>
 
@@ -509,24 +464,19 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               </a>
             </div>
 
-            {/* Live Stats Bar */}
+            {/* Membership and training options */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
-              <div>
-                <p className="stat-val text-2xl sm:text-4xl text-white">{siteSettings.statMembers}</p>
-                <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Active Members</p>
-              </div>
-              <div>
-                <p className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{siteSettings.statCoaches}</p>
-                <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Coaches</p>
-              </div>
-              <div>
-                <p className="stat-val text-2xl sm:text-4xl text-white">{siteSettings.statFloorSize}</p>
-                <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Sq Ft Space</p>
-              </div>
-              <div>
-                <p className="stat-val text-2xl sm:text-4xl text-[#D6AC50]">{siteSettings.statSuccessRate}</p>
-                <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/40">Success Rate</p>
-              </div>
+              {[
+                ['4', 'Membership plans'],
+                ['3', 'Family options'],
+                ['3', 'Training options'],
+                ['Rs. 5,000', 'Registration'],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <p className="stat-val text-xl sm:text-3xl text-[#D6AC50]">{value}</p>
+                  <p className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-white/50">{label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -562,36 +512,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-8 rounded-3xl glass-card border border-white/10 space-y-4 hover:border-white/20 transition-all group">
-              <div className="w-12 h-12 rounded-2xl bg-[#D6AC50]/10 border border-[#D6AC50]/20 text-[#D6AC50] flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
-                <Dumbbell className="w-6 h-6" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: Dumbbell, title: 'Modern Equipment' },
+              { icon: Award, title: 'Expert Trainers' },
+              { icon: ShieldCheck, title: 'Personalized Guidance' },
+              { icon: Users, title: 'Supportive Community' },
+            ].map(({ icon: Icon, title }) => (
+              <div key={title} className="glass-card rounded-2xl border border-white/10 p-6 space-y-3">
+                <Icon className="w-7 h-7 text-[#D6AC50]" />
+                <h3 className="text-sm font-black uppercase tracking-wider text-white">{title}</h3>
               </div>
-              <h3 className="text-lg font-black uppercase tracking-wider text-white">Heavy Free Weights & Rogue Barbells</h3>
-              <p className="text-xs text-white/60 leading-relaxed font-medium">
-                Rogue Olympic barbells, bumper plates, power cages, dumbbells up to 60kg, and dedicated rubberized deadlift platforms.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-3xl glass-card border border-white/10 space-y-4 hover:border-white/20 transition-all group">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-black uppercase tracking-wider text-white">Smart QR Code Attendance</h3>
-              <p className="text-xs text-white/60 leading-relaxed font-medium">
-                Seamless digital pass entry. Instant QR check-in on arrival, workout tracking, and automated renewal reminders on WhatsApp.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-3xl glass-card border border-white/10 space-y-4 hover:border-white/20 transition-all group">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold group-hover:scale-110 transition-transform">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-black uppercase tracking-wider text-white">Certified Master Coaches</h3>
-              <p className="text-xs text-white/60 leading-relaxed font-medium">
-                Customized workout splits, body fat analysis, clinical macro diet plans, and 1-on-1 personal coaching tailored to your body type.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -605,7 +537,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Choose Your Training Pass</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              No admission fees. Flexible monthly, quarterly, yearly & VIP coaching packages.
+              Registration fee: Rs. 5,000. Registration is free with quarterly, half-yearly and yearly plans.
             </p>
           </div>
 
@@ -646,6 +578,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <div className="pt-8">
                   <a
                     href="#trial"
+                    onClick={() => setSelectedOffer(plan.name)}
                     className={`w-full py-3.5 rounded-full font-black text-xs uppercase tracking-widest text-center block transition-all ${
                       plan.popular
                         ? 'bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] shadow-lg shadow-[#D6AC50]/20'
@@ -658,6 +591,27 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               </div>
             ))}
           </div>
+          {[
+            { title: 'Family Package', subtitle: 'For 2, 3 or 4 members of the same family.', items: FAMILY_PACKAGES },
+            { title: 'Training Fees', subtitle: 'Choose the training option that fits your goals.', items: TRAINING_FEES },
+          ].map(group => (
+            <div key={group.title} className="space-y-5">
+              <div>
+                <h3 className="text-2xl font-black uppercase tracking-wide text-white">{group.title}</h3>
+                <p className="text-sm text-white/60 mt-1">{group.subtitle}</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {group.items.map(item => (
+                  <a key={item.name} href="#trial" onClick={() => setSelectedOffer(item.name)}
+                    className="glass-card rounded-2xl border border-white/10 hover:border-[#D6AC50]/60 p-5 transition-colors">
+                    <p className="text-sm font-bold uppercase tracking-wider text-white">{item.name}</p>
+                    <p className="stat-val text-2xl text-[#D6AC50] mt-2">{item.price}</p>
+                    <span className="text-xs text-white/60 mt-3 inline-block">Enquire via WhatsApp →</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -879,7 +833,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   </div>
                   <div>
                     <h3 className="text-lg font-black uppercase tracking-wider text-white">Fit Tribe HQ</h3>
-                    <p className="text-xs text-white/50 font-mono">Gulzar-e-Hijri Branch</p>
+                    <p className="text-xs text-white/50 font-mono">Membership enquiries</p>
                   </div>
                 </div>
 
@@ -889,7 +843,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                     <div>
                       <p className="font-bold text-white uppercase">Address</p>
                       <p className="text-white/60 leading-relaxed mt-0.5">
-                        Rimjhim Tower, Safoor, near KESC Society, Gulzar-e-Hijri, Scheme 33, Karachi 75270
+                        {siteSettings.gymAddress}
                       </p>
                     </div>
                   </div>
@@ -897,8 +851,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-white uppercase">Front Desk Phone</p>
-                      <p className="text-white/60 font-mono mt-0.5">{siteSettings.gymPhone}</p>
+                      <p className="font-bold text-white uppercase">Contact · Ghulam Qadir Burfat</p>
+                      <p className="text-white/60 font-mono mt-0.5"><a href={`tel:${siteSettings.gymPhone.replace(/\s/g, '')}`}>{siteSettings.gymPhone}</a></p>
                     </div>
                   </div>
 
@@ -965,7 +919,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         </div>
       </section>
 
-      {/* Free Trial Form Section */}
+      {/* Membership enquiry form */}
       <section id="trial" className="py-12 sm:py-20 px-4 sm:px-6 relative">
         <div className="max-w-3xl mx-auto glass-card border border-white/20 rounded-3xl p-5 sm:p-12 shadow-2xl relative overflow-hidden">
           {/* Background image overlay inside card */}
@@ -979,14 +933,15 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
           <div className="text-center space-y-3 mb-8">
             <span className="text-[10px] font-black text-[#D6AC50] tracking-[0.3em] uppercase">
-              1-DAY VIP ACCESS
+              FIT TRIBE CONTACT
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Book Your Free Pass</h2>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Enquire About Membership</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Test out the Rogue equipment, cardio floor & steam bath before committing.
+              Contact Ghulam Qadir Burfat at 0312 8898198 for membership and training inquiries.
             </p>
           </div>
 
+          {selectedOffer && <p className="text-sm text-[#D6AC50] mb-4">Enquiry: {selectedOffer}</p>}
           <form onSubmit={handleTrialSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -1010,7 +965,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 <input
                   type="tel"
                   required
-                  placeholder="0332 2464479"
+                  placeholder="0312 8898198"
                   value={trialPhone}
                   onChange={(e) => setTrialPhone(e.target.value)}
                   className="w-full px-4 py-3.5 text-xs bg-white/5 text-white rounded-xl border border-white/10 focus:outline-none focus:border-[#D6AC50] uppercase font-bold tracking-wider"
@@ -1055,7 +1010,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
               type="submit"
               className="w-full py-4 rounded-full bg-[#D6AC50] hover:bg-[#E8C875] text-[#17120A] font-black text-xs uppercase tracking-widest shadow-xl shadow-[#D6AC50]/20 hover:scale-101 transition-all"
             >
-              Get Free Pass via WhatsApp
+              Send Inquiry via WhatsApp
             </button>
           </form>
         </div>
@@ -1074,17 +1029,17 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             {siteSettings.gymPhone}
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
-          <a href="https://www.instagram.com/p/CWTOqdbIXqD/" target="_blank" rel="noreferrer"
+          <a href={siteSettings.gymInstagramUrl} target="_blank" rel="noreferrer"
             className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Instagram
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
-          <a href="https://www.facebook.com/p/ArmStrong-gym-100064082887275/" target="_blank" rel="noreferrer"
+          <a href={siteSettings.gymFacebookUrl} target="_blank" rel="noreferrer"
             className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Facebook
           </a>
           <span className="text-white/20" aria-hidden="true">•</span>
-          <a href="https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9" target="_blank" rel="noreferrer"
+          <a href={siteSettings.gymMapsUrl} target="_blank" rel="noreferrer"
             className="text-white/60 hover:text-[#D6AC50] transition-colors font-bold uppercase tracking-widest text-[10px]">
             Google Maps
           </a>

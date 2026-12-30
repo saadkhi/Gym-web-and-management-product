@@ -73,7 +73,7 @@ export interface DbSettings {
   gymMapsUrl:         string;
   gymInstagramUrl:    string;
   gymFacebookUrl:     string;
-  gymWhatsappBooking: string;  // digits only, e.g. "923322464479"
+  gymWhatsappBooking: string;  // digits only, e.g. "923128898198"
   gymTimingsWeekday:  string;
   gymTimingsSunday:   string;
   statMembers:        string;
@@ -648,12 +648,12 @@ export async function getSettings(): Promise<DbSettings> {
        twilio_auth_token     AS "twilioAuthToken",
        twilio_whatsapp_from  AS "twilioWhatsappFrom",
        cron_secret           AS "cronSecret",
-       COALESCE(gym_phone,            '0332 2464479')                                            AS "gymPhone",
+       COALESCE(gym_phone,            '0312 8898198')                                            AS "gymPhone",
        COALESCE(gym_address,          'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270') AS "gymAddress",
        COALESCE(gym_maps_url,         'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9')              AS "gymMapsUrl",
        COALESCE(gym_instagram_url,    'https://www.instagram.com/p/CWTOqdbIXqD/')               AS "gymInstagramUrl",
        COALESCE(gym_facebook_url,     'https://www.facebook.com/p/ArmStrong-gym-100064082887275/') AS "gymFacebookUrl",
-       COALESCE(gym_whatsapp_booking, '923322464479')                                            AS "gymWhatsappBooking",
+       COALESCE(gym_whatsapp_booking, '923128898198')                                            AS "gymWhatsappBooking",
        COALESCE(gym_timings_weekday,  'Mon – Sat: 6:00 AM – 11:00 PM')                          AS "gymTimingsWeekday",
        COALESCE(gym_timings_sunday,   'Sunday: 8:00 AM – 8:00 PM')                              AS "gymTimingsSunday",
        COALESCE(stat_members,         '500+')                                                    AS "statMembers",
@@ -669,12 +669,12 @@ export async function getSettings(): Promise<DbSettings> {
     twilioAccountSid: '', twilioAuthToken: '',
     twilioWhatsappFrom: 'whatsapp:+14155238886',
     cronSecret: process.env.CRON_SECRET || '',
-    gymPhone: '0332 2464479',
+    gymPhone: '0312 8898198',
     gymAddress: 'Rimjhim Tower, Safoor, Gulzar-e-Hijri, Scheme 33, Karachi 75270',
     gymMapsUrl: 'https://maps.app.goo.gl/1gbbwvmXgQaLRVNM9',
     gymInstagramUrl: 'https://www.instagram.com/p/CWTOqdbIXqD/',
     gymFacebookUrl: 'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
-    gymWhatsappBooking: '923322464479',
+    gymWhatsappBooking: '923128898198',
     gymTimingsWeekday: 'Mon – Sat: 6:00 AM – 11:00 PM',
     gymTimingsSunday: 'Sunday: 8:00 AM – 8:00 PM',
     statMembers: '500+', statCoaches: '10+',
@@ -1331,7 +1331,8 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration005 }     = await import('./migrations/005_transformations_table');
   const { migration006 }     = await import('./migrations/006_fix_reminder_logs_fk');
 
-  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006]);
+  const { migration007 } = await import('./migrations/007_fit_tribe_pricing');
+  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────
