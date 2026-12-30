@@ -31,7 +31,7 @@ import toast from 'react-hot-toast';
 import { Logo } from './Logo';
 import { submitMemberBill, fetchPublicTrainers, fetchPublicSettings, fetchPublicTransformations } from '../api/client';
 import { Trainer, Transformation } from '../types';
-import gymBg from '../../assets/gym-bg.jpeg';
+import gymBg from '../assets/images/fit-tribe-background.webp';
 import fitnessFlyer from '../assets/images/fit-tribe-mens-fitness.jpeg';
 
 import { DEFAULT_PLANS, FAMILY_PACKAGES, TRAINING_FEES, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
@@ -338,17 +338,16 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
 
   return (
     <div className="min-h-screen bg-transparent text-[#17120A] font-sans selection:bg-[#D6AC50] selection:text-[#17120A] relative overflow-x-hidden">
-      {/* Landing page background image */}
+      {/* Fit Tribe gym background */}
       <div
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-85 filter contrast-110 saturate-110 pointer-events-none -z-20"
-        style={{
-          backgroundImage: `url(${gymBg})`,
-        }}
+        aria-hidden="true"
+        className="fixed inset-0 bg-cover bg-[position:60%_center] lg:bg-center bg-no-repeat pointer-events-none -z-20"
+        style={{ backgroundImage: `url(${gymBg})` }}
       />
-      <div className="fixed inset-0 bg-black/70 pointer-events-none -z-10" />
-      <div className="fixed inset-0 pointer-events-none -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.08),transparent_18%),radial-gradient(circle_at_80%_30%,rgba(255,255,255,0.05),transparent_15%),linear-gradient(180deg,rgba(10,10,10,0.2),rgba(10,10,10,0.8))] opacity-70" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.42)_45%,rgba(0,0,0,0.78)_100%)]"
+      />
 
       {/* Top Floating Navigation Bar */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/10 px-3 sm:px-6 py-3">
