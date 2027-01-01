@@ -23,7 +23,7 @@ export async function findGymPlan(name: string): Promise<GymPlan | undefined> {
   return rows[0]?.data;
 }
 
-async function publishCatalog() {
+export async function getPublicGymCatalog() {
   const { rows } = await getPool().query("SELECT kind, data FROM gym_operations WHERE kind IN ('plan', 'training') ORDER BY id");
   const plans = rows.filter(r => r.kind === 'plan' && r.data.active).map(({ data: p }) => ({
     group: Number(p.familyMembers) > 1 ? 'family' : 'membership',
@@ -40,7 +40,12 @@ async function publishCatalog() {
     period: '', badge: 'TRAINING', badgeColor: 'bg-white/10 text-white border-white/20',
     description: '', features: [], popular: false,
   }));
-  await getPool().query('UPDATE settings SET plans_json = $1 WHERE id = 1', [JSON.stringify([...plans, ...training])]);
+  return [...plans, ...training];
+}
+
+async function publishCatalog() {
+  const catalog = await getPublicGymCatalog();
+  await getPool().query('UPDATE settings SET plans_json = $1 WHERE id = 1', [JSON.stringify(catalog)]);
 }
 
 export async function saveOperation(method: string, body: any) {

@@ -78,7 +78,7 @@ import {
 } from './src/db';
 
 import type { Member, Payment, Attendance, Trainer, Expense, ReminderLog } from './src/types';
-import { listOperations, saveOperation } from './src/services/operationsService';
+import { listOperations, saveOperation, getPublicGymCatalog } from './src/services/operationsService';
 
 const PORT = Number(process.env.PORT) || 3001;
 
@@ -874,7 +874,7 @@ async function startServer() {
         gymTimingsWeekday: s.gymTimingsWeekday, gymTimingsSunday: s.gymTimingsSunday,
         statMembers: s.statMembers, statCoaches: s.statCoaches,
         statFloorSize: s.statFloorSize, statSuccessRate: s.statSuccessRate,
-        heroTagline: s.heroTagline, plansJson: s.plansJson,
+        heroTagline: s.heroTagline, plansJson: JSON.stringify(await getPublicGymCatalog()),
       };
       return res.json(pub);
     } catch (err) { return res.status(500).json({ error: 'Internal server error' }); }

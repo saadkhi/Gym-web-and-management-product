@@ -26,6 +26,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const all = await getSettings();
       const pub: Record<string, string> = {};
       for (const key of PUBLIC_FIELDS) pub[key] = (all as any)[key] ?? '';
+      const { getPublicGymCatalog } = await import('../src/services/operationsService');
+      pub.plansJson = JSON.stringify(await getPublicGymCatalog());
       return res.status(200).json(pub);
     } catch (err: any) {
       console.error('[settings/public GET]', err);

@@ -36,7 +36,7 @@ import gymBg from '../assets/images/fit-tribe-background.webp';
 import fitnessFlyer from '../assets/images/fit-tribe-mens-fitness.jpeg';
 import ladiesFitnessFlyer from '../assets/images/fit-tribe-ladies-fitness.jpeg';
 
-import { DEFAULT_PLANS, FAMILY_PACKAGES, TRAINING_FEES, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
+import { DEFAULT_PLANS, FIT_TRIBE_CONTACT, FIT_TRIBE_WHATSAPP } from '../data/fitTribePricing';
 import type { PlanItem } from '../data/fitTribePricing';
 export type { PlanItem } from '../data/fitTribePricing';
 
@@ -82,7 +82,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         setSiteSettings(prev => ({ ...prev, ...data }));
         try {
           const parsed: PlanItem[] = JSON.parse(data.plansJson || '[]');
-          if (Array.isArray(parsed) && parsed.length > 0) setPlans(parsed);
+          if (Array.isArray(parsed)) {
+            setPlans(parsed);
+          }
         } catch { /* keep defaults */ }
       })
       .catch(() => { /* keep defaults */ });
@@ -96,11 +98,10 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         '@context': 'https://schema.org',
         '@type': ['LocalBusiness', 'GymOrSportsActivityLocation'],
         '@id': 'https://armstrong-gym.vercel.app/#gym',
-        name: 'Fit Tribe Health & Fitness',
-        description:
-          'Fit Tribe Health and Fitness in Karachi. Heavy lifting equipment, certified coaches, QR attendance, and personalised nutrition plans.',
+        name: siteSettings.gymName,
+        description: siteSettings.heroTagline,
         url: 'https://armstrong-gym.vercel.app/',
-        telephone: '+923128898198',
+        telephone: siteSettings.gymPhone,
         email: 'info@armstronggym.pk',
         image: 'https://armstrong-gym.vercel.app/og-image.jpg',
         logo: 'https://armstrong-gym.vercel.app/logo.jpg',
@@ -110,9 +111,6 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         address: {
           '@type': 'PostalAddress',
           streetAddress: siteSettings.gymAddress,
-          addressLocality: 'Karachi',
-          addressRegion: 'Sindh',
-          addressCountry: 'PK',
         },
         hasMap: siteSettings.gymMapsUrl,
         amenityFeature: [
@@ -126,8 +124,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         ],
         sameAs: [
           siteSettings.gymMapsUrl,
-          'https://www.instagram.com/p/CWTOqdbIXqD/',
-          'https://www.facebook.com/p/ArmStrong-gym-100064082887275/',
+          siteSettings.gymInstagramUrl,
+          siteSettings.gymFacebookUrl,
         ],
       },
       // 2. FAQ — common membership questions for Google rich results
@@ -140,7 +138,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             name: 'What are the membership plans at Fit Tribe?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Registration is Rs. 5,000. Memberships cost Rs. 5,000 monthly, Rs. 15,000 quarterly, Rs. 25,000 half-yearly and Rs. 50,000 yearly. Registration is free for quarterly and longer plans. Half-yearly includes one free month and yearly includes two free months.',
+              text: plans.filter(p => !p.group || p.group === 'membership').map(p => `${p.name}: ${p.price} ${p.period}. ${p.features.join('. ')}`).join(' ') || 'Contact the gym for current membership options.',
             },
           },
           {
@@ -188,7 +186,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         if (el.parentNode) el.parentNode.removeChild(el);
       });
     };
-  }, [siteSettings]);
+  }, [siteSettings, plans]);
 
   // Fetch live trainers from the backend on mount
   useEffect(() => {
@@ -425,7 +423,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </h1>
 
             <p className="text-sm sm:text-base text-white/70 font-medium leading-relaxed max-w-xl">
-              Welcome to Fit Tribe Health & Fitness. Explore strength training, personal coaching, and fitness programmes designed to support your goals.
+              {siteSettings.heroTagline}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -451,10 +449,10 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             {/* Membership and training options */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
               {[
-                ['4', 'Membership plans'],
-                ['3', 'Family options'],
-                ['3', 'Training options'],
-                ['Rs. 5,000', 'Registration'],
+                [siteSettings.statMembers, 'Members'],
+                [siteSettings.statCoaches, 'Coaches'],
+                [siteSettings.statFloorSize, 'Floor size'],
+                [siteSettings.statSuccessRate, 'Success rate'],
               ].map(([value, label]) => (
                 <div key={label}>
                   <p className="stat-val text-xl sm:text-3xl text-[#D6AC50]">{value}</p>
@@ -521,7 +519,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </p>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Choose Your Training Pass</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Registration fee: Rs. 5,000. Registration is free with quarterly, half-yearly and yearly plans.
+              Registration terms are listed with each membership plan.
             </p>
           </div>
 
@@ -576,8 +574,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             ))}
           </div>
           {[
-            { title: 'Family Package', subtitle: 'For members of the same family.', items: plans.some(p => p.group) ? plans.filter(p => p.group === 'family') : FAMILY_PACKAGES },
-            { title: 'Training Fees', subtitle: 'Choose the training option that fits your goals.', items: plans.some(p => p.group) ? plans.filter(p => p.group === 'training') : TRAINING_FEES },
+            { title: 'Family Package', subtitle: 'For members of the same family.', items: plans.filter(p => p.group === 'family') },
+            { title: 'Training Fees', subtitle: 'Choose the training option that fits your goals.', items: plans.filter(p => p.group === 'training') },
           ].filter(group => group.items.length > 0).map(group => (
             <div key={group.title} className="space-y-5">
               <div>
@@ -861,7 +859,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 text-[#D6AC50] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-white uppercase">Contact · Ghulam Qadir Burfat</p>
+                      <p className="font-bold text-white uppercase">Contact</p>
                       <p className="text-white/60 font-mono mt-0.5"><a href={`tel:${siteSettings.gymPhone.replace(/\s/g, '')}`}>{siteSettings.gymPhone}</a></p>
                     </div>
                   </div>
@@ -947,7 +945,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             </span>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Enquire About Membership</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Contact Ghulam Qadir Burfat at 0312 8898198 for membership and training inquiries.
+              Contact {siteSettings.gymName} at {siteSettings.gymPhone} for membership and training inquiries.
             </p>
           </div>
 
@@ -1032,7 +1030,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
           <Logo size="md" showText={true} />
         </div>
         <p className="max-w-md mx-auto text-white/50 leading-relaxed font-medium">
-          Fit Tribe Health &amp; Fitness • {siteSettings.gymAddress}.
+          {siteSettings.gymName} • {siteSettings.gymAddress}.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a href={`tel:${siteSettings.gymPhone}`} className="text-white/60 hover:text-[#D6AC50] transition-colors font-mono">
@@ -1054,7 +1052,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
             Google Maps
           </a>
         </div>
-        <p>© {new Date().getFullYear()} Fit Tribe Health &amp; Fitness. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} {siteSettings.gymName}. All Rights Reserved.</p>
       </footer>
 
       {/* Client Submit Payment Bill Modal */}
