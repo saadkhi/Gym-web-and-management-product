@@ -81,6 +81,9 @@ export interface DbSettings {
   statCoaches:        string;
   statFloorSize:      string;
   statSuccessRate:    string;
+  trainerEyebrow: string;
+  trainerHeading: string;
+  trainerDescription: string;
   heroTagline:        string;
   plansJson:          string;  // JSON-stringified PlanItem[]
 }
@@ -665,6 +668,9 @@ export async function getSettings(): Promise<DbSettings> {
        COALESCE(stat_floor_size,      '5,000')                                                   AS "statFloorSize",
        COALESCE(stat_success_rate,    '98%')                                                     AS "statSuccessRate",
        COALESCE(hero_tagline,         'Karachi''s hardcore fitness sanctuary.')                  AS "heroTagline",
+       COALESCE(trainer_eyebrow, 'Meet the champions') AS "trainerEyebrow",
+       COALESCE(trainer_heading, 'Elite Gym Trainers') AS "trainerHeading",
+       COALESCE(trainer_description, 'Certified master coaches ready to transform your strength, physique, and athletic output.') AS "trainerDescription",
        COALESCE(plans_json,           '[]')                                                      AS "plansJson"
      FROM settings WHERE id = 1`
   );
@@ -685,6 +691,8 @@ export async function getSettings(): Promise<DbSettings> {
     statMembers: '500+', statCoaches: '10+',
     statFloorSize: '5,000', statSuccessRate: '98%',
     heroTagline: "Karachi's hardcore fitness sanctuary.",
+    trainerEyebrow: 'Meet the champions', trainerHeading: 'Elite Gym Trainers',
+    trainerDescription: 'Certified master coaches ready to transform your strength, physique, and athletic output.',
     plansJson: '[]',
   };
 }
@@ -709,6 +717,7 @@ export async function updateSettings(s: Partial<DbSettings>): Promise<DbSettings
     statFloorSize:      'stat_floor_size',
     statSuccessRate:    'stat_success_rate',
     heroTagline:        'hero_tagline',
+    trainerEyebrow: 'trainer_eyebrow', trainerHeading: 'trainer_heading', trainerDescription: 'trainer_description',
     plansJson:          'plans_json',
   };
   const fields: string[] = [];
@@ -1342,7 +1351,8 @@ export async function runSchemaMigrations(): Promise<void> {
   const { migration009 } = await import('./migrations/009_member_fee_details');
   const { migration010 } = await import('./migrations/010_payment_staff');
   const { migration011 } = await import('./migrations/011_fit_tribe_location');
-  await runMigrations([migration001, migration002, migration003, migration004, migration005, migration006, migration007, migration008, migration009, migration010, migration011]);
+  const { migration012 } = await import('./migrations/012_trainer_section');
+  await runMigrations([migration012, migration001, migration002, migration003, migration004, migration005, migration006, migration007, migration008, migration009, migration010, migration011]);
 }
 
 // ─── Audit log helpers ─────────────────────────────────────────────────────────

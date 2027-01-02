@@ -61,6 +61,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [statSuccessRate,     setStatSuccessRate]     = useState('');
   const [heroTagline,         setHeroTagline]         = useState('');
 
+  const [trainerCopy, setTrainerCopy] = useState({ trainerEyebrow: '', trainerHeading: '', trainerDescription: '' });
+
   // ── Plans ────────────────────────────────────────────────────────────────
   const [plans, setPlans]                             = useState<PlanItem[]>([]);
   const [expandedPlanIdx, setExpandedPlanIdx]         = useState<number | null>(null);
@@ -87,6 +89,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setStatCoaches(settings.statCoaches         || '10+');
     setStatFloorSize(settings.statFloorSize       || '5,000');
     setStatSuccessRate(settings.statSuccessRate     || '98%');
+    setTrainerCopy({
+      trainerEyebrow: settings.trainerEyebrow ?? 'Meet the champions',
+      trainerHeading: settings.trainerHeading ?? 'Elite Gym Trainers',
+      trainerDescription: settings.trainerDescription ?? 'Certified master coaches ready to transform your strength, physique, and athletic output.',
+    });
     setHeroTagline(settings.heroTagline         || '');
     try {
       const parsed: PlanItem[] = JSON.parse(settings.plansJson || '[]');
@@ -107,7 +114,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       gymPhone, gymAddress, gymMapsUrl, gymInstagramUrl,
       gymFacebookUrl, gymWhatsappBooking,
       gymTimingsWeekday, gymTimingsSunday,
-      statMembers, statCoaches, statFloorSize, statSuccessRate, heroTagline,
+      statMembers, statCoaches, statFloorSize, statSuccessRate, heroTagline, ...trainerCopy,
     });
     toast.success('Website content saved!');
   };
@@ -243,6 +250,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <label htmlFor="s-ss" className={lbl}>Success Rate stat</label>
                   <input id="s-ss" type="text" value={statSuccessRate} onChange={e => setStatSuccessRate(e.target.value)} className={inp} placeholder="98%" />
                 </div>
+              </div>
+              <div className="border-t border-white/8 pt-4 space-y-3">
+                <h3 className="text-sm font-bold text-white">Trainer section</h3>
+                {([
+                  ['trainerEyebrow', 'Section label'],
+                  ['trainerHeading', 'Section heading'],
+                  ['trainerDescription', 'Section description'],
+                ] as const).map(([key, label]) => (
+                  <label key={key} className={lbl}>
+                    {label}
+                    <textarea rows={key === 'trainerDescription' ? 3 : 1} className={inp}
+                      value={trainerCopy[key]} onChange={e => setTrainerCopy(prev => ({ ...prev, [key]: e.target.value }))} />
+                  </label>
+                ))}
               </div>
               <div className="border-t border-white/8 pt-4 space-y-3">
                 <h3 className="text-xs font-bold text-amber-400 flex items-center gap-1.5">

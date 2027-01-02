@@ -10,7 +10,7 @@ const PUBLIC_FIELDS = [
   'gymInstagramUrl', 'gymFacebookUrl', 'gymWhatsappBooking',
   'gymTimingsWeekday', 'gymTimingsSunday',
   'statMembers', 'statCoaches', 'statFloorSize', 'statSuccessRate',
-  'heroTagline', 'plansJson',
+  'heroTagline', 'plansJson', 'trainerEyebrow', 'trainerHeading', 'trainerDescription',
 ] as const;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

@@ -71,6 +71,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
     statFloorSize:      '5,000',
     statSuccessRate:    '98%',
     heroTagline:        "Karachi's hardcore fitness sanctuary built for heavy lifters, fat loss seekers, and athletic transformations.",
+    trainerEyebrow: 'Meet the champions',
+    trainerHeading: 'Elite Gym Trainers',
+    trainerDescription: 'Certified master coaches ready to transform your strength, physique, and athletic output.',
     plansJson:          '[]',
   });
 
@@ -306,7 +309,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
       experience:          t.experience || '',
       shift:               t.shiftTiming || (t.shift ? `${t.shift} Shift` : ''),
       transformationsCount: t.clientsCount || '',
-      image: t.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1a1a1a&color=D6AC50&size=300`,
+      image: t.photoUrl || '',
       bio:   t.bio || t.specialty || '',
     }));
 
@@ -628,11 +631,11 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <p className="text-[10px] font-black text-[#D6AC50] uppercase tracking-[0.3em]">
-              MEET THE CHAMPIONS
+              {siteSettings.trainerEyebrow}
             </p>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">Elite Gym Trainers</h2>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">{siteSettings.trainerHeading}</h2>
             <p className="text-xs text-white/50 uppercase tracking-wider font-bold">
-              Certified master coaches ready to transform your strength, physique, and athletic output.
+              {siteSettings.trainerDescription}
             </p>
           </div>
 
@@ -653,20 +656,23 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                 key={t.id}
                 className="glass-card border border-white/10 rounded-3xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 group hover:border-white/20 transition-all relative overflow-hidden"
               >
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="w-36 h-44 rounded-2xl object-cover shrink-0 group-hover:scale-105 transition-transform shadow-xl"
-                />
+                {t.image ? (
+                  <img src={t.image} alt={t.name}
+                    className="w-36 h-44 rounded-2xl object-cover shrink-0 shadow-xl" />
+                ) : (
+                  <div className="w-36 h-44 rounded-2xl bg-[#1a1a1a] text-[#D6AC50] flex items-center justify-center shrink-0 text-5xl">
+                    {t.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}
+                  </div>
+                )}
 
                 <div className="space-y-3 text-center sm:text-left flex-1">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30">
+                    {t.experience && <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-[#D6AC50]/20 text-[#D6AC50] border border-[#D6AC50]/30">
                       {t.experience}
-                    </span>
-                    <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/10">
+                    </span>}
+                    {t.transformationsCount && <span className="text-[9px] font-black font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/10">
                       {t.transformationsCount}
-                    </span>
+                    </span>}
                   </div>
 
                   <div>
@@ -674,13 +680,13 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onGoToAdmin }) => {
                     <p className="text-xs text-[#D6AC50] font-bold uppercase tracking-wider">{t.role}</p>
                   </div>
 
-                  <p className="text-xs text-white/70 font-medium leading-relaxed">{t.specialty}</p>
+                  <p className="text-xs text-white/70 font-medium leading-relaxed">{t.bio || t.specialty}</p>
 
                   <div className="pt-2 text-[11px] text-white/40 space-y-1 font-mono">
-                    <p className="flex items-center gap-1.5 justify-center sm:justify-start">
+                    {t.shift && <p className="flex items-center gap-1.5 justify-center sm:justify-start">
                       <Clock className="w-3.5 h-3.5 text-[#D6AC50]" />
                       <span>{t.shift}</span>
-                    </p>
+                    </p>}
                   </div>
 
                   <div className="pt-3 flex items-center gap-3 justify-center sm:justify-start">

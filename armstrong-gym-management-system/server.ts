@@ -874,6 +874,7 @@ async function startServer() {
         gymTimingsWeekday: s.gymTimingsWeekday, gymTimingsSunday: s.gymTimingsSunday,
         statMembers: s.statMembers, statCoaches: s.statCoaches,
         statFloorSize: s.statFloorSize, statSuccessRate: s.statSuccessRate,
+        trainerEyebrow: s.trainerEyebrow, trainerHeading: s.trainerHeading, trainerDescription: s.trainerDescription,
         heroTagline: s.heroTagline, plansJson: JSON.stringify(await getPublicGymCatalog()),
       };
       return res.json(pub);
