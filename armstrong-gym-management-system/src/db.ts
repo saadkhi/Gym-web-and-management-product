@@ -1,14 +1,6 @@
 import { FIT_TRIBE_ADDRESS, FIT_TRIBE_MAP_URL, normalizeFitTribeLocation } from './data/fitTribeLocation';
 import { Pool, types } from 'pg';
-import {
-  initialAdmin,
-  initialMembers,
-  initialPayments,
-  initialAttendance,
-  initialTrainers,
-  initialExpenses,
-  initialReminderLogs,
-} from './data/seedData';
+import { initialAdmin } from './data/seedData';
 import { AdminUser, Member, Payment, Attendance, Trainer, Expense, ReminderLog } from './types';
 
 // Parse NUMERIC columns as float, not string
@@ -290,98 +282,7 @@ export async function seedDbIfNeeded(): Promise<void> {
     );
   }
 
-  // Seed demo members
-  const memberRows = await query('SELECT id FROM members LIMIT 1');
-  if (memberRows.length === 0) {
-    for (const m of initialMembers) {
-      await execute(
-        `INSERT INTO members (id,name,email,phone,gender,date_of_birth,address,photo_url,plan_type,
-          plan_duration_months,plan_cost,amount_paid,remaining_balance,start_date,expiry_date,status,
-          trainer_id,emergency_contact,qr_code_url,notes,created_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
-         ON CONFLICT (id) DO NOTHING`,
-        [m.id,m.name,m.email,m.phone,m.gender,m.dateOfBirth,m.address,m.photoUrl,m.planType,
-         m.planDurationMonths,m.planCost,m.amountPaid,m.remainingBalance,m.startDate,m.expiryDate,
-         m.status,m.trainerId,m.emergencyContact,m.qrCodeUrl,m.notes,m.createdAt]
-      );
-    }
-  }
 
-  // Seed payments — only when there are seed members to reference
-  const payRows = await query('SELECT id FROM payments LIMIT 1');
-  if (payRows.length === 0) {
-    // Only seed if the referenced members actually exist (avoids FK violation
-    // when admin deleted seed members but payments table was also wiped)
-    const memberIds = new Set(
-      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
-    );
-    for (const p of initialPayments) {
-      if (!memberIds.has(p.memberId)) continue; // skip if member was deleted
-      await execute(
-        `INSERT INTO payments (id,member_id,member_name,amount,payment_method,date,transaction_id,
-          bill_url,verification_status,verified_by,verified_at,notes)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) DO NOTHING`,
-        [p.id,p.memberId,p.memberName,p.amount,p.paymentMethod,p.date,p.transactionId,
-         p.billUrl,p.verificationStatus,p.verifiedBy,p.verifiedAt,p.notes]
-      );
-    }
-  }
-
-  // Seed attendance — only when members exist to reference
-  const attRows = await query('SELECT id FROM attendance LIMIT 1');
-  if (attRows.length === 0) {
-    const memberIds = new Set(
-      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
-    );
-    for (const a of initialAttendance) {
-      if (!memberIds.has(a.memberId)) continue;
-      await execute(
-        `INSERT INTO attendance (id,member_id,member_name,date,time,check_in_method)
-         VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
-        [a.id,a.memberId,a.memberName,a.date,a.time,a.checkInMethod]
-      );
-    }
-  }
-
-  // Seed trainers
-  const trRows = await query('SELECT id FROM trainers LIMIT 1');
-  if (trRows.length === 0) {
-    for (const t of initialTrainers) {
-      await execute(
-        `INSERT INTO trainers (id,name,phone,email,specialty,salary,shift,status,joining_date)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (id) DO NOTHING`,
-        [t.id,t.name,t.phone,t.email,t.specialty,t.salary,t.shift,t.status,t.joiningDate]
-      );
-    }
-  }
-
-  // Seed expenses
-  const expRows = await query('SELECT id FROM expenses LIMIT 1');
-  if (expRows.length === 0) {
-    for (const e of initialExpenses) {
-      await execute(
-        `INSERT INTO expenses (id,title,amount,category,date,notes)
-         VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
-        [e.id,e.title,e.amount,e.category,e.date,e.notes]
-      );
-    }
-  }
-
-  // Seed reminder logs — only when members exist to reference
-  const logRows = await query('SELECT id FROM reminder_logs LIMIT 1');
-  if (logRows.length === 0) {
-    const memberIds = new Set(
-      (await query<{ id: string }>('SELECT id FROM members')).map((r) => r.id)
-    );
-    for (const l of initialReminderLogs) {
-      if (!memberIds.has(l.memberId)) continue;
-      await execute(
-        `INSERT INTO reminder_logs (id,member_id,member_name,phone,type,message,sent_at,status)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (id) DO NOTHING`,
-        [l.id,l.memberId,l.memberName,l.phone,l.type,l.message,l.sentAt,l.status]
-      );
-    }
-  }
 }
 
 let dbInitPromise: Promise<void> | null = null;

@@ -367,9 +367,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="space-y-2">
               <p className="text-xs font-bold text-white">Clear Demo / Seed Data</p>
               <p className="text-xs text-white/50 leading-relaxed">
-                On first deploy, the app seeds demo members, trainers, payments and expenses so the
-                dashboard isn't empty. Once you're ready to go live, click below to permanently
-                delete all demo records. Your admin account and settings are <strong className="text-white">not</strong> affected.
+                Automatic demo records are disabled. If this installation previously contained
+                sample records, this action removes matching legacy demo records. Review your
+                records before using it.
               </p>
               <ul className="text-xs text-white/40 list-disc pl-4 space-y-0.5">
                 <li>Removes demo members (IDs: GM-001 … GM-009)</li>
